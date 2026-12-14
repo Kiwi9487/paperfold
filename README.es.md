@@ -1,83 +1,61 @@
 [中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Sitio web](https://kiwi9487.github.io/paperfold/es/)
 
-![Paperfold — en desarrollo, muy pronto](docs/assets/banner-es.png)
+![Paperfold — en desarrollo, muy pronto](docs/assets/og-es.png)
 
 # Paperfold
 
-**Devuelve el orden a tus PDF y fotos.**
+**Una herramienta tranquila para poner en orden tus PDF y tus fotos.**
 
-Paperfold es una herramienta **local-first** para Android. Convierte, comprime, desbloquea y organiza PDF e imágenes — con calma, en tu propio móvil.
+Paperfold es una app Android **local-first**. Convierte PDF, combina fotos, comprime y desbloquea archivos protegidos y guarda todo en una sola biblioteca serena, en tu propio móvil.
 
-> ## En desarrollo · Muy pronto
->
-> Paperfold se sigue puliendo. **Todavía no hay una versión pública ni descargas públicas.**  
-> Cuando esté listo, lo anunciaremos aquí y en la web de presentación. Puedes dar Star o Watch al repositorio para seguir las novedades.
+> **En desarrollo · Muy pronto**  
+> Paperfold se sigue puliendo. **Todavía no hay versión pública ni enlace de descarga.** Las novedades aparecerán primero aquí y en el sitio web. Puedes dar Star o Watch al repositorio para seguir el avance.
 
 **Web:** [中文](https://kiwi9487.github.io/paperfold/) · [English](https://kiwi9487.github.io/paperfold/en/) · [Español](https://kiwi9487.github.io/paperfold/es/)  
 **Sugerencias:** [GitHub Issues](https://github.com/Kiwi9487/paperfold/issues)
 
 ---
 
-## Un vistazo
+## Un primer vistazo
 
 <p align="center">
-  <img src="docs/assets/home-light.jpg" width="30%" alt="Inicio de Paperfold en tema claro">
-  <img src="docs/assets/home-dark.jpg" width="30%" alt="Inicio de Paperfold en tema oscuro">
-  <img src="docs/assets/pc.jpg" width="30%" alt="Página de PC con archivos locales, subida, búsqueda y actualización">
-</p>
-
-<p align="center">
-  <img src="docs/assets/compress.jpg" width="30%" alt="Compresión PDF: conservar texto o rasterizar">
-  <img src="docs/assets/password.jpg" width="30%" alt="Entrada de contraseña para un PDF protegido">
-  <img src="docs/assets/works.jpg" width="30%" alt="Biblioteca de obras con búsqueda, orden, selección múltiple y papelera">
+  <img src="docs/assets/overview-es.jpg" alt="Pantallas de Paperfold: Obras, compresión PDF y PDF con contraseña" width="92%">
 </p>
 
 ## Qué hace
 
-- **PDF → JPG**: exporta imágenes de alta calidad página a página, conservando el orden original.
-- **JPG → PDF**: combina fotos en un PDF; ajusta orden, tamaño de papel, orientación y márgenes.
+- **PDF → JPG**: exporta una imagen de alta calidad por página, conservando el orden; elige páginas y 150/200/300 ppp.
+- **JPG → PDF**: combina fotos en un PDF con orden, tamaño de papel, orientación y márgenes explícitos.
 - **Compresión PDF**: elige **Conservar texto** o **Rasterizar** de forma explícita, sin emborronar a escondidas.
-- **PDF con contraseña**: previsualiza, convierte y comprime tras desbloquear en el móvil; la contraseña nunca se sube.
-- **Obras**: busca por título, origen o carpeta, filtra imágenes o PDF, ordena por fecha o título; comparte en lote y recupera lo eliminado en la papelera durante 30 días.
-- **Conversión en segundo plano y colas**: al minimizar el progreso el trabajo sigue; los borradores de cola se recuperan si el proceso se cierra.
-- **Conexión opcional con PC**: explora un ordenador en la misma Wi-Fi y envía archivos desde el móvil sin nube.
-- **Tres idiomas**: chino, English (UK) y español; la web también está en los tres.
+- **PDF con contraseña**: previsualiza, convierte y comprime tras desbloquearlo en el móvil; la contraseña nunca se sube ni se guarda en borradores.
+- **Obras**: busca por título, origen o carpeta; filtra imágenes o PDF; ordena por fecha o título; comparte en lote; lo eliminado espera 30 días en la papelera.
+- **Conversión en segundo plano y colas**: el progreso sigue al minimizar; los borradores de cola se recuperan si el proceso se cierra.
+- **Conexión opcional con PC**: conéctate a tu ordenador en la misma Wi-Fi para explorar carpetas compartidas, traer archivos al móvil o enviarlos al PC, sin nube.
+- **Tres idiomas**: chino, English (UK) y español; temas de papel cálido claro y oscuro completos.
 
-> Las funciones se siguen puliendo; la interfaz y los detalles pueden cambiar antes del lanzamiento.
+## Diseño
 
-## Diseñado para la calma
-
-- Papel cálido, titulares con serifa y trazos a mano, como un libro de consulta tranquilo.
-- Una familia de iconos lineales dibujada a partir del icono de la aplicación, compartida por la app, la web, los recursos de GitHub y la página de PC, con movimiento contenido y un tema oscuro completo.
-- **Reducir movimiento** y referencias de maquetación para texto grande, horizontal, tableta y textos largos en español.
-- En chino se llama 纸间; en inglés y español, **Paperfold**.
+- Una **familia de iconos** nacida del icono de la app: los mismos trazos redondeados, hoja doblada y sello naranja recorren la app, la web, GitHub y la página de PC.
+- Las cuatro páginas principales comparten cabecera, márgenes, esquinas y margen inferior. El sello de Obras, la tarjeta del PC y los controles de Ajustes conservan su carácter.
+- Papel cálido, sombras suaves, titulares con serifa y movimiento contenido; **Reducir movimiento** está disponible.
+- La web de presentación es HTML/CSS estática, con fuentes propias y sin scripts de seguimiento.
 
 ## Local primero
 
 - Sin cuentas, sin anuncios y sin analíticas.
 - La conversión, la vista previa y la exportación ocurren en el móvil.
 - La fuente de actualización solo se consulta cuando tú lo pides.
-- La conexión con el PC es opcional y solo funciona cuando la inicias en tu red local.
+- La conexión con el PC es opcional y solo funciona en tu red local cuando la inicias.
 
 ## Estado actual
 
-- [x] Conversión local, compresión, PDF con contraseña y Obras con búsqueda, filtros, orden, selección múltiple y papelera;
+- [x] Conversión local, compresión y PDF con contraseña;
+- [x] Obras con búsqueda, filtros, orden, selección múltiple y papelera;
 - [x] Conversión en segundo plano, notificaciones y borradores de cola;
-- [x] Tema oscuro, Reducir movimiento y referencias de texto al 150%;
+- [x] Familia de iconos y estructura coherente de las páginas principales;
 - [ ] Experiencia de instalación y actualización antes del lanzamiento;
-- [ ] Ayuda más completa y notas de lanzamiento;
+- [ ] Ayuda más completa e información pública del lanzamiento;
 - [ ] Lanzamiento público (fecha por confirmar).
-
-## Preguntas frecuentes
-
-**¿Se puede descargar ya?**  
-Todavía no. Paperfold sigue en desarrollo y no hay versión ni enlace de descarga pública.
-
-**¿Se suben mis PDF o fotos?**  
-No. La conversión, la compresión, la vista previa y la exportación ocurren en el móvil. Solo se consulta la fuente de actualización cuando lo pides. La conexión con el PC es una conexión opcional de red local que inicias y emparejas tú.
-
-**¿Hay versión para iPhone?**  
-Por ahora solo Android 10 o superior. No hay planes actuales de iOS ni de aplicación web.
 
 ## Tecnología
 
@@ -85,7 +63,7 @@ Por ahora solo Android 10 o superior. No hay planes actuales de iOS ni de aplica
 - **Kotlin** + **Jetpack Compose**
 - **PdfBox-Android** para PDF con contraseña y compresión que conserva el texto
 - Servicio opcional de **PC con Windows** en red local
-- La web es HTML/CSS estática, sin fuentes externas ni scripts de seguimiento
+- La web aloja sus propias fuentes Manrope y Noto Serif SC (OFL)
 
 ---
 
