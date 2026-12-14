@@ -38,7 +38,7 @@ Paperfold es una app Android **local-first**. Convierte PDF, combina fotos, comp
 - Una **familia de iconos** nacida del icono de la app: los mismos trazos redondeados, hoja doblada y sello naranja recorren la app, la web, GitHub y la página de PC.
 - Las cuatro páginas principales comparten cabecera, márgenes, esquinas y margen inferior. El sello de Obras, la tarjeta del PC y los controles de Ajustes conservan su carácter.
 - Papel cálido, sombras suaves, titulares con serifa y movimiento contenido; **Reducir movimiento** está disponible.
-- La web de presentación es HTML/CSS estática, con fuentes propias y sin scripts de seguimiento.
+- La web de presentación es HTML/CSS estática, con un pequeño script local de movimiento y fuentes propias; respeta Reducir movimiento y no usa scripts de seguimiento.
 
 ## Local primero
 

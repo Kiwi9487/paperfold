@@ -38,7 +38,7 @@ Paperfold is a **local-first** Android app. Convert PDFs, combine photos, compre
 - One **icon family**, drawn from the phone's launcher mark: the same rounded strokes, folded page and orange seal carry through the app, the website, GitHub and the PC page.
 - The four main pages share one masthead, spacing, corner radii and bottom inset. The Works seal, the PC device card and the Settings controls keep their own personality.
 - Warm paper, soft shadows, serif headlines and restrained motion; **Reduce Motion** is supported.
-- The showcase site is static HTML/CSS with self-hosted fonts and no tracking scripts.
+- The showcase site is static HTML/CSS with a small local motion script and self-hosted fonts; it respects Reduce Motion and uses no tracking scripts.
 
 ## Local-first
 
