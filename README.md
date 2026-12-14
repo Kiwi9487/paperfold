@@ -1,3 +1,5 @@
+[中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [展示页](https://kiwi9487.github.io/paperfold/)
+
 ![纸间 Paperfold — 开发中，敬请期待](docs/assets/banner.png)
 
 # 纸间 Paperfold
@@ -9,9 +11,10 @@
 > ## 开发中 · 敬请期待
 >
 > Paperfold 还在打磨中，**目前尚未公开发布，也还没有开放下载**。  
-> 等准备就绪后，会在这里和展示页公布。欢迎先关注、Star 或 Watch 这个仓库。
+> 等准备就绪后，会在这里和展示页公布。欢迎先 Star 或 Watch 这个仓库。
 
-[在线展示页](https://kiwi9487.github.io/paperfold/) · [问题与建议](https://github.com/Kiwi9487/paperfold/issues)
+**在线展示页：** [中文](https://kiwi9487.github.io/paperfold/) · [English](https://kiwi9487.github.io/paperfold/en/) · [Español](https://kiwi9487.github.io/paperfold/es/)  
+**问题与建议：** [GitHub Issues](https://github.com/Kiwi9487/paperfold/issues)
 
 ---
 
@@ -38,13 +41,14 @@
 - **作品库**：搜索、批量分享、回收站、撤销；删除后仍可恢复。
 - **后台转换与队列**：收起进度条后继续运行，任务队列在进程被回收后可恢复。
 - **电脑互传（可选）**：同一 Wi-Fi 下浏览电脑文件、把手机文件传到电脑，不经过云。
+- **三种语言**：中文、English (UK)、Español；网站也提供三语页面。
 
 > 功能还在继续打磨，界面和细节可能会在正式发布前调整。
 
 ## 设计
 
 - 暖纸色、衬线标题和手绘线稿，像一本安静的工具书；
-- 线性图标、克制的动效和完整的深色主题；
+- 统一的线性图标、克制的动效和完整的深色主题；
 - 支持「减少动效」，也做过大字体、横屏、平板和长西班牙语的布局基线；
 - 中文界面用「纸间」，英语和西语界面用 **Paperfold**。
 
@@ -64,17 +68,27 @@
 - [ ] 更完整的帮助说明和正式发布说明；
 - [ ] 公开发布（日期待定）
 
+## 常见问题
+
+**现在可以下载吗？**  
+还不能。纸间仍在开发中，目前没有公开发布或公开下载链接。
+
+**会上传我的 PDF 或照片吗？**  
+不会。转换、压缩、预览和导出都在手机上完成；只有主动检查更新时才访问更新源。电脑互传是可选的局域网连接，需要你主动发起并配对。
+
+**有 iPhone 版吗？**  
+目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。
+
 ## 技术
 
 - **Android** 10+（API 29+）
 - **Kotlin** + **Jetpack Compose**
 - **PdfBox-Android** 用于密码 PDF 与保留文字压缩
 - 可选 **Windows PC** 局域网服务
-
-目前只有 Android 版，没有 iPhone / Web 版。
+- 展示页为纯静态 HTML/CSS，无外部字体、无追踪脚本
 
 ---
 
 **开发中，敬请期待。**
 
-© 2026 Wenzhe Qiu. All rights reserved. Paperfold 尚未开源；详见 [LICENSE](LICENSE)。
+© 2026 Wenzhe Qiu. All rights reserved. Paperfold 尚未开源；详见 [LICENSE](LICENSE).

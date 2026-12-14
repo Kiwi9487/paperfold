@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paperfold — Local PDF &amp; photo toolkit for Android (in development)</title>
+  <meta name="description" content="Paperfold is a local-first Android toolkit for PDFs and photos: PDF to JPG, JPG to PDF, PDF compression, password PDFs, a searchable library and optional PC transfer. Still in development; no public release yet.">
+  <meta name="keywords" content="Paperfold, Paperfold app, PDF to JPG, JPG to PDF, PDF compression, password PDF, Android PDF tool, local PDF converter">
+  <meta name="author" content="Wenzhe Qiu">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#f7f1e7">
+  <meta name="application-name" content="Paperfold">
+  <link rel="canonical" href="https://kiwi9487.github.io/paperfold/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://kiwi9487.github.io/paperfold/">
+  <link rel="alternate" hreflang="en-GB" href="https://kiwi9487.github.io/paperfold/en/">
+  <link rel="alternate" hreflang="es" href="https://kiwi9487.github.io/paperfold/es/">
+  <link rel="alternate" hreflang="x-default" href="https://kiwi9487.github.io/paperfold/">
+  <link rel="icon" href="../assets/icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Paperfold">
+  <meta property="og:title" content="Paperfold — Local PDF &amp; photo toolkit for Android (in development)">
+  <meta property="og:description" content="Paperfold is a local-first Android toolkit for PDFs and photos: PDF to JPG, JPG to PDF, PDF compression, password PDFs, a searchable library and optional PC transfer. Still in development; no public release yet.">
+  <meta property="og:url" content="https://kiwi9487.github.io/paperfold/en/">
+  <meta property="og:image" content="https://kiwi9487.github.io/paperfold/assets/banner-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="Paperfold — Local PDF &amp; photo toolkit for Android (in development)">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Paperfold — Local PDF &amp; photo toolkit for Android (in development)">
+  <meta name="twitter:description" content="Paperfold is a local-first Android toolkit for PDFs and photos: PDF to JPG, JPG to PDF, PDF compression, password PDFs, a searchable library and optional PC transfer. Still in development; no public release yet.">
+  <meta name="twitter:image" content="https://kiwi9487.github.io/paperfold/assets/banner-en.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kiwi9487.github.io/paperfold/en/#website",
+      "url": "https://kiwi9487.github.io/paperfold/en/",
+      "name": "Paperfold",
+      "inLanguage": [
+        "en-GB"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kiwi9487.github.io/paperfold/en/#app",
+      "name": "Paperfold",
+      "alternateName": "纸间 Paperfold",
+      "url": "https://kiwi9487.github.io/paperfold/en/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android 10+",
+      "description": "Paperfold is a local-first Android toolkit for PDFs and photos: PDF to JPG, JPG to PDF, PDF compression, password PDFs, a searchable library and optional PC transfer. Still in development; no public release yet.",
+      "inLanguage": [
+        "zh-CN",
+        "en-GB",
+        "es-ES"
+      ],
+      "sameAs": [
+        "https://github.com/Kiwi9487/paperfold"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Wenzhe Qiu",
+        "url": "https://github.com/Kiwi9487"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Wenzhe Qiu"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kiwi9487.github.io/paperfold/en/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I download it now?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Paperfold is still in development and there is no public release or download link. It will be announced on GitHub and on this page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will my PDFs or photos be uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Conversion, compression, preview and export happen on the phone. The update source is contacted only when you check for updates. PC transfer is an optional local-network connection that you start and pair yourself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an iPhone version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not currently. Paperfold is for Android 10 and above. There are no iOS or web-app plans right now."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which languages are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chinese, English (UK) and Español. You can switch inside the app; this site is available in all three."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the PC feature need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Windows PC on the same Wi-Fi and an optional PC-side service. Local PDF and photo features work fully without connecting a computer."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Paperfold">
+        <img src="../assets/icon.png" width="36" height="36" alt="">
+        <span class="brand-primary">Paperfold</span>
+        <b class="brand-secondary">BETWEEN PAGES</b>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+          <a href="#preview">Screenshots</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Local-first</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/Kiwi9487/paperfold" rel="noopener">GitHub</a>
+      </nav>
+      <nav class="language-switch" aria-label="Language">
+        <a class="lang-link" href="../" hreflang="zh-Hans" lang="zh-CN">中文</a>
+        <a aria-current="page" class="lang-link active" href="./" hreflang="en-GB" lang="en-GB">English</a>
+        <a class="lang-link" href="../es/" hreflang="es" lang="es">Español</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary aria-label="Menu"><span class="menu-bars" aria-hidden="true"></span></summary>
+        <nav>
+          <a href="#features">Features</a>
+          <a href="#preview">Screenshots</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Local-first</a>
+          <a href="#faq">FAQ</a>
+          <a href="https://github.com/Kiwi9487/paperfold" rel="noopener">GitHub</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">LOCAL-FIRST · ANDROID PDF TOOLKIT</p>
+          <h1><span class="h1-brand">Paperfold</span>Between pages,<br><em>everything flows.</em></h1>
+          <p class="lead">Paperfold is a local-first Android toolkit for PDFs and photos. Convert, compress, unlock and organise — quietly, on your phone.</p>
+          <div class="status-pill" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            In development · Coming soon
+          </div>
+          <p class="status-note">Not released yet, and no public download is available. When it is ready, it will be announced here and on GitHub.</p>
+          <div class="actions">
+            <a class="button" href="#preview">See the screens</a>
+            <a class="button ghost" href="https://github.com/Kiwi9487/paperfold" rel="noopener">Follow on GitHub</a>
+          </div>
+          <div class="hero-badges">
+            <span class="badge">On-device processing</span>
+            <span class="badge">No accounts · No ads</span>
+            <span class="badge">Android 10+</span>
+            <span class="badge">English · Español · 中文</span>
+          </div>
+          <p class="tagline">A quiet place for PDFs and photos.</p>
+        </div>
+
+        <div class="hero-art" aria-label="Paperfold home in light theme">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <img class="hero-shot" src="../assets/home-light.jpg" width="720" height="1600" fetchpriority="high" decoding="async" alt="Paperfold home in light theme">
+          <div class="floating-card">
+            <span>LOCAL-FIRST</span>
+            <strong>No accounts. No ads.</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="status-band" aria-label="Current status">
+      <div class="wrap status-band-inner">
+        <div>
+          <span class="band-label">Current status</span>
+          <strong>Still in development · Coming soon</strong>
+        </div>
+        <p>No public release yet. Features, interface and details are still being polished and may change before launch.</p>
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">A QUICK LOOK</p>
+          <h2>A quick look.</h2>
+          <p>Warm paper, serif headlines, hand-drawn lines and quiet motion.</p>
+        </header>
+        <div class="gallery">
+          <figure>
+            <img src="../assets/home-light.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="Home — PDF ↔ JPG · local conversion">
+            <figcaption><b>Home</b><span>PDF ↔ JPG · local conversion</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/home-dark.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="Dark theme — Warm paper at night">
+            <figcaption><b>Dark theme</b><span>Warm paper at night</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/compress.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="PDF compression — Keep text, or rasterise explicitly">
+            <figcaption><b>PDF compression</b><span>Keep text, or rasterise explicitly</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/password.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="Password PDFs — Entered locally, never uploaded">
+            <figcaption><b>Password PDFs</b><span>Entered locally, never uploaded</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/works.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="Works — Search, batch share, Trash and undo">
+            <figcaption><b>Works</b><span>Search, batch share, Trash and undo</span></figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/pc.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="PC transfer — Your computer on the same Wi-Fi">
+            <figcaption><b>PC transfer</b><span>Your computer on the same Wi-Fi</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section tinted">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">WHAT IT DOES</p>
+          <h2>Just enough to put the pages in order.</h2>
+        </header>
+        <div class="features">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><rect x="9" y="11" width="7" height="5" rx="1"/><circle cx="12.5" cy="13.5" r="1"/></svg></span>
+            <h3>PDF → JPG</h3>
+            <p>Export high-quality images page by page, preserving the original order; choose pages and quality.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M5 17l4-4 3 3 2-2 4 4"/></svg></span>
+            <h3>JPG → PDF</h3>
+            <p>Combine photos into one PDF; adjust order, paper size, orientation and margins.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l3 3v9l-3 3H8l-3-3V7z"/><path d="M9 10h6M9 14h6"/><path d="M17 18l3 3M20 18l-3 3"/></svg></span>
+            <h3>PDF compression</h3>
+            <p>Keep text and vectors, or choose Rasterise explicitly. No silent blurring.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2"/></svg></span>
+            <h3>Password PDFs</h3>
+            <p>Preview, convert and compress after unlocking on the phone. Passwords are never uploaded or written to queue drafts.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span>
+            <h3>Works</h3>
+            <p>Search by title, source or folder; share in batches; deleted items go to Trash with undo.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h7"/><circle cx="18" cy="16" r="3"/><path d="M18 14.8v1.4l1 .6"/></svg></span>
+            <h3>Background conversion</h3>
+            <p>A foreground service continues after you minimise progress; queue drafts recover if the process is reclaimed.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M8 18h8M12 14v4"/><rect x="16" y="9" width="5" height="9" rx="1"/></svg></span>
+            <h3>PC transfer</h3>
+            <p>Connect to an optional computer on the same Wi-Fi to browse files and upload from the phone; no cloud.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-2.8 7.4-7 9-4.2-1.6-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+            <h3>Local-first</h3>
+            <p>No accounts, ads or analytics. Conversion, preview and export happen on the phone.</p>
+          </article>
+        </div>
+        <p class="fineprint">Features are in development and may change before release.</p>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>Three steps, and the pages are put away.</h2>
+        </header>
+        <div class="steps">
+          <article class="step">
+            <span class="step-no">01</span>
+            <h3>Choose files</h3>
+            <p>Pick a PDF, photos or a document to compress with the system picker.</p>
+          </article>
+          <article class="step">
+            <span class="step-no">02</span>
+            <h3>Decide how to handle it</h3>
+            <p>Page order, quality, paper, compression mode or a PDF password — every choice is explicit.</p>
+          </article>
+          <article class="step">
+            <span class="step-no">03</span>
+            <h3>Save to your phone</h3>
+            <p>Images go to the gallery, PDFs to Downloads; Works keeps them findable, shareable and undoable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="design" class="section tinted">
+      <div class="wrap design-grid">
+        <div class="design-copy">
+          <p class="eyebrow">DESIGNED TO FEEL QUIET</p>
+          <h2>Like a reference book,<br>not a notification.</h2>
+          <p>Warm paper, soft paper shadows, serif headlines and hand-drawn lines let a PDF tool feel quiet. One outlined icon language; motion only when it helps.</p>
+          <p>Chinese calls it 纸间; English and Spanish call it Paperfold. Dark theme and Reduce motion are included, alongside baselines for large text, landscape and tablets.</p>
+          <ul class="ticks">
+            <li>Light and dark warm-paper themes</li>
+            <li>Chinese, English (UK), Español</li>
+            <li>Reduce motion stops looping decoration</li>
+            <li>150% text and wide-screen baselines</li>
+          </ul>
+        </div>
+        <div class="design-art">
+          <figure class="stack">
+            <img src="../assets/home-dark.jpg" width="360" height="800" loading="lazy" decoding="async" alt="Dark theme">
+            <img src="../assets/pc-folders.jpg" width="360" height="800" loading="lazy" decoding="async" alt="PC transfer">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section privacy">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">LOCAL FIRST</p>
+          <h2>Your paper stays on your desk.</h2>
+          <p>No accounts, ads or analytics SDK. Files are processed on the phone; the update source is contacted only when you check for updates.</p>
+        </header>
+        <div class="privacy-grid">
+          <div><b>On-device</b><span>PDFs, photos and passwords are handled on the device, not uploaded to a cloud.</span></div>
+          <div><b>On your terms</b><span>The network is used only for update checks or a PC connection you start yourself.</span></div>
+          <div><b>Optional PC</b><span>The computer feature is optional; local conversion works fully without it.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress" class="section tinted">
+      <div class="wrap progress-wrap">
+        <header class="section-head">
+          <p class="eyebrow">WORK IN PROGRESS</p>
+          <h2>Still on the way.</h2>
+          <p>Paperfold is still in development. Here is what we are polishing — anything may change before launch.</p>
+        </header>
+        <ul class="progress-list">
+          <li class="done">Local PDF and photo conversion, compression and password PDFs</li>
+          <li class="done">Works library, search, batch actions and Trash</li>
+          <li class="done">Background conversion, notifications and queue drafts</li>
+          <li class="done">Dark theme, Reduce motion and visual baselines</li>
+          <li class="">Install and update experience before release</li>
+          <li class="">More complete help and public release information</li>
+        </ul>
+        <div class="coming-soon">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Public release: coming soon</strong>
+            <p>There is no public download link yet. Release news will appear on the GitHub repository first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>A few things you may be wondering.</h2>
+        </header>
+        <div class="faq-grid">
+          <details class="faq">
+            <summary>Can I download it now?</summary>
+            <p>Not yet. Paperfold is still in development and there is no public release or download link. It will be announced on GitHub and on this page.</p>
+          </details>
+          <details class="faq">
+            <summary>Will my PDFs or photos be uploaded?</summary>
+            <p>No. Conversion, compression, preview and export happen on the phone. The update source is contacted only when you check for updates. PC transfer is an optional local-network connection that you start and pair yourself.</p>
+          </details>
+          <details class="faq">
+            <summary>Is there an iPhone version?</summary>
+            <p>Not currently. Paperfold is for Android 10 and above. There are no iOS or web-app plans right now.</p>
+          </details>
+          <details class="faq">
+            <summary>Which languages are supported?</summary>
+            <p>Chinese, English (UK) and Español. You can switch inside the app; this site is available in all three.</p>
+          </details>
+          <details class="faq">
+            <summary>What does the PC feature need?</summary>
+            <p>A Windows PC on the same Wi-Fi and an optional PC-side service. Local PDF and photo features work fully without connecting a computer.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta-inner">
+        <img src="../assets/icon.png" width="68" height="68" loading="lazy" alt="">
+        <div>
+          <p class="eyebrow">STAY TUNED</p>
+          <h2>When it is ready, this page will be ready too.</h2>
+          <p>Follow the repository on GitHub; the release method will be announced here first.</p>
+        </div>
+        <a class="button" href="https://github.com/Kiwi9487/paperfold" rel="noopener">Follow on GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p><b>Paperfold · In development, coming soon</b></p>
+      <p>Paperfold is a local-first Android PDF and photo toolkit, currently in development.</p>
+      <nav class="footer-langs" aria-label="Language">
+        
+        <a href="../" hreflang="zh-Hans">中文</a>
+        <a href="./" hreflang="en-GB">English</a>
+        <a href="../es/" hreflang="es">Español</a>
+    
+      </nav>
+      <p>© 2026 Wenzhe Qiu. All rights reserved. Not open source yet.</p>
+    </div>
+  </footer>
+</body>
+</html>

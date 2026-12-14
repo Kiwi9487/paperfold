@@ -1,0 +1,16 @@
+{
+  "name": "纸间 Paperfold",
+  "short_name": "Paperfold",
+  "description": "Paperfold — a local-first Android toolkit for PDFs and photos.",
+  "start_url": "https://kiwi9487.github.io/paperfold/",
+  "display": "standalone",
+  "background_color": "#f7f1e7",
+  "theme_color": "#f7f1e7",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}

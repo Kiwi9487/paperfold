@@ -3,34 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>纸间 Paperfold · 开发中，敬请期待</title>
-  <meta name="description" content="纸间 Paperfold 是一款本地优先的 Android PDF 与图片整理工具。仍在开发中，尚未公开发布。">
+  <title>纸间 Paperfold — 本地 PDF 转 JPG、图片转 PDF 工具（开发中）</title>
+  <meta name="description" content="纸间 Paperfold 是一款本地优先的 Android PDF 与图片整理工具：PDF 转 JPG、JPG 转 PDF、PDF 压缩、加密 PDF、作品库与电脑互传。仍在开发中，尚未公开发布。">
+  <meta name="keywords" content="纸间, Paperfold, PDF 转 JPG, JPG 转 PDF, PDF 压缩, 加密 PDF, Android PDF 工具, 本地 PDF 转换, 手机 PDF 工具">
+  <meta name="author" content="Wenzhe Qiu">
+  <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#f7f1e7">
+  <meta name="application-name" content="Paperfold">
+  <link rel="canonical" href="https://kiwi9487.github.io/paperfold/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://kiwi9487.github.io/paperfold/">
+  <link rel="alternate" hreflang="en-GB" href="https://kiwi9487.github.io/paperfold/en/">
+  <link rel="alternate" hreflang="es" href="https://kiwi9487.github.io/paperfold/es/">
+  <link rel="alternate" hreflang="x-default" href="https://kiwi9487.github.io/paperfold/">
   <link rel="icon" href="assets/icon.png" type="image/png">
-  <meta property="og:title" content="纸间 Paperfold · 开发中，敬请期待">
-  <meta property="og:description" content="一款本地优先的 Android PDF 与图片整理工具。仍在开发中。">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="site.css">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="纸间 Paperfold">
+  <meta property="og:title" content="纸间 Paperfold — 本地 PDF 转 JPG、图片转 PDF 工具（开发中）">
+  <meta property="og:description" content="纸间 Paperfold 是一款本地优先的 Android PDF 与图片整理工具：PDF 转 JPG、JPG 转 PDF、PDF 压缩、加密 PDF、作品库与电脑互传。仍在开发中，尚未公开发布。">
   <meta property="og:url" content="https://kiwi9487.github.io/paperfold/">
   <meta property="og:image" content="https://kiwi9487.github.io/paperfold/assets/banner.png">
-  <link rel="canonical" href="https://kiwi9487.github.io/paperfold/">
-  <link rel="stylesheet" href="site.css">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="420">
+  <meta property="og:image:alt" content="纸间 Paperfold — 本地 PDF 转 JPG、图片转 PDF 工具（开发中）">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="纸间 Paperfold — 本地 PDF 转 JPG、图片转 PDF 工具（开发中）">
+  <meta name="twitter:description" content="纸间 Paperfold 是一款本地优先的 Android PDF 与图片整理工具：PDF 转 JPG、JPG 转 PDF、PDF 压缩、加密 PDF、作品库与电脑互传。仍在开发中，尚未公开发布。">
+  <meta name="twitter:image" content="https://kiwi9487.github.io/paperfold/assets/banner.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://kiwi9487.github.io/paperfold/#website",
+      "url": "https://kiwi9487.github.io/paperfold/",
+      "name": "纸间 Paperfold",
+      "inLanguage": [
+        "zh-CN"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://kiwi9487.github.io/paperfold/#app",
+      "name": "纸间 Paperfold",
+      "alternateName": "Paperfold",
+      "url": "https://kiwi9487.github.io/paperfold/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android 10+",
+      "description": "纸间 Paperfold 是一款本地优先的 Android PDF 与图片整理工具：PDF 转 JPG、JPG 转 PDF、PDF 压缩、加密 PDF、作品库与电脑互传。仍在开发中，尚未公开发布。",
+      "inLanguage": [
+        "zh-CN",
+        "en-GB",
+        "es-ES"
+      ],
+      "sameAs": [
+        "https://github.com/Kiwi9487/paperfold"
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Wenzhe Qiu",
+        "url": "https://github.com/Kiwi9487"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Wenzhe Qiu"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://kiwi9487.github.io/paperfold/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "现在可以下载吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "还不能。纸间仍在开发中，目前没有公开发布或公开下载链接；发布时会在 GitHub 仓库和本页公布。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "会上传我的 PDF 或照片吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。转换、压缩、预览和导出都在手机上完成；只有主动检查更新时才会访问更新源。电脑互传是可选的局域网连接，需要你主动发起并配对。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "有 iPhone 版吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前没有。纸间目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些语言？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "中文、English (UK) 和 Español。应用内可以切换，网站也提供三种语言页面。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "电脑功能需要什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "需要同一 Wi-Fi 下的 Windows 电脑和可选的电脑端服务。不连接电脑时，本地 PDF / 图片功能仍可完整使用。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
 
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./" aria-label="纸间 Paperfold 首页">
+      <a class="brand" href="./" aria-label="纸间 Paperfold">
         <img src="assets/icon.png" width="36" height="36" alt="">
-        <span>纸间 <b>Paperfold</b></span>
+        <span class="brand-primary">纸间</span>
+        <b class="brand-secondary">PAPERFOLD</b>
       </a>
-      <nav aria-label="页面导航">
-        <a href="#preview">预览</a>
+      <nav class="site-nav" aria-label="主导航">
         <a href="#features">功能</a>
-        <a href="#design">设计</a>
-        <a href="#progress">进度</a>
-        <a href="https://github.com/Kiwi9487/paperfold" rel="noopener">GitHub</a>
+          <a href="#preview">预览</a>
+          <a href="#how">如何使用</a>
+          <a href="#privacy">本地优先</a>
+          <a href="#faq">常见问题</a>
+          <a href="https://github.com/Kiwi9487/paperfold" rel="noopener">GitHub</a>
       </nav>
+      <nav class="language-switch" aria-label="语言">
+        <a aria-current="page" class="lang-link active" href="./" hreflang="zh-Hans" lang="zh-CN">中文</a>
+        <a class="lang-link" href="en/" hreflang="en-GB" lang="en-GB">English</a>
+        <a class="lang-link" href="es/" hreflang="es" lang="es">Español</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary aria-label="菜单"><span class="menu-bars" aria-hidden="true"></span></summary>
+        <nav>
+          <a href="#features">功能</a>
+          <a href="#preview">预览</a>
+          <a href="#how">如何使用</a>
+          <a href="#privacy">本地优先</a>
+          <a href="#faq">常见问题</a>
+          <a href="https://github.com/Kiwi9487/paperfold" rel="noopener">GitHub</a>
+        </nav>
+      </details>
     </div>
   </header>
 
@@ -38,27 +166,30 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">纸间 · PAPERFOLD · ANDROID</p>
-          <h1>把散落的纸页，<br><em>放回手里。</em></h1>
-          <p class="lead">一款本地优先的 PDF 与图片整理工具。转换、压缩、解锁与收藏，都在这台手机上安静完成。</p>
-
+          <p class="eyebrow">本地优先 · ANDROID PDF 工具</p>
+          <h1><span class="h1-brand">纸间 Paperfold</span>把散落的纸页，<br><em>放回手里。</em></h1>
+          <p class="lead">纸间 Paperfold 是一款本地优先的 Android PDF 与图片整理工具。转换、压缩、解锁与收藏，都在手机上安静完成。</p>
           <div class="status-pill" role="status">
             <span class="status-dot" aria-hidden="true"></span>
             开发中 · 敬请期待
           </div>
-          <p class="status-note">目前尚未公开发布，也还没有开放下载。<br>准备就绪后，会在这里和 GitHub 上公布。</p>
-
+          <p class="status-note">目前尚未公开发布，也还没有开放下载。准备就绪后，会在这里和 GitHub 上公布。</p>
           <div class="actions">
             <a class="button" href="#preview">先看看界面</a>
             <a class="button ghost" href="https://github.com/Kiwi9487/paperfold" rel="noopener">关注 GitHub</a>
           </div>
-
+          <div class="hero-badges">
+            <span class="badge">本地处理</span>
+            <span class="badge">无账号 · 无广告</span>
+            <span class="badge">Android 10+</span>
+            <span class="badge">中文 · English · Español</span>
+          </div>
           <p class="tagline">Between pages, everything flows.</p>
         </div>
 
-        <div class="hero-art" aria-label="纸间首页截图">
+        <div class="hero-art" aria-label="纸间首页，浅色主题">
           <div class="hero-glow" aria-hidden="true"></div>
-          <img class="hero-shot" src="assets/home-light.jpg" alt="纸间首页：暖纸色背景、衬线标题和 PDF 转换入口">
+          <img class="hero-shot" src="assets/home-light.jpg" width="720" height="1600" fetchpriority="high" decoding="async" alt="纸间首页，浅色主题">
           <div class="floating-card">
             <span>本地处理</span>
             <strong>No accounts. No ads.</strong>
@@ -84,30 +215,29 @@
           <h2>先瞥一眼。</h2>
           <p>暖纸色、衬线标题、手绘线稿，以及安静的动效。</p>
         </header>
-
         <div class="gallery">
           <figure>
-            <img src="assets/home-light.jpg" alt="纸间首页浅色主题" loading="lazy">
+            <img src="assets/home-light.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="首页 — PDF ↔ JPG · 本地转换">
             <figcaption><b>首页</b><span>PDF ↔ JPG · 本地转换</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/home-dark.jpg" alt="纸间首页深色主题" loading="lazy">
+            <img src="assets/home-dark.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="深色主题 — 暖纸色在夜里也安静">
             <figcaption><b>深色主题</b><span>暖纸色在夜里也安静</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/compress.jpg" alt="PDF 压缩，保留文字或转为扫描件" loading="lazy">
+            <img src="assets/compress.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="PDF 压缩 — 保留文字，或明确转为扫描件">
             <figcaption><b>PDF 压缩</b><span>保留文字，或明确转为扫描件</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/password.jpg" alt="加密 PDF 输入密码" loading="lazy">
+            <img src="assets/password.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="加密 PDF — 本机输入密码，不上传">
             <figcaption><b>加密 PDF</b><span>本机输入密码，不上传</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/works.jpg" alt="作品库、多选与回收站撤销" loading="lazy">
+            <img src="assets/works.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="作品库 — 搜索、批量分享、回收站撤销">
             <figcaption><b>作品库</b><span>搜索、批量分享、回收站撤销</span></figcaption>
           </figure>
           <figure>
-            <img src="assets/pc.jpg" alt="电脑页：搜索、上传与刷新" loading="lazy">
+            <img src="assets/pc.jpg" width="720" height="1600" loading="lazy" decoding="async" alt="电脑互传 — 同一 Wi-Fi 下连接自己的电脑">
             <figcaption><b>电脑互传</b><span>同一 Wi-Fi 下连接自己的电脑</span></figcaption>
           </figure>
         </div>
@@ -120,45 +250,44 @@
           <p class="eyebrow">WHAT IT DOES</p>
           <h2>不多不少，刚好把纸页整理好。</h2>
         </header>
-
         <div class="features">
           <article class="feature">
-            <span class="feature-no">01</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><rect x="9" y="11" width="7" height="5" rx="1"/><circle cx="12.5" cy="13.5" r="1"/></svg></span>
             <h3>PDF → JPG</h3>
             <p>按页导出高清图片，保持原始页序；可选页码与画质。</p>
           </article>
           <article class="feature">
-            <span class="feature-no">02</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.4"/><path d="M5 17l4-4 3 3 2-2 4 4"/></svg></span>
             <h3>JPG → PDF</h3>
             <p>多张照片合成一份 PDF，可调整顺序、纸张、方向和边距。</p>
           </article>
           <article class="feature">
-            <span class="feature-no">03</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8l3 3v9l-3 3H8l-3-3V7z"/><path d="M9 10h6M9 14h6"/><path d="M17 18l3 3M20 18l-3 3"/></svg></span>
             <h3>PDF 压缩</h3>
             <p>保留文字与矢量，或明确选择“转为扫描件”；不悄悄把文字变糊。</p>
           </article>
           <article class="feature">
-            <span class="feature-no">04</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.2"/></svg></span>
             <h3>加密 PDF</h3>
             <p>在本机输入密码后预览、转换与压缩；密码不会上传，也不会写进队列草稿。</p>
           </article>
           <article class="feature">
-            <span class="feature-no">05</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 11h8M8 15h5"/></svg></span>
             <h3>作品库</h3>
             <p>按标题、来源或文件夹搜索，多选分享；删除先进回收站，可恢复与撤销。</p>
           </article>
           <article class="feature">
-            <span class="feature-no">06</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h11M4 17h7"/><circle cx="18" cy="16" r="3"/><path d="M18 14.8v1.4l1 .6"/></svg></span>
             <h3>后台转换</h3>
             <p>转换交给前台服务；收起进度条后继续运行，进程被回收后队列草稿可恢复。</p>
           </article>
           <article class="feature">
-            <span class="feature-no">07</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M8 18h8M12 14v4"/><rect x="16" y="9" width="5" height="9" rx="1"/></svg></span>
             <h3>电脑互传</h3>
             <p>同一 Wi-Fi 下直连可选电脑端：浏览文件、手机上传到电脑，不经过云。</p>
           </article>
           <article class="feature">
-            <span class="feature-no">08</span>
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-2.8 7.4-7 9-4.2-1.6-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
             <h3>本地优先</h3>
             <p>没有账号、没有广告、没有分析统计；转换、预览和导出都在手机上完成。</p>
           </article>
@@ -167,13 +296,39 @@
       </div>
     </section>
 
-    <section id="design" class="section">
+    <section id="how" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">HOW IT WORKS</p>
+          <h2>三步，把纸页收好。</h2>
+        </header>
+        <div class="steps">
+          <article class="step">
+            <span class="step-no">01</span>
+            <h3>选择文件</h3>
+            <p>PDF、照片或一份需要压缩的文档，用系统选择器挑出来。</p>
+          </article>
+          <article class="step">
+            <span class="step-no">02</span>
+            <h3>决定怎么处理</h3>
+            <p>页序、画质、纸张、压缩方式或 PDF 密码；每个选择都写得明明白白。</p>
+          </article>
+          <article class="step">
+            <span class="step-no">03</span>
+            <h3>保存到自己的手机</h3>
+            <p>图片进入相册，PDF 进入下载目录；作品库还能找回、分享或撤销。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="design" class="section tinted">
       <div class="wrap design-grid">
         <div class="design-copy">
           <p class="eyebrow">DESIGNED TO FEEL QUIET</p>
           <h2>像一本工具书，<br>不像一条通知。</h2>
           <p>暖纸色、弥散的纸张阴影、衬线标题和线稿插图，让 PDF 工具安静下来。图标保持同一套线性语言；动效只在你需要的时候出现。</p>
-          <p>中文界面叫「纸间」，英语与西语界面叫 <b>Paperfold</b>。界面提供完整的深色主题、减少动效开关，以及大字体、横屏与平板的布局基线。</p>
+          <p>中文界面叫「纸间」，英语与西语界面叫 Paperfold。支持深色主题与减少动效，也做过大字体、横屏与平板的布局基线。</p>
           <ul class="ticks">
             <li>浅色 / 深色两套暖纸色主题</li>
             <li>中文、English (UK)、Español</li>
@@ -183,14 +338,14 @@
         </div>
         <div class="design-art">
           <figure class="stack">
-            <img src="assets/home-dark.jpg" alt="深色主题首页" loading="lazy">
-            <img src="assets/pc-folders.jpg" alt="电脑页文件夹入口" loading="lazy">
+            <img src="assets/home-dark.jpg" width="360" height="800" loading="lazy" decoding="async" alt="深色主题">
+            <img src="assets/pc-folders.jpg" width="360" height="800" loading="lazy" decoding="async" alt="电脑互传">
           </figure>
         </div>
       </div>
     </section>
 
-    <section class="section tinted privacy">
+    <section id="privacy" class="section privacy">
       <div class="wrap">
         <header class="section-head">
           <p class="eyebrow">LOCAL FIRST</p>
@@ -205,7 +360,7 @@
       </div>
     </section>
 
-    <section id="progress" class="section">
+    <section id="progress" class="section tinted">
       <div class="wrap progress-wrap">
         <header class="section-head">
           <p class="eyebrow">WORK IN PROGRESS</p>
@@ -217,8 +372,8 @@
           <li class="done">作品库、搜索、批量操作与回收站</li>
           <li class="done">后台转换、通知与任务草稿</li>
           <li class="done">深色主题、减少动效与视觉基线</li>
-          <li>发布前的安装与更新体验</li>
-          <li>更完整的帮助说明与公开发布信息</li>
+          <li class="">发布前的安装与更新体验</li>
+          <li class="">更完整的帮助说明与公开发布信息</li>
         </ul>
         <div class="coming-soon">
           <span class="status-dot" aria-hidden="true"></span>
@@ -230,9 +385,40 @@
       </div>
     </section>
 
+    <section id="faq" class="section">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2>你可能想先知道。</h2>
+        </header>
+        <div class="faq-grid">
+          <details class="faq">
+            <summary>现在可以下载吗？</summary>
+            <p>还不能。纸间仍在开发中，目前没有公开发布或公开下载链接；发布时会在 GitHub 仓库和本页公布。</p>
+          </details>
+          <details class="faq">
+            <summary>会上传我的 PDF 或照片吗？</summary>
+            <p>不会。转换、压缩、预览和导出都在手机上完成；只有主动检查更新时才会访问更新源。电脑互传是可选的局域网连接，需要你主动发起并配对。</p>
+          </details>
+          <details class="faq">
+            <summary>有 iPhone 版吗？</summary>
+            <p>目前没有。纸间目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。</p>
+          </details>
+          <details class="faq">
+            <summary>支持哪些语言？</summary>
+            <p>中文、English (UK) 和 Español。应用内可以切换，网站也提供三种语言页面。</p>
+          </details>
+          <details class="faq">
+            <summary>电脑功能需要什么？</summary>
+            <p>需要同一 Wi-Fi 下的 Windows 电脑和可选的电脑端服务。不连接电脑时，本地 PDF / 图片功能仍可完整使用。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <section class="cta">
       <div class="wrap cta-inner">
-        <img src="assets/icon.png" width="68" height="68" alt="">
+        <img src="assets/icon.png" width="68" height="68" loading="lazy" alt="">
         <div>
           <p class="eyebrow">STAY TUNED</p>
           <h2>准备好了，再打开这一页。</h2>
@@ -245,9 +431,16 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p><b>纸间 Paperfold</b> · 开发中，敬请期待</p>
+      <p><b>纸间 Paperfold · 开发中，敬请期待</b></p>
+      <p>Paperfold 是一款本地优先的 Android PDF 与图片工具，目前正在开发中。</p>
+      <nav class="footer-langs" aria-label="语言">
+        
+        <a href="./" hreflang="zh-Hans">中文</a>
+        <a href="en/" hreflang="en-GB">English</a>
+        <a href="es/" hreflang="es">Español</a>
+    
+      </nav>
       <p>© 2026 Wenzhe Qiu. All rights reserved. 尚未开源。</p>
-      <p class="footer-en">Paperfold is a local-first Android PDF and photo toolkit, currently in development. No public download yet.</p>
     </div>
   </footer>
 </body>
