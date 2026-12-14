@@ -29,7 +29,7 @@ Paperfold es una herramienta **local-first** para Android. Convierte, comprime, 
 <p align="center">
   <img src="docs/assets/compress.jpg" width="30%" alt="Compresión PDF: conservar texto o rasterizar">
   <img src="docs/assets/password.jpg" width="30%" alt="Entrada de contraseña para un PDF protegido">
-  <img src="docs/assets/works.jpg" width="30%" alt="Biblioteca de obras y papelera con deshacer">
+  <img src="docs/assets/works.jpg" width="30%" alt="Biblioteca de obras con búsqueda, orden, selección múltiple y papelera">
 </p>
 
 ## Qué hace
@@ -38,7 +38,7 @@ Paperfold es una herramienta **local-first** para Android. Convierte, comprime, 
 - **JPG → PDF**: combina fotos en un PDF; ajusta orden, tamaño de papel, orientación y márgenes.
 - **Compresión PDF**: elige **Conservar texto** o **Rasterizar** de forma explícita, sin emborronar a escondidas.
 - **PDF con contraseña**: previsualiza, convierte y comprime tras desbloquear en el móvil; la contraseña nunca se sube.
-- **Obras**: búsqueda, envío por lotes, papelera y deshacer; lo eliminado se puede recuperar.
+- **Obras**: busca por título, origen o carpeta, filtra imágenes o PDF, ordena por fecha o título; comparte en lote y recupera lo eliminado en la papelera durante 30 días.
 - **Conversión en segundo plano y colas**: al minimizar el progreso el trabajo sigue; los borradores de cola se recuperan si el proceso se cierra.
 - **Conexión opcional con PC**: explora un ordenador en la misma Wi-Fi y envía archivos desde el móvil sin nube.
 - **Tres idiomas**: chino, English (UK) y español; la web también está en los tres.
@@ -48,7 +48,7 @@ Paperfold es una herramienta **local-first** para Android. Convierte, comprime, 
 ## Diseñado para la calma
 
 - Papel cálido, titulares con serifa y trazos a mano, como un libro de consulta tranquilo.
-- Una sola familia de iconos lineales, movimiento contenido y un tema oscuro completo.
+- Una familia de iconos lineales dibujada a partir del icono de la aplicación, compartida por la app, la web, los recursos de GitHub y la página de PC, con movimiento contenido y un tema oscuro completo.
 - **Reducir movimiento** y referencias de maquetación para texto grande, horizontal, tableta y textos largos en español.
 - En chino se llama 纸间; en inglés y español, **Paperfold**.
 
@@ -61,7 +61,7 @@ Paperfold es una herramienta **local-first** para Android. Convierte, comprime, 
 
 ## Estado actual
 
-- [x] Conversión local, compresión, PDF con contraseña, Obras y búsqueda;
+- [x] Conversión local, compresión, PDF con contraseña y Obras con búsqueda, filtros, orden, selección múltiple y papelera;
 - [x] Conversión en segundo plano, notificaciones y borradores de cola;
 - [x] Tema oscuro, Reducir movimiento y referencias de texto al 150%;
 - [ ] Experiencia de instalación y actualización antes del lanzamiento;

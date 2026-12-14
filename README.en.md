@@ -29,7 +29,7 @@ Paperfold is a **local-first** Android toolkit. Convert, compress, unlock and or
 <p align="center">
   <img src="docs/assets/compress.jpg" width="30%" alt="PDF compression: keep text or rasterise">
   <img src="docs/assets/password.jpg" width="30%" alt="Entering a password for a protected PDF">
-  <img src="docs/assets/works.jpg" width="30%" alt="Works library and Trash undo">
+  <img src="docs/assets/works.jpg" width="30%" alt="Works library with search, sorting, multi-select and Trash">
 </p>
 
 ## What it does
@@ -38,7 +38,7 @@ Paperfold is a **local-first** Android toolkit. Convert, compress, unlock and or
 - **JPG → PDF**: combine photos into a PDF; adjust order, paper size, orientation and margins.
 - **PDF compression**: choose **Keep text** or **Rasterise** explicitly — no silent blurring.
 - **Password PDFs**: preview, convert and compress after unlocking locally; passwords never leave the phone.
-- **Works**: search, batch sharing, Trash and undo; deleted items can be restored.
+- **Works**: search titles, sources and folders; filter images or PDFs; sort by newest, oldest or title; share in bulk; deleted items can be restored from Trash for 30 days.
 - **Background conversion and queues**: minimising progress keeps the work running; queue drafts recover if the process is reclaimed.
 - **Optional PC transfer**: browse a computer on the same Wi-Fi and send files from the phone without a cloud.
 - **Three languages**: Chinese, English (UK) and Español; the showcase site has all three too.
@@ -48,7 +48,7 @@ Paperfold is a **local-first** Android toolkit. Convert, compress, unlock and or
 ## Designed to feel quiet
 
 - Warm paper, serif headlines and hand-drawn line art — like a quiet reference book.
-- One outlined icon language, restrained motion and a complete dark theme.
+- One line-icon family drawn from the phone's launcher icon — shared by the app, the showcase site, GitHub visuals and the PC page — with restrained motion and a complete dark theme.
 - **Reduce motion**, plus layout baselines for large text, landscape, tablets and long Spanish copy.
 - Chinese calls it 纸间; English and Spanish call it **Paperfold**.
 
@@ -61,7 +61,7 @@ Paperfold is a **local-first** Android toolkit. Convert, compress, unlock and or
 
 ## Where it is now
 
-- [x] Local conversion, compression, password PDFs, Works and search;
+- [x] Local conversion, compression, password PDFs, and Works search, filters, sorting, multi-select and Trash;
 - [x] Background conversion, notifications and queue drafts;
 - [x] Dark theme, Reduce motion and 150% text baselines;
 - [ ] Install and update experience before release;
