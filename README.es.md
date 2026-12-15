@@ -4,15 +4,15 @@
 
 # Paperfold
 
-**Una herramienta local-first para PDF y fotos en Android y PC Windows.**
+**Una herramienta local-first para PDF y fotos: la app Paperfold para Android y Paperfold PC para Windows.**
 
-Paperfold convierte PDF en JPG, compone PDF con fotos, comprime y desbloquea archivos protegidos y reúne todo en una biblioteca Works tranquila en tu móvil. Un compañero independiente para Windows mueve archivos en ambos sentidos por tu propia red local.
+Paperfold convierte PDF en JPG, compone PDF con fotos, comprime archivos, abre PDF con contraseña y reúne todo en una colección de Trabajos tranquila en tu móvil. Paperfold PC es una app de escritorio independiente para Windows que mueve archivos en ambos sentidos por tu propia Wi-Fi.
 
 > **Early access · pruebas públicas**  
-> Es una versión pública de prueba; las funciones, la interfaz y la instalación seguirán cambiando. La APK de Android y el instalador de Windows están disponibles en la [página de descargas](https://kiwi9487.github.io/paperfold/es/download/). El instalador de Windows aún no está firmado y SmartScreen puede avisar en el primer inicio. Descarga solo desde esa página o el [canal de actualizaciones](https://github.com/Kiwi9487/paperfold-updates).
+> Es una versión pública de prueba; las funciones, la interfaz y la instalación seguirán cambiando. La APK de Android y el instalador de Paperfold PC están disponibles en la [página de descargas](https://kiwi9487.github.io/paperfold/es/download/). El instalador de Paperfold PC aún no está firmado y SmartScreen puede avisar al ejecutarlo. Descarga solo desde esa página o el [canal de actualizaciones](https://github.com/Kiwi9487/paperfold-updates).
 
-**Descargas:** [APK de Android e instalador de Windows](https://kiwi9487.github.io/paperfold/es/download/)  
 **Web:** [中文](https://kiwi9487.github.io/paperfold/) · [English](https://kiwi9487.github.io/paperfold/en/) · [Español](https://kiwi9487.github.io/paperfold/es/)  
+**Descargas:** [APK de Android e instalador de Paperfold PC](https://kiwi9487.github.io/paperfold/es/download/)  
 **Sugerencias:** [GitHub Issues](https://github.com/Kiwi9487/paperfold/issues)  
 **Canal de actualizaciones:** [Kiwi9487/paperfold-updates](https://github.com/Kiwi9487/paperfold-updates)
 
@@ -21,61 +21,88 @@ Paperfold convierte PDF en JPG, compone PDF con fotos, comprime y desbloquea arc
 ## Un primer vistazo
 
 <p align="center">
-  <img src="docs/assets/overview-es.jpg" alt="Pantallas de Paperfold: Obras, compresión PDF y PDF con contraseña" width="92%">
+  <img src="docs/assets/overview-es.jpg" alt="Pantallas de Paperfold: Trabajos, compresión de archivos y PDF con contraseña" width="92%">
 </p>
+
+## Cómo empezar
+
+**Paperfold para Android**
+
+1. Descarga la APK desde la página de descargas.
+2. Instálala y abre Paperfold; la guía «Cómo funciona Paperfold» de la primera apertura explica PDF → JPG, JPG → PDF, la pestaña PC y la importación de archivos.
+3. Puedes volver a abrir la guía en Ajustes → Cómo funciona Paperfold y buscar versiones nuevas en Ajustes → Actualizar la app.
+
+**Paperfold PC para Windows**
+
+1. Descarga y ejecuta el instalador de Paperfold PC. Si SmartScreen avisa, elige «Más información» → «Ejecutar de todas formas».
+2. Paperfold PC arranca con Windows y permanece en la bandeja del sistema.
+3. Abre la **página de estado de Paperfold PC** desde la bandeja (`http://127.0.0.1:8787/`). El código de emparejamiento, las carpetas compartidas y la bandeja de entrada se gestionan en esta página local; el código y los ajustes solo se muestran en este PC.
+
+La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de entrada es `Documentos\Paperfold\Inbox`; puedes cambiarlas en la página de estado de Paperfold PC. Para evitar que Paperfold PC se inicie con Windows, desactívalo en Configuración de Windows → Aplicaciones → Inicio. Si el icono no aparece en la bandeja, pulsa `^` en la barra de tareas para mostrar los iconos ocultos.
+
+**Conectar los dos (opcional)**
+
+1. Conecta el móvil y el PC a la misma Wi-Fi (la misma red local).
+2. Abre Paperfold en el móvil y entra en la pestaña PC.
+3. Lee el código de emparejamiento de 6 cifras en la página de estado de Paperfold PC e introdúcelo en el móvil.
+4. Empareja una vez y el móvil se reconectará automáticamente la próxima vez. Una actualización sobre la versión instalada conserva el emparejamiento; si desinstalas y reinstalas Paperfold PC o cambias de PC, el emparejamiento cambia y Paperfold pide el nuevo código.
+
+- **Enviar al PC**: elige un archivo en el móvil y envíalo a la bandeja de entrada del PC.
+- **Guardar en el móvil**: explora o busca archivos de Paperfold PC en la pestaña PC del móvil y guárdalos en el móvil.
+- **Desinstalar Paperfold PC**: consulta la sección de desinstalación al final de la página de estado de Paperfold PC, o abre Configuración de Windows → Aplicaciones y desinstala Paperfold PC allí (en Windows 10 se llama «Aplicaciones y características»; en Windows 11, «Aplicaciones instaladas»). Desinstalar elimina el programa y su configuración local (incluyendo la configuración, los registros y la información de emparejamiento), pero no borra las carpetas compartidas ni los archivos de la bandeja de entrada.
 
 ## Qué hace
 
-**App Android**
+**Paperfold para Android**
 
 - **PDF → JPG**: exporta una imagen de alta calidad por página, conservando el orden; elige páginas y 150/200/300 ppp.
 - **JPG → PDF**: combina fotos en un PDF con orden, tamaño de papel, orientación y márgenes explícitos.
-- **Compresión PDF**: elige **Conservar texto** o **Rasterizar** de forma explícita, sin emborronar a escondidas.
-- **PDF con contraseña**: previsualiza, convierte y comprime tras desbloquearlo en el móvil; la contraseña nunca se sube ni se guarda en borradores.
-- **Works**: busca por título, origen o carpeta; filtra imágenes o PDF; ordena por fecha o título; comparte en lote; lo eliminado espera 30 días en la papelera.
+- **Comprimir archivos**: comprime PDF y fotos; en PDF puedes elegir **Conservar texto** o **Rasterizar** de forma explícita, sin emborronar a escondidas.
+- **PDF con contraseña**: previsualiza, convierte y comprime PDF con contraseña en el móvil; la contraseña nunca se sube ni se guarda en borradores.
+- **Trabajos**: busca por título, origen o carpeta; filtra imágenes o PDF; ordena por fecha o título; comparte en lote; lo eliminado espera 30 días en la papelera.
 - **Conversión en segundo plano y colas**: el progreso sigue al minimizar; los borradores de cola se recuperan si el proceso se cierra.
-- **Guía inicial**: una introducción breve a los tres flujos principales, la importación y el permiso de notificaciones; se puede abrir de nuevo desde Ajustes.
-- **Diagnóstico manual**: crea un informe que se queda en el móvil y se comparte solo si tú lo decides; los nombres y rutas de archivos están desactivados por defecto.
+- **Cómo funciona Paperfold**: la guía inicial explica los flujos principales, la importación y el permiso de notificaciones; se puede reabrir desde Ajustes.
+- **Exportar diagnóstico**: crea un informe que se queda en el móvil y se comparte solo si tú lo decides; los nombres y rutas de archivos están desactivados por defecto.
 
-**Compañero para Windows**
+**Paperfold PC para Windows**
 
-- **Paperfold PC**: app independiente para la bandeja del sistema, con inicio opcional junto a Windows; reabre su página de estado en el navegador desde la bandeja.
-- **Emparejamiento y carpetas**: consulta el código, elige carpetas compartidas y la bandeja de entrada en la página del navegador; el móvil y el PC deben estar en la misma Wi-Fi.
-- **Actualizaciones y desinstalación**: busca actualizaciones desde la bandeja; al desinstalar se detiene el servicio y se borra la configuración propia de la app, sin tocar las carpetas compartidas.
-- **Requisitos**: Windows 10 / 11 x64. El instalador aún no está firmado y puede mostrar un aviso de SmartScreen al abrirlo por primera vez.
+- App de escritorio independiente: permanece en la bandeja del sistema y arranca con Windows; desde la bandeja puedes abrir la página de estado de Paperfold PC, buscar actualizaciones o salir.
+- La página de estado muestra el código de emparejamiento y permite elegir carpetas compartidas y la bandeja de entrada; el móvil y el PC deben estar en la misma Wi-Fi.
+- Los archivos enviados desde el móvil se guardan en la bandeja de entrada; si está fuera de las carpetas compartidas, Paperfold PC la comparte aparte con el móvil.
+- Windows 10 / 11 x64. El instalador aún no está firmado y puede mostrar un aviso de SmartScreen al ejecutarlo.
 
 ## Diseño
 
-- Una **familia de iconos** nacida del icono de la app: los mismos trazos redondeados, hoja doblada y sello naranja recorren la app, la web, GitHub y la página de PC.
-- Las cuatro páginas principales comparten cabecera, márgenes, esquinas y margen inferior. El sello de Works, la tarjeta del PC y los controles de Ajustes conservan su carácter.
+- Una **familia de iconos** nacida del icono de la app: los mismos trazos redondeados, hoja doblada y sello naranja recorren Paperfold, el sitio web y la página de estado de Paperfold PC.
+- Las cuatro páginas principales comparten cabecera, márgenes, esquinas y margen inferior. El sello de Trabajos, la tarjeta de la pestaña PC y los controles de Ajustes conservan su carácter.
 - Papel cálido, sombras suaves, titulares con serifa y movimiento contenido; **Reducir movimiento** está disponible.
-- La web de presentación es HTML/CSS estática, con un pequeño script local de movimiento y fuentes propias; respeta Reducir movimiento y no usa scripts de seguimiento.
-- La página de estado del PC sigue el mismo lenguaje visual de papel, en lugar de parecer otra herramienta de administración.
+- El sitio web es HTML/CSS estática, con un pequeño script local de movimiento y fuentes propias; respeta Reducir movimiento y no usa scripts de seguimiento.
+- La página de estado de Paperfold PC sigue el mismo lenguaje visual de papel, en lugar de parecer otra herramienta de administración.
 
 ## Local primero
 
 - Sin cuentas, sin anuncios, sin analíticas automáticas y sin SDK de analíticas ni de informes de fallos.
 - La conversión, la vista previa y la exportación ocurren en el móvil.
-- Android solo consulta la fuente de actualización cuando lo pides. Paperfold PC revisa su manifiesto de actualización al arrancar y desde la bandeja.
-- La conexión con el PC se queda en tu red local y solo se inicia cuando emparejas y la activas.
+- La app de Android solo consulta la fuente de actualización cuando lo pides. Paperfold PC revisa su manifiesto de actualización al arrancar y desde la bandeja.
+- El móvil y Paperfold PC solo se comunican por tu red local Wi-Fi. El servicio de Paperfold PC escucha solo en la red local; no reenvíes el puerto 8787 a Internet.
 - Los informes de diagnóstico se generan en el dispositivo y solo salen cuando los exportas y compartes tú.
 
 ## Estado actual
 
-- [x] Conversión local, compresión y PDF con contraseña;
-- [x] Works con búsqueda, filtros, orden, selección múltiple y papelera;
+- [x] Conversión local, compresión de archivos y PDF con contraseña;
+- [x] Trabajos con búsqueda, filtros, orden, selección múltiple y papelera;
 - [x] Conversión en segundo plano, notificaciones y borradores de cola;
 - [x] Familia de iconos y estructura coherente de las páginas principales;
-- [x] Guía inicial, entrada de ayuda y exportación manual de diagnóstico;
-- [x] Compañero para Windows: bandeja, inicio automático, página de estado, gestión de carpetas, actualización y desinstalación limpia;
-- [x] Página pública de descargas early access (Android + Windows);
+- [x] Cómo funciona Paperfold, entrada de ayuda y Exportar diagnóstico;
+- [x] Paperfold PC: bandeja, inicio automático, página de estado, carpetas compartidas, bandeja de entrada, actualización y desinstalación limpia;
+- [x] Página pública de descargas early access (Android + Paperfold PC);
 - [ ] Versión final (fecha por confirmar).
 
 ## Tecnología
 
 - **Android** 10+ (API 29+), Kotlin + Jetpack Compose, PdfBox-Android
-- **Paperfold PC**: Windows 10 / 11 x64; app de bandeja con un servicio local incluido
-- La web aloja sus propias fuentes Manrope y Noto Serif SC (OFL)
+- **Paperfold PC**: Windows 10 / 11 x64; app de escritorio para Windows con un servicio local incluido
+- El sitio web aloja sus propias fuentes Manrope y Noto Serif SC (OFL)
 
 ---
 

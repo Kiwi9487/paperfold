@@ -4,15 +4,15 @@
 
 # Paperfold
 
-**A local-first PDF and photo toolkit for Android and Windows PC.**
+**A local-first PDF and photo toolkit: the Paperfold Android app plus Paperfold PC for Windows.**
 
-Paperfold turns PDFs into JPGs, builds PDFs from photos, compresses and unlocks protected files, and keeps everything in one calm Works library on your phone. A standalone Windows companion lets files move both ways over your own local network.
+Paperfold turns PDFs into JPGs, builds PDFs from photos, compresses files, opens password-protected PDFs and keeps everything in one calm Works collection on your phone. Paperfold PC is a standalone Windows desktop app that moves files both ways over your own Wi-Fi.
 
 > **Early access · public testing**  
-> This is a public test release; features, interface and installation will keep changing. The Android APK and Windows installer are available from the [download page](https://kiwi9487.github.io/paperfold/en/download/). The Windows installer is not signed yet and SmartScreen may warn on first launch. Get installers only from the download page or the [update channel](https://github.com/Kiwi9487/paperfold-updates).
+> This is a public test release; features, interface and installation will keep changing. The Android APK and Paperfold PC installer are available from the [download page](https://kiwi9487.github.io/paperfold/download/). The Paperfold PC installer is not signed yet and SmartScreen may warn when you run it. Get installers only from the download page or the [update channel](https://github.com/Kiwi9487/paperfold-updates).
 
-**Download:** [Android APK and Windows installer](https://kiwi9487.github.io/paperfold/en/download/)  
-**Showcase:** [中文](https://kiwi9487.github.io/paperfold/) · [English](https://kiwi9487.github.io/paperfold/en/) · [Español](https://kiwi9487.github.io/paperfold/es/)  
+**Website:** [中文](https://kiwi9487.github.io/paperfold/) · [English](https://kiwi9487.github.io/paperfold/en/) · [Español](https://kiwi9487.github.io/paperfold/es/)  
+**Download:** [Android APK and Paperfold PC installer](https://kiwi9487.github.io/paperfold/en/download/)  
 **Feedback:** [GitHub Issues](https://github.com/Kiwi9487/paperfold/issues)  
 **Update channel:** [Kiwi9487/paperfold-updates](https://github.com/Kiwi9487/paperfold-updates)
 
@@ -21,61 +21,88 @@ Paperfold turns PDFs into JPGs, builds PDFs from photos, compresses and unlocks 
 ## A first look
 
 <p align="center">
-  <img src="docs/assets/overview-en.jpg" alt="Paperfold screens: Works, PDF compression and password PDFs" width="92%">
+  <img src="docs/assets/overview-en.jpg" alt="Paperfold screens: Works, compressing files and password PDFs" width="92%">
 </p>
+
+## Getting started
+
+**Paperfold for Android**
+
+1. Download the APK from the download page.
+2. Install it and open Paperfold; the first-run “How Paperfold works” guide covers PDF → JPG, JPG → PDF, the PC tab and importing files.
+3. Reopen the guide from Settings → How Paperfold works, and check for new versions under Settings → Update Paperfold.
+
+**Paperfold PC for Windows**
+
+1. Download and run the Paperfold PC installer. If SmartScreen warns, choose “More info” → “Run anyway”.
+2. Paperfold PC starts with Windows and stays in the system tray.
+3. Open the **Paperfold PC status page** from the tray (`http://127.0.0.1:8787/`). The pairing code, shared folders and inbox are managed on this local page; the pairing code and settings are shown only on this PC.
+
+The default shared folder is `Documents\Paperfold` and the inbox is `Documents\Paperfold\Inbox`; change them on the Paperfold PC status page. To stop Paperfold PC starting with Windows, turn it off in Windows Settings → Apps → Startup. If the tray icon is hidden, expand the hidden icons with `^` on the taskbar.
+
+**Connecting the two (optional)**
+
+1. Put your phone and PC on the same Wi-Fi (the same local network).
+2. Open Paperfold on the phone and go to the PC tab.
+3. Read the 6-digit pairing code on the Paperfold PC status page and enter it on the phone.
+4. Pair once and the phone reconnects automatically next time. An in-place upgrade keeps the pairing; after uninstalling and reinstalling Paperfold PC, or moving to another PC, the pairing changes and Paperfold asks for the new code.
+
+- **Send to PC**: choose a file on the phone and send it to the inbox on the PC.
+- **Save to phone**: browse or search files on Paperfold PC in the phone’s PC tab and save them to the phone.
+- **Uninstall Paperfold PC**: see the uninstall section at the bottom of the Paperfold PC status page, or open Windows Settings → Apps and uninstall Paperfold PC there (Windows 10 calls it “Apps & features”; Windows 11 calls it “Installed apps”). Uninstalling removes the program and its local settings (including configuration, logs and pairing information) but leaves shared folders and inbox files untouched.
 
 ## What it does
 
-**Android app**
+**Paperfold for Android**
 
 - **PDF → JPG**: export one high-quality image per page, preserving order; pick page ranges and 150/200/300 dpi.
 - **JPG → PDF**: combine photos into one PDF with explicit order, paper size, orientation and margins.
-- **PDF compression**: choose **Keep text** or **Rasterise** explicitly — no silent blurring.
-- **Password PDFs**: preview, convert and compress after unlocking locally; passwords are never uploaded or written to queue drafts.
+- **Compress files**: compress PDFs and photos; PDFs let you choose **Keep text** or **Rasterise** explicitly — no silent blurring.
+- **Password PDFs**: preview, convert and compress password-protected PDFs locally; passwords are never uploaded or written to queue drafts.
 - **Works**: search titles, sources and folders; filter images or PDFs; sort by date or title; share in bulk; deleted items stay in Trash for 30 days.
 - **Background conversion and queues**: progress continues when minimised; queue drafts recover if the process is reclaimed.
-- **First-run guide**: a short introduction to the three main flows, importing and notification permission; reopen it from Settings.
-- **Manual diagnostics**: create a report that stays on the phone and share it only if you choose; file names and paths are off by default.
+- **How Paperfold works**: the first-run guide explains the main flows, importing and the notification permission; reopen it from Settings.
+- **Export diagnostics**: create a report that stays on the phone and share it only if you choose; file names and paths are off by default.
 
-**Windows companion**
+**Paperfold PC for Windows**
 
-- **Paperfold PC**: a standalone tray app with optional start with Windows; reopen the browser status page from the tray at any time.
-- **Pairing and sharing**: read the pairing code, choose shared folders and the inbox in the browser page; phone and PC must be on the same Wi-Fi.
-- **Updates and removal**: check for updates from the tray; uninstall stops the service and removes the app's own configuration without deleting shared folders.
-- **Requirements**: Windows 10 / 11 x64. The installer is not signed yet and may show a SmartScreen warning on first launch.
+- A standalone Windows desktop app: stays in the system tray and starts with Windows; open the Paperfold PC status page, check for updates or quit from the tray.
+- The status page shows the pairing code and lets you choose shared folders and the inbox; phone and PC must be on the same Wi-Fi.
+- Files sent from the phone go to the inbox; if the inbox is outside your shared folders, Paperfold PC shares it with the phone separately.
+- Windows 10 / 11 x64. The installer is not signed yet and may show a SmartScreen warning when you run it.
 
 ## Craft
 
-- One **icon family**, drawn from the phone's launcher mark: the same rounded strokes, folded page and orange seal carry through the app, the website, GitHub and the PC page.
-- The four main pages share one masthead, spacing, corner radii and bottom inset. The Works seal, the PC device card and the Settings controls keep their own personality.
+- One **icon family**, drawn from the phone's launcher mark: the same rounded strokes, folded page and orange seal carry through Paperfold, the website and the Paperfold PC status page.
+- The four main pages share one masthead, spacing, corner radii and bottom inset. The Works seal, the PC tab device card and the Settings controls keep their own personality.
 - Warm paper, soft shadows, serif headlines and restrained motion; **Reduce Motion** is supported.
-- The showcase site is static HTML/CSS with a small local motion script and self-hosted fonts; it respects Reduce Motion and uses no tracking scripts.
-- The PC status page follows the same paper visual language instead of looking like a separate admin tool.
+- The website is static HTML/CSS with a small local motion script and self-hosted fonts; it respects Reduce Motion and uses no tracking scripts.
+- The Paperfold PC status page follows the same paper visual language instead of looking like a separate admin tool.
 
 ## Local-first
 
 - No accounts, no ads, no automatic analytics, and no analytics or crash-reporting SDK.
 - Conversion, preview and export happen on the phone.
-- Android contacts the update source only when you ask. Paperfold PC checks its update manifest at launch and from the tray.
-- PC transfer stays on your local network and only runs when you pair and start it.
+- The Android app contacts the update source only when you check for updates. Paperfold PC checks its update manifest at launch and from the tray.
+- Phone and Paperfold PC communicate only over your local Wi-Fi network. The Paperfold PC service listens on the local network only; do not forward port 8787 to the internet.
 - Diagnostic reports are generated on-device and leave only when you export and share them yourself.
 
 ## Current progress
 
-- [x] Local conversion, compression and password PDFs;
-- [x] Works with search, filters, sorting, multi-select and Trash;
+- [x] Local conversion, compressing files and password PDFs;
+- [x] Works: search, filters, sorting, multi-select and Trash;
 - [x] Background conversion, notifications and queue drafts;
 - [x] Unified icon family and a consistent main-page structure;
-- [x] First-run guide, help entry and manual diagnostics export;
-- [x] Windows companion: tray, auto-start, browser status page, sharing controls, update check and clean uninstall;
-- [x] Public early access download page (Android + Windows);
+- [x] How Paperfold works, help entry and Export diagnostics;
+- [x] Paperfold PC: tray, auto-start, Paperfold PC status page, shared folders, inbox, update check and clean uninstall;
+- [x] Public early access download page (Android + Paperfold PC);
 - [ ] Final release (date to be confirmed).
 
 ## Tech
 
 - **Android** 10+ (API 29+), Kotlin + Jetpack Compose, PdfBox-Android
-- **Paperfold PC**: Windows 10 / 11 x64; tray app with a bundled local service
-- The showcase site self-hosts Manrope and Noto Serif SC (OFL)
+- **Paperfold PC**: Windows 10 / 11 x64; Windows desktop app with a bundled local service
+- The website self-hosts Manrope and Noto Serif SC (OFL)
 
 ---
 

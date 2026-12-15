@@ -1,7 +1,7 @@
 {
   "name": "纸间 Paperfold",
   "short_name": "Paperfold",
-  "description": "A local-first PDF and photo toolkit for Android and Windows PC.",
+  "description": "A local-first PDF and photo toolkit for Android and Paperfold PC.",
   "start_url": "https://kiwi9487.github.io/paperfold/",
   "display": "standalone",
   "background_color": "#f7f1e7",
