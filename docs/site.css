@@ -1664,11 +1664,22 @@ html[lang="zh-CN"] .download-hero-copy h1 { font-size: clamp(3rem, 5.2vw, 5.1rem
   .has-motion .dev-panel.is-visible .dev-list li:nth-child(9) { --tick: 8; }
   .has-motion .dev-panel.is-visible .is-pending .dev-icon { animation: pending-breath 1.6s 1.4s var(--ease) both; }
 
+  /* Download hero: the two platforms are dealt onto the desk from either
+     side, then the Early access stamp comes down. */
+  .has-motion .download-hero-art .download-art-card,
+  .has-motion .download-hero-art .download-stamp { opacity: 0; }
+  .has-motion .download-hero-art.is-visible .download-art-card--android { animation: deal-left .95s .25s both var(--ease-out); }
+  .has-motion .download-hero-art.is-visible .download-art-card--pc { animation: deal-right .95s .4s both var(--ease-out); }
+  .has-motion .download-hero-art.is-visible .download-stamp { animation: stamp-down .62s 1s both cubic-bezier(.3, 1.45, .45, 1); }
+
   /* Closing call: the same stamp as the hero plaque, so the page ends where
      it began. */
   .has-motion .cta-inner .cta-mark { opacity: 0; }
   .has-motion .cta-inner.is-visible .cta-mark { animation: cta-stamp .7s .2s both cubic-bezier(.3, 1.45, .45, 1); }
 }
+@keyframes deal-left { from { opacity: 0; translate: -46px 22px; rotate: -6deg; } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+@keyframes deal-right { from { opacity: 0; translate: 46px 26px; rotate: 6deg; } 40% { opacity: 1; } to { opacity: 1; translate: 0 0; rotate: 0deg; } }
+@keyframes stamp-down { from { opacity: 0; scale: 1.4; rotate: -14deg; } 45% { opacity: 1; } to { opacity: 1; scale: 1; rotate: 0deg; } }
 @keyframes step-land { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
 @keyframes pending-breath { 0%, 100% { scale: 1; opacity: 1; } 45% { scale: 1.22; opacity: .55; } }
 @keyframes cta-stamp {
