@@ -1528,12 +1528,29 @@ html[lang="zh-CN"] .download-hero-copy h1 { font-size: clamp(3rem, 5.2vw, 5.1rem
   word-break: break-word;
 }
 .download-hash code { color: var(--accent-deep); }
+.download-card { scroll-margin-top: 96px; }
+.download-verify { margin-top: 14px; }
+.download-verify > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  list-style: none;
+}
+.download-verify > summary::-webkit-details-marker { display: none; }
+.download-verify > summary::after { content: "+"; font-size: 14px; line-height: 1; transition: rotate .2s var(--ease); }
+.download-verify[open] > summary::after { rotate: 45deg; }
+.download-verify[open] > summary { margin-bottom: 8px; }
+.download-card--pc .download-verify > summary { color: rgba(253, 247, 235, .62); }
+.download-card-unknown { margin: 12px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.65; }
 .download-card--pc .download-file span, .download-card--pc .download-hash span { color: rgba(247, 240, 228, .4); }
 .download-card--pc .download-file code { color: rgba(247, 240, 228, .75); }
 .download-card--pc .download-hash code { color: #f2ac93; }
 .download-card .btn { width: 100%; margin-top: 22px; }
-.download-card-foot { margin: 12px 0 0; color: var(--faint); font-size: 10.5px; line-height: 1.65; }
-.download-card--pc .download-card-foot { color: rgba(247, 240, 228, .45); }
+.download-card-foot { margin: 12px 0 0; color: var(--faint); font-size: 12.5px; line-height: 1.65; }
+.download-card--pc .download-card-foot { color: rgba(247, 240, 228, .62); }
 .download-early {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
