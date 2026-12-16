@@ -506,7 +506,6 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
   transform: translate3d(calc(var(--mx, 0) * 8px), calc(var(--my, 0) * 6px), 0) rotate(1.8deg) rotateY(calc(var(--mx, 0) * 2.4deg)) rotateX(calc(var(--my, 0) * -2deg));
   transform-origin: 50% 62%;
   transition: transform .55s var(--ease);
-  animation: rise .95s .12s both cubic-bezier(.2, .7, .2, 1);
 }
 .hero-stage .device--back {
   position: absolute;
@@ -517,7 +516,6 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
   transform: translate3d(calc(var(--mx, 0) * -6px), calc(var(--my, 0) * 5px), 0) rotate(-8deg) rotateY(calc(var(--mx, 0) * -2deg)) rotateX(calc(var(--my, 0) * 1.5deg));
   transform-origin: 50% 58%;
   transition: transform .6s var(--ease);
-  animation: rise 1.05s .18s both cubic-bezier(.2, .7, .2, 1);
 }
 .hero-plaque {
   position: absolute;
@@ -986,9 +984,12 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
 .pc-stage.is-live .pc-seal::after { animation: pc-seal-ring 10s ease infinite; }
 .pc-stage.is-live .pc-wifi-glyph { animation: pc-wifi-pulse 10s ease infinite; }
 .pc-stage.is-live .pc-row--out { animation: pc-hl-out 10s ease infinite; }
-.pc-stage.is-live .pc-row--inbox { animation: pc-hl-inbox 10s ease infinite; }
+.pc-stage.is-live .pc-row--inbox { animation: pc-hl-inbox 10s ease infinite, pc-land-inbox 10s ease infinite; }
 .pc-stage.is-live .pc-folder:first-child { animation: pc-hl-folder 10s ease infinite; }
-.pc-stage.is-live .pc-row--back { animation: pc-hl-back 10s ease infinite; }
+.pc-stage.is-live .pc-row--back { animation: pc-hl-back 10s ease infinite, pc-land-back 10s ease infinite; }
+/* The thread a page travels along warms up while it is in flight. */
+.pc-stage.is-live .pc-thread--out { animation: pc-thread-out 10s ease infinite; }
+.pc-stage.is-live .pc-thread--back { animation: pc-thread-back 10s ease infinite; }
 .pc-stage.is-live .pc-received { animation: pc-received 10s ease infinite; }
 .pc-stage.is-live .pc-digits span { animation: pc-digit 10s ease infinite; animation-delay: calc(.28s + var(--pc-i, 0) * .085s); }
 .pc-digits span:nth-child(1) { --pc-i: 0; }
@@ -1056,16 +1057,18 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
   53.2% { translate: max(24.6cqw, calc(50% - 8px)) 35.6cqh; opacity: .8; }
   54% { translate: max(24.6cqw, calc(50% - 8px)) 35.6cqh; opacity: 0; transform: translate(-50%, -46%) rotate(-1deg) scale(.96); }
 }
+/* The seal answers the code: it is stamped just after the last digit
+   lights (digits peak 0.78 s → 1.2 s), then the first page leaves. */
 @keyframes pc-seal-pulse {
-  0%, 4%, 14%, 100% { scale: 1; }
-  7% { scale: 1.16; }
-  10% { scale: .97; }
-  12% { scale: 1.02; }
+  0%, 10%, 20%, 100% { scale: 1; }
+  13% { scale: 1.16; }
+  16% { scale: .97; }
+  18% { scale: 1.02; }
 }
 @keyframes pc-seal-ring {
-  0%, 5%, 18%, 100% { opacity: 0; scale: .96; }
-  7% { opacity: .7; scale: 1; }
-  15% { opacity: 0; scale: 1.22; }
+  0%, 11%, 24%, 100% { opacity: 0; scale: .96; }
+  13% { opacity: .7; scale: 1; }
+  21% { opacity: 0; scale: 1.22; }
 }
 @keyframes pc-wifi-pulse {
   0%, 2%, 13%, 100% { opacity: .82; scale: 1; }
@@ -1096,6 +1099,25 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
   0%, 50%, 63%, 100% { background-color: rgba(255, 253, 248, .72); border-color: rgba(60, 52, 42, .09); box-shadow: 0 0 0 0 rgba(111, 127, 104, 0); }
   54% { background-color: rgba(231, 236, 223, .92); border-color: rgba(111, 127, 104, .42); box-shadow: 0 0 0 3px rgba(111, 127, 104, .08); }
   60% { background-color: rgba(231, 236, 223, .92); border-color: rgba(111, 127, 104, .42); box-shadow: 0 0 0 3px rgba(111, 127, 104, .08); }
+}
+/* Landing: the row that receives a page gives a small, soft give. */
+@keyframes pc-land-inbox {
+  0%, 29.2%, 35%, 100% { scale: 1; }
+  31% { scale: 1.028; }
+  33% { scale: .996; }
+}
+@keyframes pc-land-back {
+  0%, 53.2%, 59%, 100% { scale: 1; }
+  55% { scale: 1.028; }
+  57% { scale: .996; }
+}
+@keyframes pc-thread-out {
+  0%, 15%, 33%, 100% { stroke: rgba(230, 91, 55, .56); stroke-width: 1.8; }
+  19%, 28% { stroke: rgba(230, 91, 55, .92); stroke-width: 2.3; }
+}
+@keyframes pc-thread-back {
+  0%, 39%, 57%, 100% { stroke: rgba(111, 127, 104, .68); stroke-width: 1.8; }
+  43%, 52% { stroke: rgba(92, 110, 86, .95); stroke-width: 2.3; }
 }
 @keyframes pc-received {
   0%, 28%, 39%, 100% { scale: 1; background-color: var(--sage-wash); }
@@ -1542,6 +1564,119 @@ html[lang="zh-CN"] .download-hero-copy h1 { font-size: clamp(3rem, 5.2vw, 5.1rem
 @keyframes menu-in { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
 @keyframes icon-stroke { to { stroke-dashoffset: 0; } }
 @keyframes icon-fill { to { opacity: 1; } }
+
+/* Hero: the scattered pages gather into the hand, then the plaque is
+   stamped like the seal in the app. Individual translate/rotate/scale
+   compose with the pointer-tilt transform, so the two never fight. */
+.hero-stage .device--back { animation: hero-gather-back 1.25s .1s both var(--ease-out); }
+.hero-stage .device--front { animation: hero-gather-front 1.1s .04s both var(--ease-out); }
+.hero-plaque { animation: hero-stamp .62s .95s both cubic-bezier(.3, 1.45, .45, 1); }
+.plaque-mark { position: relative; }
+.plaque-mark::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border: 1.5px solid rgba(198, 70, 37, .5);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  animation: ink-ring .9s 1.12s both var(--ease-out);
+}
+@keyframes hero-gather-back {
+  from { opacity: 0; translate: -64px 46px; rotate: -10deg; }
+  45% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+@keyframes hero-gather-front {
+  from { opacity: 0; translate: 34px 58px; rotate: 5deg; }
+  40% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; }
+}
+@keyframes hero-stamp {
+  from { opacity: 0; scale: 1.32; rotate: -9deg; }
+  45% { opacity: 1; }
+  to { opacity: 1; scale: 1; rotate: 0deg; }
+}
+@keyframes ink-ring {
+  from { opacity: .9; scale: 1; }
+  to { opacity: 0; scale: 1.9; }
+}
+
+/* Scroll moments, each section in its own small way. Hidden start states
+   exist only when motion is on and allowed; everyone else gets the page
+   exactly as written. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Steps: the crease above them is drawn, then the numbers land in turn. */
+  .has-motion .steps { position: relative; border-top-color: transparent; }
+  .has-motion .steps::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: var(--line);
+    transform-origin: 0 50%;
+    scale: 0 1;
+    transition: scale 1.1s var(--ease-out) .1s;
+  }
+  .has-motion .steps.is-visible::before { scale: 1 1; }
+  .has-motion .steps .step-number { opacity: 0; translate: 0 10px; }
+  .has-motion .steps.is-visible .step-number { animation: step-land .7s var(--ease-out) both; }
+  .has-motion .steps.is-visible .step:nth-child(1) .step-number { animation-delay: .35s; }
+  .has-motion .steps.is-visible .step:nth-child(2) .step-number { animation-delay: .5s; }
+  .has-motion .steps.is-visible .step:nth-child(3) .step-number { animation-delay: .65s; }
+
+  /* Feature and privacy glyphs are drawn once, like the icon family. */
+  .has-motion .feature.reveal .glyph path[stroke],
+  .has-motion .privacy-card.reveal .glyph path[stroke] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .has-motion .feature.reveal .glyph path[fill]:not([fill="none"]),
+  .has-motion .privacy-card.reveal .glyph path[fill]:not([fill="none"]) { opacity: 0; }
+  .has-motion .feature.reveal.is-visible .glyph path[stroke],
+  .has-motion .privacy-card.reveal.is-visible .glyph path[stroke] {
+    animation: icon-stroke .9s var(--ease-out) both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 260ms);
+  }
+  .has-motion .feature.reveal.is-visible .glyph path[stroke] + path[stroke],
+  .has-motion .privacy-card.reveal.is-visible .glyph path[stroke] + path[stroke] {
+    animation-delay: calc(var(--reveal-delay, 0ms) + 420ms);
+  }
+  .has-motion .feature.reveal.is-visible .glyph path[fill]:not([fill="none"]),
+  .has-motion .privacy-card.reveal.is-visible .glyph path[fill]:not([fill="none"]) {
+    animation: icon-fill .3s ease both;
+    animation-delay: calc(var(--reveal-delay, 0ms) + 700ms);
+  }
+
+  /* Early access list: what is done is ticked off, one line after another;
+     the open item keeps one quiet breath. */
+  .has-motion .dev-panel .is-done .glyph path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .has-motion .dev-panel.is-visible .is-done .glyph path {
+    animation: icon-stroke .45s var(--ease-out) both;
+    animation-delay: calc(.45s + var(--tick, 0) * 90ms);
+  }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(2) { --tick: 1; }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(3) { --tick: 2; }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(4) { --tick: 3; }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(5) { --tick: 4; }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(6) { --tick: 5; }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(7) { --tick: 6; }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(8) { --tick: 7; }
+  .has-motion .dev-panel.is-visible .dev-list li:nth-child(9) { --tick: 8; }
+  .has-motion .dev-panel.is-visible .is-pending .dev-icon { animation: pending-breath 1.6s 1.4s var(--ease) both; }
+
+  /* Closing call: the same stamp as the hero plaque, so the page ends where
+     it began. */
+  .has-motion .cta-inner .cta-mark { opacity: 0; }
+  .has-motion .cta-inner.is-visible .cta-mark { animation: cta-stamp .7s .2s both cubic-bezier(.3, 1.45, .45, 1); }
+}
+@keyframes step-land { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@keyframes pending-breath { 0%, 100% { scale: 1; opacity: 1; } 45% { scale: 1.22; opacity: .55; } }
+@keyframes cta-stamp {
+  from { opacity: 0; scale: 1.3; rotate: -10deg; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .8), 0 0 0 0 rgba(242, 172, 147, .5); }
+  45% { opacity: 1; }
+  70% { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .8), 0 0 0 10px rgba(242, 172, 147, .18); }
+  to { opacity: 1; scale: 1; rotate: 0deg; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .8), 0 0 0 22px rgba(242, 172, 147, 0); }
+}
 /* Tablet */
 @media (max-width: 1180px) {
   .pc-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1704,6 +1839,7 @@ html[lang="zh-CN"] .download-hero-copy h1 { font-size: clamp(3rem, 5.2vw, 5.1rem
   .pc-stage.is-live .pc-fly, .pc-stage.is-live .pc-seal,
   .pc-stage.is-live .pc-seal::after, .pc-stage.is-live .pc-wifi-glyph,
   .pc-stage.is-live .pc-row, .pc-stage.is-live .pc-folder, .pc-stage.is-live .pc-received,
+  .pc-stage.is-live .pc-thread,
   .pc-stage.is-live .pc-digits span { animation: none !important; }
   .has-motion .reveal { opacity: 1 !important; translate: none !important; }
   .has-motion .icon-panel .icon-tile .glyph path[stroke] { stroke-dasharray: none; stroke-dashoffset: 0; }
