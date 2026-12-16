@@ -9,7 +9,7 @@
 Paperfold convierte PDF en JPG, compone PDF con fotos, comprime archivos, abre PDF con contraseña y reúne todo en una colección de Trabajos tranquila en tu móvil. Paperfold PC es una app de escritorio independiente para Windows que mueve archivos en ambos sentidos por tu propia Wi-Fi.
 
 > **Early access · pruebas públicas**  
-> Es una versión pública de prueba; las funciones, la interfaz y la instalación seguirán cambiando. La APK de Android y el instalador de Paperfold PC están disponibles en la [página de descargas](https://kiwi9487.github.io/paperfold/es/download/). El instalador de Paperfold PC aún no está firmado y SmartScreen puede avisar al ejecutarlo. Descarga solo desde esa página o el [canal de actualizaciones](https://github.com/Kiwi9487/paperfold-updates).
+> Es una versión pública de prueba; las funciones, la interfaz y la instalación seguirán cambiando. La APK de Android y el instalador de Paperfold PC están disponibles en la [página de descargas](https://kiwi9487.github.io/paperfold/es/download/). El instalador de Paperfold PC aún no está firmado; al ejecutarlo, Windows puede mostrar «Windows protegió tu PC»: elige «Más información» → «Ejecutar de todas formas». Descarga solo desde esa página o el [canal de actualizaciones](https://github.com/Kiwi9487/paperfold-updates).
 
 **Web:** [中文](https://kiwi9487.github.io/paperfold/) · [English](https://kiwi9487.github.io/paperfold/en/) · [Español](https://kiwi9487.github.io/paperfold/es/)  
 **Descargas:** [APK de Android e instalador de Paperfold PC](https://kiwi9487.github.io/paperfold/es/download/)  
@@ -34,22 +34,22 @@ Paperfold convierte PDF en JPG, compone PDF con fotos, comprime archivos, abre P
 
 **Paperfold PC para Windows**
 
-1. Descarga y ejecuta el instalador de Paperfold PC. Si SmartScreen avisa, elige «Más información» → «Ejecutar de todas formas».
-2. Paperfold PC arranca con Windows y permanece en la bandeja del sistema.
-3. Abre la **página de estado de Paperfold PC** desde la bandeja (`http://127.0.0.1:8787/`). El código de emparejamiento, las carpetas compartidas y la bandeja de entrada se gestionan en esta página local; el código y los ajustes solo se muestran en este PC.
+1. Descarga y ejecuta el instalador de Paperfold PC. Si Windows muestra «Windows protegió tu PC», elige «Más información» → «Ejecutar de todas formas».
+2. Paperfold PC arranca con Windows y permanece en la esquina inferior derecha de la barra de tareas (la bandeja del sistema).
+3. Haz doble clic en el icono de Paperfold PC en la esquina inferior derecha de la barra de tareas (puede estar bajo `^`) para abrir la **página de estado de Paperfold PC** (`http://127.0.0.1:8787/`). El código de emparejamiento, las carpetas compartidas y la bandeja de entrada se gestionan en esta página; el código y los ajustes solo se muestran en este PC.
 
-La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de entrada es `Documentos\Paperfold\Inbox`; puedes cambiarlas en la página de estado de Paperfold PC. Para evitar que Paperfold PC se inicie con Windows, desactívalo en Configuración de Windows → Aplicaciones → Inicio. Si el icono no aparece en la bandeja, pulsa `^` en la barra de tareas para mostrar los iconos ocultos.
+La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de entrada es `Documentos\Paperfold\Inbox`; puedes cambiarlas en la página de estado de Paperfold PC. Para evitar que Paperfold PC se inicie con Windows, desactívalo en Configuración de Windows → Aplicaciones → Inicio. Si no ves el icono, pulsa `^` en la barra de tareas para mostrar los iconos ocultos.
 
 **Conectar los dos (opcional)**
 
 1. Conecta el móvil y el PC a la misma Wi-Fi (la misma red local).
 2. Abre Paperfold en el móvil y entra en la pestaña PC.
 3. Lee el código de emparejamiento de 6 cifras en la página de estado de Paperfold PC e introdúcelo en el móvil.
-4. Empareja una vez y el móvil se reconectará automáticamente la próxima vez. Una actualización sobre la versión instalada conserva el emparejamiento; si desinstalas y reinstalas Paperfold PC o cambias de PC, el emparejamiento cambia y Paperfold pide el nuevo código.
+4. Empareja una vez y el móvil se reconectará automáticamente la próxima vez. Actualizar ejecutando el instalador nuevo (sin desinstalar antes) conserva el emparejamiento; si desinstalas y reinstalas Paperfold PC o cambias de PC, el emparejamiento cambia y Paperfold pide el nuevo código.
 
 - **Enviar al PC**: elige un archivo en el móvil y envíalo a la bandeja de entrada del PC.
 - **Guardar en el móvil**: explora o busca archivos de Paperfold PC en la pestaña PC del móvil y guárdalos en el móvil.
-- **Desinstalar Paperfold PC**: consulta la sección de desinstalación al final de la página de estado de Paperfold PC, o abre Configuración de Windows → Aplicaciones y desinstala Paperfold PC allí (en Windows 10 se llama «Aplicaciones y características»; en Windows 11, «Aplicaciones instaladas»). Desinstalar elimina el programa y su configuración local (incluyendo la configuración, los registros y la información de emparejamiento), pero no borra las carpetas compartidas ni los archivos de la bandeja de entrada.
+- **Desinstalar Paperfold PC**: consulta la sección de desinstalación en «Actualizar y desinstalar» → «Desinstalar Paperfold PC» de la página de estado (o usa el enlace «Desinstalar Paperfold PC» del pie de página), o abre Configuración de Windows → Aplicaciones y desinstala Paperfold PC allí (en Windows 10 se llama «Aplicaciones y características»; en Windows 11, «Aplicaciones instaladas»). Desinstalar elimina el programa y su configuración local (incluidos el emparejamiento y los registros), pero no borra las carpetas compartidas ni los archivos de la bandeja de entrada.
 
 ## Qué hace
 
@@ -66,10 +66,10 @@ La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de e
 
 **Paperfold PC para Windows**
 
-- App de escritorio independiente: permanece en la bandeja del sistema y arranca con Windows; desde la bandeja puedes abrir la página de estado de Paperfold PC, buscar actualizaciones o salir.
+- App de escritorio independiente: permanece en la esquina inferior derecha de la barra de tareas y arranca con Windows; desde ese icono puedes abrir la página de estado de Paperfold PC, buscar actualizaciones o salir.
 - La página de estado muestra el código de emparejamiento y permite elegir carpetas compartidas y la bandeja de entrada; el móvil y el PC deben estar en la misma Wi-Fi.
 - Los archivos enviados desde el móvil se guardan en la bandeja de entrada; si está fuera de las carpetas compartidas, Paperfold PC la comparte aparte con el móvil.
-- Windows 10 / 11 x64. El instalador aún no está firmado y puede mostrar un aviso de SmartScreen al ejecutarlo.
+- Windows 10 / 11 x64. El instalador aún no está firmado y Windows puede mostrar un aviso de seguridad al ejecutarlo.
 
 ## Diseño
 
@@ -83,8 +83,8 @@ La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de e
 
 - Sin cuentas, sin anuncios, sin analíticas automáticas y sin SDK de analíticas ni de informes de fallos.
 - La conversión, la vista previa y la exportación ocurren en el móvil.
-- La app de Android solo consulta la fuente de actualización cuando lo pides. Paperfold PC revisa su manifiesto de actualización al arrancar y desde la bandeja.
-- El móvil y Paperfold PC solo se comunican por tu red local Wi-Fi. El servicio de Paperfold PC escucha solo en la red local; no reenvíes el puerto 8787 a Internet.
+- La app de Android solo consulta la fuente de actualización cuando lo pides. Paperfold PC revisa su manifiesto de actualización al arrancar y desde el menú del botón derecho.
+- El móvil y Paperfold PC solo se comunican por tu red local Wi-Fi. Úsalo solo en tu casa o en una Wi-Fi de confianza; no reenvíes el puerto 8787 a Internet.
 - Los informes de diagnóstico se generan en el dispositivo y solo salen cuando los exportas y compartes tú.
 
 ## Estado actual
@@ -94,7 +94,7 @@ La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de e
 - [x] Conversión en segundo plano, notificaciones y borradores de cola;
 - [x] Familia de iconos y estructura coherente de las páginas principales;
 - [x] Cómo funciona Paperfold, entrada de ayuda y Exportar diagnóstico;
-- [x] Paperfold PC: bandeja, inicio automático, página de estado, carpetas compartidas, bandeja de entrada, actualización y desinstalación limpia;
+- [x] Paperfold PC: icono de la barra de tareas, inicio automático, página de estado, carpetas compartidas, bandeja de entrada, actualización y desinstalación limpia;
 - [x] Página pública de descargas early access (Android + Paperfold PC);
 - [ ] Versión final (fecha por confirmar).
 

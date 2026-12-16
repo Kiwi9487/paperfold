@@ -9,7 +9,7 @@
 Paperfold turns PDFs into JPGs, builds PDFs from photos, compresses files, opens password-protected PDFs and keeps everything in one calm Works collection on your phone. Paperfold PC is a standalone Windows desktop app that moves files both ways over your own Wi-Fi.
 
 > **Early access · public testing**  
-> This is a public test release; features, interface and installation will keep changing. The Android APK and Paperfold PC installer are available from the [download page](https://kiwi9487.github.io/paperfold/download/). The Paperfold PC installer is not signed yet and SmartScreen may warn when you run it. Get installers only from the download page or the [update channel](https://github.com/Kiwi9487/paperfold-updates).
+> This is a public test release; features, interface and installation will keep changing. The Android APK and Paperfold PC installer are available from the [download page](https://kiwi9487.github.io/paperfold/download/). The Paperfold PC installer is not signed yet; when you run it, Windows may say “Windows protected your PC” — choose “More info” → “Run anyway”. Get installers only from the download page or the [update channel](https://github.com/Kiwi9487/paperfold-updates).
 
 **Website:** [中文](https://kiwi9487.github.io/paperfold/) · [English](https://kiwi9487.github.io/paperfold/en/) · [Español](https://kiwi9487.github.io/paperfold/es/)  
 **Download:** [Android APK and Paperfold PC installer](https://kiwi9487.github.io/paperfold/en/download/)  
@@ -34,22 +34,22 @@ Paperfold turns PDFs into JPGs, builds PDFs from photos, compresses files, opens
 
 **Paperfold PC for Windows**
 
-1. Download and run the Paperfold PC installer. If SmartScreen warns, choose “More info” → “Run anyway”.
-2. Paperfold PC starts with Windows and stays in the system tray.
-3. Open the **Paperfold PC status page** from the tray (`http://127.0.0.1:8787/`). The pairing code, shared folders and inbox are managed on this local page; the pairing code and settings are shown only on this PC.
+1. Download and run the Paperfold PC installer. If Windows says “Windows protected your PC”, choose “More info” → “Run anyway”.
+2. Paperfold PC starts with Windows and stays in the bottom-right corner of the taskbar (the system tray).
+3. Double-click the Paperfold PC icon in the bottom-right corner of the taskbar (it may be under `^`) to open the **Paperfold PC status page** (`http://127.0.0.1:8787/`). The pairing code, shared folders and inbox are managed on this page; the pairing code and settings are shown only on this PC.
 
-The default shared folder is `Documents\Paperfold` and the inbox is `Documents\Paperfold\Inbox`; change them on the Paperfold PC status page. To stop Paperfold PC starting with Windows, turn it off in Windows Settings → Apps → Startup. If the tray icon is hidden, expand the hidden icons with `^` on the taskbar.
+The default shared folder is `Documents\Paperfold` and the inbox is `Documents\Paperfold\Inbox`; change them on the Paperfold PC status page. To stop Paperfold PC starting with Windows, turn it off in Windows Settings → Apps → Startup. If you cannot see the icon, click `^` on the taskbar to show hidden icons.
 
 **Connecting the two (optional)**
 
 1. Put your phone and PC on the same Wi-Fi (the same local network).
 2. Open Paperfold on the phone and go to the PC tab.
 3. Read the 6-digit pairing code on the Paperfold PC status page and enter it on the phone.
-4. Pair once and the phone reconnects automatically next time. An in-place upgrade keeps the pairing; after uninstalling and reinstalling Paperfold PC, or moving to another PC, the pairing changes and Paperfold asks for the new code.
+4. Pair once and the phone reconnects automatically next time. Upgrading by running the new installer (no need to uninstall first) keeps the pairing; after uninstalling and reinstalling Paperfold PC, or moving to another PC, the pairing changes and Paperfold asks for the new code.
 
 - **Send to PC**: choose a file on the phone and send it to the inbox on the PC.
 - **Save to phone**: browse or search files on Paperfold PC in the phone’s PC tab and save them to the phone.
-- **Uninstall Paperfold PC**: see the uninstall section at the bottom of the Paperfold PC status page, or open Windows Settings → Apps and uninstall Paperfold PC there (Windows 10 calls it “Apps & features”; Windows 11 calls it “Installed apps”). Uninstalling removes the program and its local settings (including configuration, logs and pairing information) but leaves shared folders and inbox files untouched.
+- **Uninstall Paperfold PC**: see the uninstall section under “Updates & uninstall” → “Uninstall Paperfold PC” on the status page (or use the “Uninstall Paperfold PC” link in the footer), or open Windows Settings → Apps and uninstall Paperfold PC there (Windows 10 calls it “Apps & features”; Windows 11 calls it “Installed apps”). Uninstalling removes the program and its local settings (including pairing records and logs) but leaves shared folders and inbox files untouched.
 
 ## What it does
 
@@ -66,10 +66,10 @@ The default shared folder is `Documents\Paperfold` and the inbox is `Documents\P
 
 **Paperfold PC for Windows**
 
-- A standalone Windows desktop app: stays in the system tray and starts with Windows; open the Paperfold PC status page, check for updates or quit from the tray.
+- A standalone Windows desktop app: stays in the bottom-right corner of the taskbar and starts with Windows; open the Paperfold PC status page, check for updates or quit from that icon.
 - The status page shows the pairing code and lets you choose shared folders and the inbox; phone and PC must be on the same Wi-Fi.
 - Files sent from the phone go to the inbox; if the inbox is outside your shared folders, Paperfold PC shares it with the phone separately.
-- Windows 10 / 11 x64. The installer is not signed yet and may show a SmartScreen warning when you run it.
+- Windows 10 / 11 x64. The installer is not signed yet, and Windows may show a security warning when you run it.
 
 ## Craft
 
@@ -83,8 +83,8 @@ The default shared folder is `Documents\Paperfold` and the inbox is `Documents\P
 
 - No accounts, no ads, no automatic analytics, and no analytics or crash-reporting SDK.
 - Conversion, preview and export happen on the phone.
-- The Android app contacts the update source only when you check for updates. Paperfold PC checks its update manifest at launch and from the tray.
-- Phone and Paperfold PC communicate only over your local Wi-Fi network. The Paperfold PC service listens on the local network only; do not forward port 8787 to the internet.
+- The Android app contacts the update source only when you check for updates. Paperfold PC checks its update manifest at launch and from the right-click menu.
+- Phone and Paperfold PC communicate only over your local Wi-Fi network. Use it only at home or on a trusted Wi-Fi network; do not forward port 8787 to the internet.
 - Diagnostic reports are generated on-device and leave only when you export and share them yourself.
 
 ## Current progress
@@ -94,7 +94,7 @@ The default shared folder is `Documents\Paperfold` and the inbox is `Documents\P
 - [x] Background conversion, notifications and queue drafts;
 - [x] Unified icon family and a consistent main-page structure;
 - [x] How Paperfold works, help entry and Export diagnostics;
-- [x] Paperfold PC: tray, auto-start, Paperfold PC status page, shared folders, inbox, update check and clean uninstall;
+- [x] Paperfold PC: taskbar icon, auto-start, Paperfold PC status page, shared folders, inbox, update check and clean uninstall;
 - [x] Public early access download page (Android + Paperfold PC);
 - [ ] Final release (date to be confirmed).
 
