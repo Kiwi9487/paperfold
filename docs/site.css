@@ -942,7 +942,7 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
 .pc-folders { display: flex; flex-wrap: wrap; gap: 7px; }
 .pc-folder { display: inline-flex; align-items: center; gap: 5px; padding: 6px 9px 6px 7px; border: 1px solid rgba(60, 52, 42, .1); border-radius: 10px; background: rgba(255, 253, 248, .72); color: var(--ink-2); font-size: 10.5px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
 .pc-folder-glyph { width: 14px; height: 14px; color: #7a8a70; }
-.pc-fly-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; translate: calc(var(--mx, 0) * 11px) calc(var(--my, 0) * 8px); transition: translate .75s var(--ease); }
+.pc-fly-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; container-type: size; translate: calc(var(--mx, 0) * 11px) calc(var(--my, 0) * 8px); transition: translate .75s var(--ease); }
 .pc-fly {
   position: absolute;
   left: 0;
@@ -958,7 +958,7 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
   opacity: 0;
   visibility: hidden;
   transform: translate(-50%, -50%);
-  will-change: left, top, opacity;
+  will-change: translate, transform, opacity;
 }
 .pc-fly-icon { display: grid; place-items: center; width: 24px; height: 24px; flex: 0 0 auto; border-radius: 8px; }
 .pc-fly-icon .glyph { width: 14px; height: 14px; }
@@ -968,6 +968,14 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
 .pc-fly-arrow { width: 13px; height: 13px; color: var(--accent-deep); }
 .pc-fly-arrow--rev { rotate: 180deg; color: #4e6148; }
 .pc-fly--back { padding: 7px 10px 7px 8px; }
+
+/* The flying slips move with `translate` in container units (cqw/cqh of
+   .pc-fly-layer), which the browser can composite without re-laying out the
+   page every frame. Browsers without container units show the settled
+   composition, exactly like reduced motion. */
+@supports not (width: 1cqw) {
+  .pc-fly { display: none !important; }
+}
 
 /* Choreography: a calm 10s loop. Pairing beat → Send to PC → Save to phone → rest.
    Base state (no JS / reduced motion) is the settled, readable composition. */
@@ -992,59 +1000,59 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
 
 @keyframes pc-fly-out {
   0%, 15.4%, 30.4%, 100% { opacity: 0; }
-  16% { left: 36.1%; top: 48.8%; opacity: .15; transform: translate(-50%, -46%) rotate(-5deg) scale(.92); }
-  16.8% { left: 36.1%; top: 48.7%; opacity: .85; }
-  18% { left: 36.2%; top: 47.9%; opacity: 1; }
-  19.4% { left: 37%; top: 44.4%; }
-  21% { left: 39.5%; top: 36.1%; }
-  23% { left: 47%; top: 28.5%; transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); }
-  25% { left: 54.8%; top: 39.1%; }
-  26.6% { left: 57.8%; top: 49.1%; }
-  28% { left: 58.6%; top: 53.3%; opacity: 1; }
-  29.2% { left: 58.8%; top: 54.3%; opacity: .8; }
-  30% { left: 58.9%; top: 54.4%; opacity: 0; transform: translate(-50%, -54%) rotate(1deg) scale(.96); }
+  16% { translate: 36.1cqw 48.8cqh; opacity: .15; transform: translate(-50%, -46%) rotate(-5deg) scale(.92); }
+  16.8% { translate: 36.1cqw 48.7cqh; opacity: .85; }
+  18% { translate: 36.2cqw 47.9cqh; opacity: 1; }
+  19.4% { translate: 37cqw 44.4cqh; }
+  21% { translate: 39.5cqw 36.1cqh; }
+  23% { translate: 47cqw 28.5cqh; transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); }
+  25% { translate: 54.8cqw 39.1cqh; }
+  26.6% { translate: 57.8cqw 49.1cqh; }
+  28% { translate: 58.6cqw 53.3cqh; opacity: 1; }
+  29.2% { translate: 58.8cqw 54.3cqh; opacity: .8; }
+  30% { translate: 58.9cqw 54.4cqh; opacity: 0; transform: translate(-50%, -54%) rotate(1deg) scale(.96); }
 }
 @keyframes pc-fly-back {
   0%, 39.4%, 54.4%, 100% { opacity: 0; }
-  40% { left: 59.5%; top: 69%; opacity: .15; transform: translate(-50%, -54%) rotate(4deg) scale(.92); }
-  40.8% { left: 59.5%; top: 69.1%; opacity: .85; }
-  42% { left: 59.3%; top: 69.9%; opacity: 1; }
-  43.4% { left: 58.3%; top: 73.2%; }
-  45% { left: 55.2%; top: 81.2%; }
-  47% { left: 47.2%; top: 88.2%; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.04); }
-  49% { left: 40.1%; top: 76.8%; }
-  50.6% { left: 37.8%; top: 66.1%; }
-  52% { left: 37.2%; top: 61.8%; opacity: 1; }
-  53.2% { left: 37.1%; top: 60.7%; opacity: .8; }
-  54% { left: 37%; top: 60.6%; opacity: 0; transform: translate(-50%, -46%) rotate(-1deg) scale(.96); }
+  40% { translate: 59.5cqw 69cqh; opacity: .15; transform: translate(-50%, -54%) rotate(4deg) scale(.92); }
+  40.8% { translate: 59.5cqw 69.1cqh; opacity: .85; }
+  42% { translate: 59.3cqw 69.9cqh; opacity: 1; }
+  43.4% { translate: 58.3cqw 73.2cqh; }
+  45% { translate: 55.2cqw 81.2cqh; }
+  47% { translate: 47.2cqw 88.2cqh; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.04); }
+  49% { translate: 40.1cqw 76.8cqh; }
+  50.6% { translate: 37.8cqw 66.1cqh; }
+  52% { translate: 37.2cqw 61.8cqh; opacity: 1; }
+  53.2% { translate: 37.1cqw 60.7cqh; opacity: .8; }
+  54% { translate: 37cqw 60.6cqh; opacity: 0; transform: translate(-50%, -46%) rotate(-1deg) scale(.96); }
 }
 @keyframes pc-fly-out-tall {
   0%, 15.4%, 30.4%, 100% { opacity: 0; }
-  16% { left: 72.6%; top: 35%; opacity: .15; transform: translate(-50%, -46%) rotate(-5deg) scale(.92); }
-  16.8% { left: 72.6%; top: 35%; opacity: .85; }
-  18% { left: 73%; top: 35.1%; opacity: 1; }
-  19.4% { left: 74.5%; top: 35.3%; }
-  21% { left: 78%; top: 36.6%; }
-  23% { left: 80.6%; top: 41.1%; transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); }
-  25% { left: 75.7%; top: 45.5%; }
-  26.6% { left: 71.7%; top: 46.6%; }
-  28% { left: 70.1%; top: 46.8%; opacity: 1; }
-  29.2% { left: 69.7%; top: 46.9%; opacity: .8; }
-  30% { left: 69.7%; top: 46.9%; opacity: 0; transform: translate(-50%, -54%) rotate(1deg) scale(.96); }
+  16% { translate: 72.6cqw 35cqh; opacity: .15; transform: translate(-50%, -46%) rotate(-5deg) scale(.92); }
+  16.8% { translate: 72.6cqw 35cqh; opacity: .85; }
+  18% { translate: 73cqw 35.1cqh; opacity: 1; }
+  19.4% { translate: 74.5cqw 35.3cqh; }
+  21% { translate: 78cqw 36.6cqh; }
+  23% { translate: 80.6cqw 41.1cqh; transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); }
+  25% { translate: 75.7cqw 45.5cqh; }
+  26.6% { translate: 71.7cqw 46.6cqh; }
+  28% { translate: 70.1cqw 46.8cqh; opacity: 1; }
+  29.2% { translate: 69.7cqw 46.9cqh; opacity: .8; }
+  30% { translate: 69.7cqw 46.9cqh; opacity: 0; transform: translate(-50%, -54%) rotate(1deg) scale(.96); }
 }
 @keyframes pc-fly-back-tall {
   0%, 39.4%, 54.4%, 100% { opacity: 0; }
-  40% { left: 25.1%; top: 47.5%; opacity: .15; transform: translate(-50%, -54%) rotate(4deg) scale(.92); }
-  40.8% { left: 25.1%; top: 47.5%; opacity: .85; }
-  42% { left: 24.9%; top: 47.4%; opacity: 1; }
-  43.4% { left: 24.1%; top: 47.1%; }
-  45% { left: 22.1%; top: 45.8%; }
-  47% { left: 19.7%; top: 41.2%; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.04); }
-  49% { left: 21.3%; top: 36.9%; }
-  50.6% { left: 23.4%; top: 35.9%; }
-  52% { left: 24.3%; top: 35.7%; opacity: 1; }
-  53.2% { left: 24.6%; top: 35.6%; opacity: .8; }
-  54% { left: 24.6%; top: 35.6%; opacity: 0; transform: translate(-50%, -46%) rotate(-1deg) scale(.96); }
+  40% { translate: 25.1cqw 47.5cqh; opacity: .15; transform: translate(-50%, -54%) rotate(4deg) scale(.92); }
+  40.8% { translate: 25.1cqw 47.5cqh; opacity: .85; }
+  42% { translate: 24.9cqw 47.4cqh; opacity: 1; }
+  43.4% { translate: 24.1cqw 47.1cqh; }
+  45% { translate: 22.1cqw 45.8cqh; }
+  47% { translate: 19.7cqw 41.2cqh; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.04); }
+  49% { translate: 21.3cqw 36.9cqh; }
+  50.6% { translate: 23.4cqw 35.9cqh; }
+  52% { translate: 24.3cqw 35.7cqh; opacity: 1; }
+  53.2% { translate: 24.6cqw 35.6cqh; opacity: .8; }
+  54% { translate: 24.6cqw 35.6cqh; opacity: 0; transform: translate(-50%, -46%) rotate(-1deg) scale(.96); }
 }
 @keyframes pc-seal-pulse {
   0%, 4%, 14%, 100% { scale: 1; }
