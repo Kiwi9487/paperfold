@@ -190,6 +190,34 @@
         }
       }
 
+      // Craft section: day turns to night as it scrolls in (see --night in
+      // site.css). Only progress is written; CSS does the drawing.
+      guard(() => {
+        const craft = document.querySelector(".craft");
+        if (!craft || !craft.querySelector(".craft-shot--day")) return;
+        const phoneEl = craft.querySelector(".craft-phone");
+        let queued = false;
+        const update = () => {
+          queued = false;
+          const rect = craft.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          if (rect.bottom < -200 || rect.top > vh + 200) return;
+          // Follow the phone itself: on narrow screens it sits well below
+          // the heading, and dusk should happen where the reader is looking.
+          const phone = phoneEl.getBoundingClientRect();
+          const night = Math.max(0, Math.min(1, (vh * 0.86 - phone.top) / (vh * 0.5)));
+          craft.style.setProperty("--night", night.toFixed(3));
+        };
+        const queue = () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", queue);
+      });
+
       // PC section: run the pairing / transfer choreography only while the
       // composition is on screen, and give the two paper sheets a small
       // pointer + scroll depth. The settled state is the CSS default, so
