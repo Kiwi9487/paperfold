@@ -43,7 +43,7 @@
   --ink: #1c1f19;
   --ink-2: #363a33;
   --muted: #6e685d;
-  --faint: #978e80;
+  --faint: #766e62;
   --accent: #e65b37;
   --accent-deep: #c64625;
   --accent-wash: #f7d8cc;
@@ -295,7 +295,7 @@ a { color: inherit; }
   letter-spacing: -.025em;
   text-wrap: balance;
 }
-.section-lead { max-width: 44rem; margin: 18px 0 0; color: var(--muted); font-size: 15.5px; line-height: 1.8; }
+.section-lead { max-width: 44rem; margin: 18px 0 0; color: var(--muted); font-size: 16.5px; line-height: 1.8; }
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -446,7 +446,16 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
   margin-top: 31px;
   animation: rise .8s .18s both cubic-bezier(.2, .7, .2, 1);
 }
-.hero-status { margin-top: 30px; animation: rise .8s .24s both cubic-bezier(.2, .7, .2, 1); }
+.hero-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .01em;
+  animation: rise .8s .24s both cubic-bezier(.2, .7, .2, 1);
+}
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -630,7 +639,7 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
 .tour-card--ink .tour-icon { background: rgba(240, 178, 154, .12); color: #f3b9a3; }
 .tour-icon .glyph { width: 16px; height: 16px; }
 .tour-card h3 { margin: 0; font-size: clamp(1.65rem, 2.15vw, 2.15rem); line-height: 1.13; letter-spacing: -.02em; }
-.tour-card p { max-width: 30rem; margin: 14px 0 0; color: var(--muted); font-size: 13.2px; line-height: 1.75; }
+.tour-card p { max-width: 30rem; margin: 14px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.75; }
 .tour-card--ink p { color: rgba(249, 241, 229, .66); }
 .tour-card--ink .chip { border-color: rgba(255, 248, 236, .15); background: rgba(255, 248, 236, .05); color: rgba(249, 241, 229, .7); }
 .tour-device { display: flex; justify-content: center; align-items: flex-end; flex: 1 1 auto; margin-top: 12px; padding-top: 20px; }
@@ -658,11 +667,13 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
   letter-spacing: -.04em;
 }
 .step h3 { margin: 0 0 8px; font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
-.step p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.75; }
+.step p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 
 /* Features */
 .features { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 42px; }
+.feature-grid--core { margin: clamp(34px, 4vw, 52px) 0 clamp(30px, 4vw, 46px); }
+.feature-grid--core .feature { padding-bottom: 8px; }
 .feature { padding: 26px 0 32px; border-top: 1px solid var(--line); }
 .feature-icon {
   display: grid;
@@ -677,7 +688,7 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
 }
 .feature-icon .glyph { width: 23px; height: 23px; }
 .feature h3 { margin: 0; font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .005em; }
-.feature p { margin: 9px 0 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.feature p { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 
 /* Craft */
 .craft { overflow: hidden; background: var(--dark); color: #f7f0e4; }
@@ -701,6 +712,24 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
 .craft-visual { position: relative; min-height: 670px; }
 .craft-phone { position: absolute; right: 0; top: 0; width: min(56%, 300px); }
 .craft-phone .device { transform: rotate(2.3deg); }
+/* Day to night: while the section scrolls in, the light screen gives way
+   to the dark one from the top, like dusk moving down the page, and the
+   warm glow sets. --night is 1 by default, so without JS or with reduced
+   motion the dark theme simply shows. */
+.craft { --night: 1; }
+.craft-screen { position: relative; display: block; }
+.craft-shot--day {
+  position: absolute;
+  inset: 0;
+  height: 100% !important;
+  object-fit: cover;
+  object-position: top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--night) * 135% - 35%), #000 calc(var(--night) * 135%));
+  mask-image: linear-gradient(to bottom, transparent calc(var(--night) * 135% - 35%), #000 calc(var(--night) * 135%));
+  opacity: calc(1.6 - var(--night) * 1.6);
+}
+.craft-glow { translate: 0 calc((var(--night) - 1) * 14%); scale: calc(1.3 - var(--night) * .3); }
+
 .icon-panel {
   position: absolute;
   left: 0;
@@ -758,7 +787,7 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
 }
 .privacy-icon .glyph { width: 22px; height: 22px; }
 .privacy-card h3 { margin: 2px 0 0; font-family: var(--sans); font-size: 14px; font-weight: 600; }
-.privacy-card p { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.7; }
+.privacy-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 
 /* PC link */
 .pc-link { position: relative; background: linear-gradient(150deg, #f1f3e9 0%, var(--paper) 48%, #f5e8db 100%); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -807,7 +836,7 @@ html[lang="zh-CN"] .hero h1 { font-size: clamp(3rem, 5vw, 5rem); line-height: 1.
   white-space: nowrap;
 }
 .pc-points strong { display: block; font-size: 13px; font-weight: 600; line-height: 1.45; }
-.pc-points .pc-point-body { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.pc-points .pc-point-body { display: block; margin-top: 4px; color: var(--muted); font-size: 14px; line-height: 1.65; }
 .pc-note { margin: 25px 0 0; padding-left: 15px; border-left: 2px solid var(--sage); color: var(--muted); font-size: 12px; line-height: 1.7; }
 .pc-visual { min-width: 0; }
 
@@ -1000,62 +1029,142 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
 .pc-digits span:nth-child(6) { --pc-i: 5; }
 
 @keyframes pc-fly-out {
-  0%, 15.4%, 30.4%, 100% { opacity: 0; }
-  16% { translate: 36.1cqw 48.8cqh; opacity: .15; transform: translate(-50%, -46%) rotate(-5deg) scale(.92); }
-  16.8% { translate: 36.1cqw 48.7cqh; opacity: .85; }
-  18% { translate: 36.2cqw 47.9cqh; opacity: 1; }
-  19.4% { translate: 37cqw 44.4cqh; }
-  21% { translate: 39.5cqw 36.1cqh; }
-  23% { translate: 47cqw 28.5cqh; transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); }
-  25% { translate: 54.8cqw 39.1cqh; }
-  26.6% { translate: 57.8cqw 49.1cqh; }
-  28% { translate: 58.6cqw 53.3cqh; opacity: 1; }
-  29.2% { translate: 58.8cqw 54.3cqh; opacity: .8; }
-  30% { translate: 58.9cqw 54.4cqh; opacity: 0; transform: translate(-50%, -54%) rotate(1deg) scale(.96); }
+  0%, 15.2%, 30.4%, 100% { opacity: 0; }
+  15.8% { translate: 35.74cqw 48.8cqh; opacity: 0; transform: translate(-50%, -46%) rotate(-5deg) scale(.9); }
+  17% { translate: 35.74cqw 48.8cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+  17.4% { translate: 35.75cqw 48.72cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.99deg) scale(1.000); }
+  17.8% { translate: 35.81cqw 48.45cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.97deg) scale(1.001); }
+  18.2% { translate: 35.91cqw 47.97cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.93deg) scale(1.002); }
+  18.6% { translate: 36.07cqw 47.22cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.87deg) scale(1.004); }
+  19% { translate: 36.3cqw 46.14cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.78deg) scale(1.007); }
+  19.4% { translate: 36.65cqw 44.66cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.66deg) scale(1.011); }
+  19.8% { translate: 37.16cqw 42.67cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.015); }
+  20.2% { translate: 37.93cqw 40.05cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.28deg) scale(1.022); }
+  20.6% { translate: 39.13cqw 36.67cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.99deg) scale(1.029); }
+  21% { translate: 41.1cqw 32.62cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.61deg) scale(1.037); }
+  21.4% { translate: 44.51cqw 28.95cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.17deg) scale(1.043); }
+  21.8% { translate: 49.11cqw 29.53cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.7deg) scale(1.045); }
+  22.2% { translate: 52.17cqw 33.42cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.28deg) scale(1.043); }
+  22.6% { translate: 54.03cqw 37.38cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.09deg) scale(1.038); }
+  23% { translate: 55.25cqw 40.79cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.38deg) scale(1.032); }
+  23.4% { translate: 56.1cqw 43.62cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.62deg) scale(1.026); }
+  23.8% { translate: 56.72cqw 45.93cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.81deg) scale(1.021); }
+  24.2% { translate: 57.18cqw 47.83cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.96deg) scale(1.016); }
+  24.6% { translate: 57.53cqw 49.38cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.09deg) scale(1.013); }
+  25% { translate: 57.8cqw 50.64cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.19deg) scale(1.010); }
+  25.4% { translate: 58cqw 51.66cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.28deg) scale(1.007); }
+  25.8% { translate: 58.17cqw 52.48cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.34deg) scale(1.005); }
+  26.2% { translate: 58.29cqw 53.13cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.4deg) scale(1.003); }
+  26.6% { translate: 58.38cqw 53.62cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.44deg) scale(1.002); }
+  27% { translate: 58.45cqw 53.98cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.47deg) scale(1.001); }
+  27.4% { translate: 58.49cqw 54.22cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.49deg) scale(1.000); }
+  27.8% { translate: 58.52cqw 54.36cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.5deg) scale(1.000); }
+  28.2% { translate: 58.52cqw 54.4cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.5deg) scale(1.000); }
+  30% { translate: 58.52cqw 55.6cqh; opacity: 0; transform: translate(-50%, -50%) rotate(0.6deg) scale(.94); }
 }
 @keyframes pc-fly-back {
-  0%, 39.4%, 54.4%, 100% { opacity: 0; }
-  40% { translate: 59.5cqw 69cqh; opacity: .15; transform: translate(-50%, -54%) rotate(4deg) scale(.92); }
-  40.8% { translate: 59.5cqw 69.1cqh; opacity: .85; }
-  42% { translate: 59.3cqw 69.9cqh; opacity: 1; }
-  43.4% { translate: 58.3cqw 73.2cqh; }
-  45% { translate: 55.2cqw 81.2cqh; }
-  47% { translate: 47.2cqw 88.2cqh; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.04); }
-  49% { translate: 40.1cqw 76.8cqh; }
-  50.6% { translate: 37.8cqw 66.1cqh; }
-  52% { translate: 37.2cqw 61.8cqh; opacity: 1; }
-  53.2% { translate: 37.1cqw 60.7cqh; opacity: .8; }
-  54% { translate: 37cqw 60.6cqh; opacity: 0; transform: translate(-50%, -46%) rotate(-1deg) scale(.96); }
+  0%, 39.2%, 54.4%, 100% { opacity: 0; }
+  39.8% { translate: 59.18cqw 69cqh; opacity: 0; transform: translate(-50%, -54%) rotate(4deg) scale(.9); }
+  41% { translate: 59.18cqw 69cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.4deg) scale(1); }
+  41.4% { translate: 59.16cqw 69.08cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.39deg) scale(1.000); }
+  41.8% { translate: 59.09cqw 69.34cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.38deg) scale(1.001); }
+  42.2% { translate: 58.97cqw 69.82cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.34deg) scale(1.002); }
+  42.6% { translate: 58.78cqw 70.56cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.29deg) scale(1.004); }
+  43% { translate: 58.49cqw 71.63cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.21deg) scale(1.007); }
+  43.4% { translate: 58.07cqw 73.09cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.11deg) scale(1.011); }
+  43.8% { translate: 57.46cqw 75.04cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.96deg) scale(1.015); }
+  44.2% { translate: 56.56cqw 77.62cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.77deg) scale(1.022); }
+  44.6% { translate: 55.19cqw 80.91cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.52deg) scale(1.029); }
+  45% { translate: 52.99cqw 84.81cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.2deg) scale(1.037); }
+  45.4% { translate: 49.31cqw 88.08cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.81deg) scale(1.043); }
+  45.8% { translate: 44.83cqw 86.64cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.41deg) scale(1.045); }
+  46.2% { translate: 42.17cqw 82.3cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.04deg) scale(1.043); }
+  46.6% { translate: 40.64cqw 78.11cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.27deg) scale(1.038); }
+  47% { translate: 39.69cqw 74.56cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.53deg) scale(1.032); }
+  47.4% { translate: 39.05cqw 71.64cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.73deg) scale(1.026); }
+  47.8% { translate: 38.6cqw 69.26cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.9deg) scale(1.021); }
+  48.2% { translate: 38.27cqw 67.31cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.04deg) scale(1.016); }
+  48.6% { translate: 38.03cqw 65.73cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.15deg) scale(1.013); }
+  49% { translate: 37.85cqw 64.43cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.24deg) scale(1.010); }
+  49.4% { translate: 37.71cqw 63.39cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.31deg) scale(1.007); }
+  49.8% { translate: 37.61cqw 62.55cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.37deg) scale(1.005); }
+  50.2% { translate: 37.53cqw 61.9cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.41deg) scale(1.003); }
+  50.6% { translate: 37.47cqw 61.4cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.45deg) scale(1.002); }
+  51% { translate: 37.43cqw 61.03cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.47deg) scale(1.001); }
+  51.4% { translate: 37.4cqw 60.78cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.49deg) scale(1.000); }
+  51.8% { translate: 37.38cqw 60.64cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.5deg) scale(1.000); }
+  52.2% { translate: 37.38cqw 60.6cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.5deg) scale(1.000); }
+  54% { translate: 37.38cqw 59.4cqh; opacity: 0; transform: translate(-50%, -50%) rotate(-0.6deg) scale(.94); }
 }
 /* Narrow screens: the clamps keep long (en/es) slips inside the page;
    short labels follow the original path unchanged. */
 @keyframes pc-fly-out-tall {
-  0%, 15.4%, 30.4%, 100% { opacity: 0; }
-  16% { translate: min(72.6cqw, calc(100cqw + 8px - 50%)) 35cqh; opacity: .15; transform: translate(-50%, -46%) rotate(-5deg) scale(.92); }
-  16.8% { translate: min(72.6cqw, calc(100cqw + 8px - 50%)) 35cqh; opacity: .85; }
-  18% { translate: min(73cqw, calc(100cqw + 8px - 50%)) 35.1cqh; opacity: 1; }
-  19.4% { translate: min(74.5cqw, calc(100cqw + 8px - 50%)) 35.3cqh; }
-  21% { translate: min(78cqw, calc(100cqw + 8px - 50%)) 36.6cqh; }
-  23% { translate: min(80.6cqw, calc(100cqw + 8px - 50%)) 41.1cqh; transform: translate(-50%, -50%) rotate(2.5deg) scale(1.04); }
-  25% { translate: min(75.7cqw, calc(100cqw + 8px - 50%)) 45.5cqh; }
-  26.6% { translate: min(71.7cqw, calc(100cqw + 8px - 50%)) 46.6cqh; }
-  28% { translate: min(70.1cqw, calc(100cqw + 8px - 50%)) 46.8cqh; opacity: 1; }
-  29.2% { translate: min(69.7cqw, calc(100cqw + 8px - 50%)) 46.9cqh; opacity: .8; }
-  30% { translate: min(69.7cqw, calc(100cqw + 8px - 50%)) 46.9cqh; opacity: 0; transform: translate(-50%, -54%) rotate(1deg) scale(.96); }
+  0%, 15.2%, 30.4%, 100% { opacity: 0; }
+  15.8% { translate: min(73.71cqw, calc(100cqw + 8px - 50%)) 35cqh; opacity: 0; transform: translate(-50%, -46%) rotate(-5deg) scale(.9); }
+  17% { translate: min(73.71cqw, calc(100cqw + 8px - 50%)) 35cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+  17.4% { translate: min(73.76cqw, calc(100cqw + 8px - 50%)) 35.01cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.99deg) scale(1.000); }
+  17.8% { translate: min(73.9cqw, calc(100cqw + 8px - 50%)) 35.03cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.97deg) scale(1.001); }
+  18.2% { translate: min(74.17cqw, calc(100cqw + 8px - 50%)) 35.07cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.93deg) scale(1.002); }
+  18.6% { translate: min(74.57cqw, calc(100cqw + 8px - 50%)) 35.14cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.87deg) scale(1.004); }
+  19% { translate: min(75.15cqw, calc(100cqw + 8px - 50%)) 35.25cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.78deg) scale(1.007); }
+  19.4% { translate: min(75.92cqw, calc(100cqw + 8px - 50%)) 35.44cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.66deg) scale(1.011); }
+  19.8% { translate: min(76.91cqw, calc(100cqw + 8px - 50%)) 35.75cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.015); }
+  20.2% { translate: min(78.11cqw, calc(100cqw + 8px - 50%)) 36.26cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-2.28deg) scale(1.022); }
+  20.6% { translate: min(79.41cqw, calc(100cqw + 8px - 50%)) 37.1cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.99deg) scale(1.029); }
+  21% { translate: min(80.47cqw, calc(100cqw + 8px - 50%)) 38.38cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.61deg) scale(1.037); }
+  21.4% { translate: min(80.85cqw, calc(100cqw + 8px - 50%)) 40.05cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.17deg) scale(1.043); }
+  21.8% { translate: min(80.3cqw, calc(100cqw + 8px - 50%)) 41.78cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.7deg) scale(1.045); }
+  22.2% { translate: min(79.09cqw, calc(100cqw + 8px - 50%)) 43.26cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.28deg) scale(1.043); }
+  22.6% { translate: min(77.61cqw, calc(100cqw + 8px - 50%)) 44.37cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.09deg) scale(1.038); }
+  23% { translate: min(76.15cqw, calc(100cqw + 8px - 50%)) 45.14cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.38deg) scale(1.032); }
+  23.4% { translate: min(74.82cqw, calc(100cqw + 8px - 50%)) 45.68cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.62deg) scale(1.026); }
+  23.8% { translate: min(73.67cqw, calc(100cqw + 8px - 50%)) 46.04cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.81deg) scale(1.021); }
+  24.2% { translate: min(72.69cqw, calc(100cqw + 8px - 50%)) 46.3cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.96deg) scale(1.016); }
+  24.6% { translate: min(71.88cqw, calc(100cqw + 8px - 50%)) 46.48cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.09deg) scale(1.013); }
+  25% { translate: min(71.2cqw, calc(100cqw + 8px - 50%)) 46.6cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.19deg) scale(1.010); }
+  25.4% { translate: min(70.64cqw, calc(100cqw + 8px - 50%)) 46.69cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.28deg) scale(1.007); }
+  25.8% { translate: min(70.2cqw, calc(100cqw + 8px - 50%)) 46.76cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.34deg) scale(1.005); }
+  26.2% { translate: min(69.84cqw, calc(100cqw + 8px - 50%)) 46.8cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.4deg) scale(1.003); }
+  26.6% { translate: min(69.57cqw, calc(100cqw + 8px - 50%)) 46.83cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.44deg) scale(1.002); }
+  27% { translate: min(69.38cqw, calc(100cqw + 8px - 50%)) 46.85cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.47deg) scale(1.001); }
+  27.4% { translate: min(69.24cqw, calc(100cqw + 8px - 50%)) 46.87cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.49deg) scale(1.000); }
+  27.8% { translate: min(69.17cqw, calc(100cqw + 8px - 50%)) 46.87cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.5deg) scale(1.000); }
+  28.2% { translate: min(69.14cqw, calc(100cqw + 8px - 50%)) 46.87cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.5deg) scale(1.000); }
+  30% { translate: min(69.14cqw, calc(100cqw + 8px - 50%)) 47.67cqh; opacity: 0; transform: translate(-50%, -50%) rotate(0.6deg) scale(.94); }
 }
 @keyframes pc-fly-back-tall {
-  0%, 39.4%, 54.4%, 100% { opacity: 0; }
-  40% { translate: max(25.1cqw, calc(50% - 8px)) 47.5cqh; opacity: .15; transform: translate(-50%, -54%) rotate(4deg) scale(.92); }
-  40.8% { translate: max(25.1cqw, calc(50% - 8px)) 47.5cqh; opacity: .85; }
-  42% { translate: max(24.9cqw, calc(50% - 8px)) 47.4cqh; opacity: 1; }
-  43.4% { translate: max(24.1cqw, calc(50% - 8px)) 47.1cqh; }
-  45% { translate: max(22.1cqw, calc(50% - 8px)) 45.8cqh; }
-  47% { translate: max(19.7cqw, calc(50% - 8px)) 41.2cqh; transform: translate(-50%, -50%) rotate(-2.5deg) scale(1.04); }
-  49% { translate: max(21.3cqw, calc(50% - 8px)) 36.9cqh; }
-  50.6% { translate: max(23.4cqw, calc(50% - 8px)) 35.9cqh; }
-  52% { translate: max(24.3cqw, calc(50% - 8px)) 35.7cqh; opacity: 1; }
-  53.2% { translate: max(24.6cqw, calc(50% - 8px)) 35.6cqh; opacity: .8; }
-  54% { translate: max(24.6cqw, calc(50% - 8px)) 35.6cqh; opacity: 0; transform: translate(-50%, -46%) rotate(-1deg) scale(.96); }
+  0%, 39.2%, 54.4%, 100% { opacity: 0; }
+  39.8% { translate: max(25.71cqw, calc(50% - 8px)) 47.5cqh; opacity: 0; transform: translate(-50%, -54%) rotate(4deg) scale(.9); }
+  41% { translate: max(25.71cqw, calc(50% - 8px)) 47.5cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.4deg) scale(1); }
+  41.4% { translate: max(25.68cqw, calc(50% - 8px)) 47.49cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.39deg) scale(1.000); }
+  41.8% { translate: max(25.57cqw, calc(50% - 8px)) 47.46cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.38deg) scale(1.001); }
+  42.2% { translate: max(25.38cqw, calc(50% - 8px)) 47.4cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.34deg) scale(1.002); }
+  42.6% { translate: max(25.08cqw, calc(50% - 8px)) 47.3cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.29deg) scale(1.004); }
+  43% { translate: max(24.67cqw, calc(50% - 8px)) 47.15cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.21deg) scale(1.007); }
+  43.4% { translate: max(24.14cqw, calc(50% - 8px)) 46.91cqh; opacity: 1; transform: translate(-50%, -50%) rotate(2.11deg) scale(1.011); }
+  43.8% { translate: max(23.48cqw, calc(50% - 8px)) 46.55cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.96deg) scale(1.015); }
+  44.2% { translate: max(22.7cqw, calc(50% - 8px)) 46.01cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.77deg) scale(1.022); }
+  44.6% { translate: max(21.84cqw, calc(50% - 8px)) 45.25cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.52deg) scale(1.029); }
+  45% { translate: max(20.97cqw, calc(50% - 8px)) 44.2cqh; opacity: 1; transform: translate(-50%, -50%) rotate(1.2deg) scale(1.037); }
+  45.4% { translate: max(20.22cqw, calc(50% - 8px)) 42.89cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.81deg) scale(1.043); }
+  45.8% { translate: max(19.76cqw, calc(50% - 8px)) 41.47cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.41deg) scale(1.045); }
+  46.2% { translate: max(19.64cqw, calc(50% - 8px)) 40.15cqh; opacity: 1; transform: translate(-50%, -50%) rotate(0.04deg) scale(1.043); }
+  46.6% { translate: max(19.78cqw, calc(50% - 8px)) 39.04cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.27deg) scale(1.038); }
+  47% { translate: max(20.1cqw, calc(50% - 8px)) 38.14cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.53deg) scale(1.032); }
+  47.4% { translate: max(20.53cqw, calc(50% - 8px)) 37.45cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.73deg) scale(1.026); }
+  47.8% { translate: max(21.02cqw, calc(50% - 8px)) 36.92cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-0.9deg) scale(1.021); }
+  48.2% { translate: max(21.52cqw, calc(50% - 8px)) 36.52cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.04deg) scale(1.016); }
+  48.6% { translate: max(22cqw, calc(50% - 8px)) 36.23cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.15deg) scale(1.013); }
+  49% { translate: max(22.45cqw, calc(50% - 8px)) 36.03cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.24deg) scale(1.010); }
+  49.4% { translate: max(22.84cqw, calc(50% - 8px)) 35.88cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.31deg) scale(1.007); }
+  49.8% { translate: max(23.17cqw, calc(50% - 8px)) 35.79cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.37deg) scale(1.005); }
+  50.2% { translate: max(23.45cqw, calc(50% - 8px)) 35.72cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.41deg) scale(1.003); }
+  50.6% { translate: max(23.66cqw, calc(50% - 8px)) 35.68cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.45deg) scale(1.002); }
+  51% { translate: max(23.81cqw, calc(50% - 8px)) 35.65cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.47deg) scale(1.001); }
+  51.4% { translate: max(23.92cqw, calc(50% - 8px)) 35.64cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.49deg) scale(1.000); }
+  51.8% { translate: max(23.98cqw, calc(50% - 8px)) 35.63cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.5deg) scale(1.000); }
+  52.2% { translate: max(24cqw, calc(50% - 8px)) 35.63cqh; opacity: 1; transform: translate(-50%, -50%) rotate(-1.5deg) scale(1.000); }
+  54% { translate: max(24cqw, calc(50% - 8px)) 34.83cqh; opacity: 0; transform: translate(-50%, -50%) rotate(-0.6deg) scale(.94); }
 }
 /* The seal answers the code: it is stamped just after the last digit
    lights (digits peak 0.78 s → 1.2 s), then the first page leaves. */
@@ -1176,7 +1285,7 @@ html[lang="es"] .pc-pair .pc-label { font-size: 8px; letter-spacing: 0; }
 .faq-plus::before { width: 15px; height: 1.5px; }
 .faq-plus::after { width: 1.5px; height: 15px; }
 .faq-item[open] .faq-plus::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
-.faq-answer p { max-width: 48rem; margin: 0; padding: 0 3px 22px; color: var(--muted); font-size: 13.5px; line-height: 1.82; }
+.faq-answer p { max-width: 48rem; margin: 0; padding: 0 3px 22px; color: var(--muted); font-size: 15px; line-height: 1.82; }
 
 /* CTA */
 .cta { position: relative; overflow: hidden; padding: clamp(78px, 10vw, 132px) 0; background: var(--ink); color: #fbf4e7; text-align: center; }
@@ -1419,12 +1528,29 @@ html[lang="zh-CN"] .download-hero-copy h1 { font-size: clamp(3rem, 5.2vw, 5.1rem
   word-break: break-word;
 }
 .download-hash code { color: var(--accent-deep); }
+.download-card { scroll-margin-top: 96px; }
+.download-verify { margin-top: 14px; }
+.download-verify > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  cursor: pointer;
+  list-style: none;
+}
+.download-verify > summary::-webkit-details-marker { display: none; }
+.download-verify > summary::after { content: "+"; font-size: 14px; line-height: 1; transition: rotate .2s var(--ease); }
+.download-verify[open] > summary::after { rotate: 45deg; }
+.download-verify[open] > summary { margin-bottom: 8px; }
+.download-card--pc .download-verify > summary { color: rgba(253, 247, 235, .62); }
+.download-card-unknown { margin: 12px 0 0; color: var(--ink-2); font-size: 13px; line-height: 1.65; }
 .download-card--pc .download-file span, .download-card--pc .download-hash span { color: rgba(247, 240, 228, .4); }
 .download-card--pc .download-file code { color: rgba(247, 240, 228, .75); }
 .download-card--pc .download-hash code { color: #f2ac93; }
 .download-card .btn { width: 100%; margin-top: 22px; }
-.download-card-foot { margin: 12px 0 0; color: var(--faint); font-size: 10.5px; line-height: 1.65; }
-.download-card--pc .download-card-foot { color: rgba(247, 240, 228, .45); }
+.download-card-foot { margin: 12px 0 0; color: var(--faint); font-size: 12.5px; line-height: 1.65; }
+.download-card--pc .download-card-foot { color: rgba(247, 240, 228, .62); }
 .download-early {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
@@ -1835,6 +1961,57 @@ html[lang="zh-CN"] .download-hero-copy h1 { font-size: clamp(3rem, 5.2vw, 5.1rem
   .download-step { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; padding: 17px 0; }
   .download-step-icon { width: 42px; height: 42px; border-radius: 14px; }
   .download-side { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Tablet and phone: the three tour cards become one swipeable row, with
+   the next card peeking in, instead of three full-height cards stacked. */
+@media (max-width: 960px) {
+  .tour-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: min(82%, 400px);
+    gap: 14px;
+    max-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 18px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tour-grid::-webkit-scrollbar { display: none; }
+  .feature-grid--core { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; }
+  .tour-card { scroll-snap-align: start; min-height: 0; }
+  .tour-device .device { width: min(200px, 62%); }
+  /* Cards beside the viewport never intersect vertically, so they must not
+     wait for a scroll reveal. */
+  .has-motion .tour-grid > .reveal { opacity: 1; translate: none; }
+}
+@media (max-width: 640px) {
+  .feature-grid--core { grid-template-columns: minmax(0, 1fr); }
+  .feature-grid--core .feature {
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: start;
+    padding: 18px 0 18px;
+  }
+  .feature-grid--core .feature-icon { grid-row: span 2; margin: 0; }
+  .feature-grid--core .feature h3 { margin-top: 2px; }
+  .feature-grid--core .feature p { margin-top: 5px; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-col:last-child { grid-column: auto; }
+  .hero-status { font-size: 12.5px; }
+}
+
+/* Very narrow phones (320 px): the Download link is also in the menu, so
+   drop it from the header rather than push the menu off screen. */
+@media (max-width: 359px) {
+  .header-download { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
