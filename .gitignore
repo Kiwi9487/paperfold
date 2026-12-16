@@ -1,0 +1,6 @@
+# Generated preview files and OS noise — never commit
+_og-*.html
+_overview-*.html
+*.tmp
+.DS_Store
+Thumbs.db
