@@ -2065,8 +2065,29 @@ html:not([lang="zh-CN"]) .eyebrow { letter-spacing: .14em; }
   transform: translateX(-50%);
 }
 .download-notes { background: var(--surface); }
-.download-notes .download-side-card { background: var(--paper); box-shadow: none; }
-.download-notes .download-side-card--sage { background: linear-gradient(140deg, rgba(231, 236, 223, .95), rgba(247, 241, 231, .85)); }
+.download-notes .download-side {
+  gap: 0;
+  padding: 6px 26px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--paper);
+}
+.download-notes .download-side-card,
+.download-notes .download-side-card--sage {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  column-gap: 16px;
+  padding: 22px 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.download-notes .download-side-card + .download-side-card { border-top: 1px solid var(--line); }
+.download-notes .download-side-card > .download-side-icon { grid-row: 1 / span 4; align-self: start; }
+.download-notes .download-side-card > :not(.download-side-icon) { grid-column: 2; }
+.download-notes .download-side-card h3 { margin-top: 6px; }
+.download-notes .download-side-card--sage .download-side-icon { background: var(--sage-wash); color: #3e5236; }
 .download-notes .download-command { background: var(--surface); }
 .download-faq { border-top: 1px solid var(--line); }
 .download-faq .section-head h2 { max-width: 14em; }
@@ -2146,16 +2167,34 @@ html:not([lang="zh-CN"]) .eyebrow { letter-spacing: .14em; }
 .download-step:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 23.5px;
-  top: 78px;
-  bottom: -14px;
-  width: 1px;
-  background: linear-gradient(var(--line-strong), transparent);
+  left: 23px;
+  top: 80px;
+  bottom: -12px;
+  width: 2px;
+  border-radius: 2px;
+  background:
+    linear-gradient(var(--accent), var(--accent-deep)) top / 100% calc(var(--fill, 0) * 100%) no-repeat,
+    linear-gradient(var(--line-strong), rgba(60, 52, 42, .08));
   transform-origin: top;
+}
+/* The leading edge of the fill carries a small bead of light. */
+.download-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 21px;
+  top: calc(80px + (100% - 68px) * var(--fill, 0) - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(230, 91, 55, .16), 0 0 14px rgba(230, 91, 55, .55);
+  opacity: var(--bead, 0);
+  transition: opacity .3s ease;
+  pointer-events: none;
 }
 .download-step h3 { margin-top: 0; }
 .download-step p { font-size: 14px; line-height: 1.75; max-width: 40rem; }
-.download-side { position: sticky; top: 104px; }
+.download-side { position: static; }
 .download-side-card { padding: 22px; }
 .download-side-card p { font-size: 13px; line-height: 1.72; }
 .download-command { padding: 10px 12px; }
@@ -2174,7 +2213,8 @@ html:not([lang="zh-CN"]) .eyebrow { letter-spacing: .14em; }
   .download-file, .download-hash { grid-template-columns: minmax(0, 1fr) auto; }
   .download-file { grid-template-columns: minmax(0, 1fr); }
   .download-hash span { grid-column: 1 / -1; }
-  .download-step:not(:last-child)::after { left: 20.5px; top: 72px; }
+  .download-step:not(:last-child)::after { left: 20px; top: 74px; }
+  .download-step:not(:last-child)::before { left: 18px; top: calc(74px + (100% - 62px) * var(--fill, 0) - 3px); }
   .download-early { padding: 18px; }
   .download-early p { font-size: 13.5px; }
   .download-step p { font-size: 14px; }
@@ -2434,30 +2474,32 @@ html:not([lang="zh-CN"]) .eyebrow { letter-spacing: .14em; }
 /* Setup steps: a thread fills as you read down, and each step you have
    passed takes the accent. */
 .download-steps { position: relative; }
-.download-steps::before {
+.download-step-icon { position: relative; z-index: 2; transition: background .45s var(--ease), color .45s var(--ease), box-shadow .45s var(--ease); }
+.download-step.is-reached .download-step-icon { background: var(--accent-wash); color: var(--accent-deep); }
+.download-step-icon::after {
   content: "";
   position: absolute;
-  left: 23.5px;
-  top: 46px;
-  bottom: 70px;
-  width: 2px;
-  margin-left: -.25px;
-  border-radius: 2px;
-  background: linear-gradient(var(--accent), var(--accent-deep));
-  transform-origin: top;
-  transform: scaleY(var(--progress, 0));
-  z-index: 1;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  pointer-events: none;
 }
-.download-step-icon { position: relative; z-index: 2; transition: background .45s var(--ease), color .45s var(--ease), box-shadow .45s var(--ease); }
-.download-step.is-reached .download-step-icon { background: var(--accent-wash); color: var(--accent-deep); box-shadow: 0 0 0 5px var(--surface); }
+.download-step > div::before { transition: color .45s var(--ease); }
+.download-step:not(.is-reached) > div::before { color: var(--faint); }
+@media (prefers-reduced-motion: no-preference) {
+  .download-step.is-reached .download-step-icon::after { animation: step-ripple .9s var(--ease-out) both; }
+  .download-step.is-reached .download-step-icon .glyph path[stroke] { stroke-dasharray: 1; animation: icon-redraw .8s .08s var(--ease-out) both; }
+}
+@keyframes step-ripple { 0% { opacity: .8; scale: 1; } 100% { opacity: 0; scale: 1.45; } }
+@keyframes icon-redraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .download-step h3 { transition: color .45s var(--ease); }
 @media (max-width: 640px) {
-  .download-steps::before { left: 20.5px; top: 42px; }
   .download-seal { right: 10px; top: 10px; width: 64px; height: 64px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .download-card.is-tilting { transform: none; }
-  .download-steps::before { transform: scaleY(1); opacity: .5; }
+  .download-step { --fill: 1; }
 }
 
 /* Latin display type (en/es). The serif was tracked for Chinese; in

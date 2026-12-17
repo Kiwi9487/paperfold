@@ -485,12 +485,18 @@
           const vh = window.innerHeight || 1;
           if (rect.bottom < -200 || rect.top > vh + 200) return;
           const line = vh * 0.62;
-          const progress = Math.max(0, Math.min(1, (line - rect.top - 46) / Math.max(1, rect.height - 116)));
-          steps.style.setProperty("--progress", progress.toFixed(3));
-          items.forEach((item) => {
+          items.forEach((item, index) => {
             const icon = item.querySelector(".download-step-icon");
-            const top = (icon || item).getBoundingClientRect().top;
-            item.classList.toggle("is-reached", top < line);
+            const iconRect = (icon || item).getBoundingClientRect();
+            item.classList.toggle("is-reached", iconRect.top + iconRect.height * 0.5 < line);
+            const next = items[index + 1]?.querySelector(".download-step-icon");
+            if (!next) return;
+            // The segment runs from below this icon to above the next one.
+            const start = iconRect.bottom + 10;
+            const end = next.getBoundingClientRect().top - 10;
+            const fill = Math.max(0, Math.min(1, (line - start) / Math.max(1, end - start)));
+            item.style.setProperty("--fill", fill.toFixed(3));
+            item.style.setProperty("--bead", fill > 0.01 && fill < 0.99 ? "1" : "0");
           });
         };
         const queue = () => {
