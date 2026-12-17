@@ -81,6 +81,107 @@
     window.addEventListener("resize", queue);
   });
 
+  // Download hero scene is drawn at 520 x 440 and scaled to its column.
+  guard(() => {
+    const art = document.querySelector(".download-hero-art");
+    if (!art || !art.querySelector(".dl-stage") || !("ResizeObserver" in window)) return;
+    const fit = () => {
+      const width = art.clientWidth;
+      if (width) art.style.setProperty("--s", Math.min(1.08, width / 520).toFixed(3));
+    };
+    new ResizeObserver(fit).observe(art);
+    fit();
+  });
+
+  // FAQ: one answer open at a time; answers fade and unfold instead of
+  // jumping. Works without motion too (the animation just has no length).
+  guard(() => {
+    const lists = document.querySelectorAll(".faq-list");
+    if (!lists.length || !("animate" in Element.prototype)) return;
+    const still = () => reduceQuery.matches;
+    const running = new WeakMap();
+    const stop = (item) => {
+      const list = running.get(item);
+      if (list) list.forEach((animation) => animation.cancel());
+      running.delete(item);
+    };
+    const close = (item) => {
+      if (!item.open) return;
+      stop(item);
+      const answer = item.querySelector(".faq-answer");
+      if (!answer || still()) {
+        item.open = false;
+        return;
+      }
+      item.classList.add("is-closing");
+      const height = answer.getBoundingClientRect().height;
+      const fold = answer.animate(
+        [{ height: `${height}px`, opacity: 1 }, { height: "0px", opacity: 0 }],
+        { duration: 300, easing: "cubic-bezier(.4, 0, .2, 1)" }
+      );
+      running.set(item, [fold]);
+      fold.onfinish = () => {
+        item.open = false;
+        item.classList.remove("is-closing");
+        running.delete(item);
+      };
+      fold.oncancel = () => item.classList.remove("is-closing");
+    };
+    const open = (item) => {
+      stop(item);
+      item.classList.remove("is-closing");
+      item.open = true;
+      const answer = item.querySelector(".faq-answer");
+      if (!answer || still()) return;
+      const height = answer.getBoundingClientRect().height;
+      const unfold = answer.animate(
+        [{ height: "0px" }, { height: `${height}px` }],
+        { duration: 420, easing: "cubic-bezier(.16, 1, .3, 1)" }
+      );
+      const text = Array.from(answer.children).map((child, index) =>
+        child.animate(
+          [
+            { opacity: 0, transform: "translateY(-8px)", filter: "blur(2px)" },
+            { opacity: 1, transform: "none", filter: "blur(0)" },
+          ],
+          { duration: 460, delay: 70 + index * 50, easing: "cubic-bezier(.16, 1, .3, 1)", fill: "backwards" }
+        )
+      );
+      running.set(item, [unfold, ...text]);
+    };
+    lists.forEach((list) => {
+      const items = Array.from(list.querySelectorAll("details.faq-item"));
+      items.forEach((item) => {
+        const summary = item.querySelector("summary");
+        if (!summary) return;
+        summary.addEventListener("click", (event) => {
+          event.preventDefault();
+          const closing = item.classList.contains("is-closing");
+          if (item.open && !closing) {
+            close(item);
+            return;
+          }
+          items.forEach((other) => {
+            if (other !== item) close(other);
+          });
+          open(item);
+        });
+      });
+      // Only one open even if the page (or find-in-page) opened several.
+      let seen = false;
+      items.forEach((item) => {
+        if (item.open && seen) item.open = false;
+        if (item.open) seen = true;
+        item.addEventListener("toggle", () => {
+          if (!item.open || running.has(item)) return;
+          items.forEach((other) => {
+            if (other !== item && other.open) other.open = false;
+          });
+        });
+      });
+    });
+  });
+
   // Download page: copy a checksum, and acknowledge a started download
   // without leaving the page (the file opens in the browser's download bar).
   guard(() => {
@@ -146,12 +247,30 @@
       };
       button.addEventListener("click", () => {
         clearTimeout(timer);
+        const card = button.closest(".download-card");
+        if (card) {
+          let seal = card.querySelector(".download-seal");
+          if (!seal) {
+            seal = document.createElement("span");
+            seal.className = "download-seal";
+            seal.setAttribute("aria-hidden", "true");
+            seal.innerHTML = tick.replace("glyph--small", "");
+            card.appendChild(seal);
+          }
+          card.classList.remove("is-unsealing", "is-sealed");
+          void seal.offsetWidth;
+          card.classList.add("is-sealed");
+        }
         if (!button.classList.contains("is-started")) {
           button.classList.add("is-started");
           swap(button.dataset.started, tick);
           live.textContent = button.dataset.started;
         }
         timer = setTimeout(() => {
+          if (card) {
+            card.classList.add("is-unsealing");
+            setTimeout(() => card.classList.remove("is-sealed", "is-unsealing"), 520);
+          }
           button.classList.remove("is-started");
           swap(original, originalIcon);
           live.textContent = "";
@@ -268,6 +387,121 @@
           window.addEventListener("blur", rest);
         }
       }
+
+      // Download hero: run the delivery loop only while it is on screen,
+      // with a little pointer depth for the phone and the PC window.
+      guard(() => {
+        const art = document.querySelector(".download-hero-art");
+        if (!art || !art.querySelector(".dl-stage")) return;
+        const live = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.25) {
+                if (!art.classList.contains("is-live")) {
+                  // Let the reveal finish before the first slip leaves.
+                  setTimeout(() => art.classList.add("is-live"), art.dataset.started ? 0 : 900);
+                  art.dataset.started = "1";
+                }
+              } else if (entry.intersectionRatio === 0) {
+                art.classList.remove("is-live");
+              }
+            });
+          },
+          { threshold: [0, 0.25, 0.5] }
+        );
+        live.observe(art);
+        if (finePointer.matches && window.matchMedia("(min-width: 961px)").matches) {
+          const stage = art.querySelector(".dl-stage");
+          let frame = 0;
+          let x = 0;
+          let y = 0;
+          const write = () => {
+            frame = 0;
+            stage.style.setProperty("--mx", x.toFixed(3));
+            stage.style.setProperty("--my", y.toFixed(3));
+          };
+          const hero = art.closest(".download-hero") || art;
+          hero.addEventListener(
+            "pointermove",
+            (event) => {
+              const rect = art.getBoundingClientRect();
+              if (!rect.width) return;
+              x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+              y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+              if (!frame) frame = requestAnimationFrame(write);
+            },
+            { passive: true }
+          );
+          hero.addEventListener("pointerleave", () => {
+            x = 0;
+            y = 0;
+            if (!frame) frame = requestAnimationFrame(write);
+          });
+        }
+      });
+
+      // Download cards tilt toward the pointer like a ticket held up to
+      // the light; setup steps fill their thread as the reader goes down.
+      guard(() => {
+        if (finePointer.matches) {
+          document.querySelectorAll(".download-card").forEach((card) => {
+            let frame = 0;
+            let event = null;
+            const write = () => {
+              frame = 0;
+              if (!event) return;
+              const rect = card.getBoundingClientRect();
+              const x = (event.clientX - rect.left) / rect.width;
+              const y = (event.clientY - rect.top) / rect.height;
+              card.style.setProperty("--ry", `${((x - 0.5) * 5).toFixed(2)}deg`);
+              card.style.setProperty("--rx", `${((0.5 - y) * 4).toFixed(2)}deg`);
+              card.style.setProperty("--gx", `${(x * 100).toFixed(1)}%`);
+              card.style.setProperty("--gy", `${(y * 100).toFixed(1)}%`);
+            };
+            card.addEventListener("pointerenter", () => card.classList.add("is-tilting"));
+            card.addEventListener(
+              "pointermove",
+              (moveEvent) => {
+                event = moveEvent;
+                if (!frame) frame = requestAnimationFrame(write);
+              },
+              { passive: true }
+            );
+            card.addEventListener("pointerleave", () => {
+              card.classList.remove("is-tilting");
+              card.style.removeProperty("--rx");
+              card.style.removeProperty("--ry");
+            });
+          });
+        }
+
+        const steps = document.querySelector(".download-steps");
+        if (!steps) return;
+        const items = Array.from(steps.querySelectorAll(".download-step"));
+        let queued = false;
+        const update = () => {
+          queued = false;
+          const rect = steps.getBoundingClientRect();
+          const vh = window.innerHeight || 1;
+          if (rect.bottom < -200 || rect.top > vh + 200) return;
+          const line = vh * 0.62;
+          const progress = Math.max(0, Math.min(1, (line - rect.top - 46) / Math.max(1, rect.height - 116)));
+          steps.style.setProperty("--progress", progress.toFixed(3));
+          items.forEach((item) => {
+            const icon = item.querySelector(".download-step-icon");
+            const top = (icon || item).getBoundingClientRect().top;
+            item.classList.toggle("is-reached", top < line);
+          });
+        };
+        const queue = () => {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(update);
+        };
+        update();
+        window.addEventListener("scroll", queue, { passive: true });
+        window.addEventListener("resize", queue);
+      });
 
       // Craft section: day turns to night as it scrolls in (see --night in
       // site.css). Only progress is written; CSS does the drawing.
