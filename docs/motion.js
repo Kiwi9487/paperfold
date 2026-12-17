@@ -81,6 +81,85 @@
     window.addEventListener("resize", queue);
   });
 
+  // Download page: copy a checksum, and acknowledge a started download
+  // without leaving the page (the file opens in the browser's download bar).
+  guard(() => {
+    const tick = '<svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    document.querySelectorAll(".download-copy[data-copy]").forEach((button) => {
+      const label = button.textContent;
+      let timer = 0;
+      const done = () => {
+        button.textContent = button.dataset.done || label;
+        button.classList.add("is-done");
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          button.textContent = label;
+          button.classList.remove("is-done");
+        }, 2200);
+      };
+      button.addEventListener("click", () => {
+        const value = button.dataset.copy;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(value).then(done, () => {});
+          return;
+        }
+        const area = document.createElement("textarea");
+        area.value = value;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          if (document.execCommand("copy")) done();
+        } finally {
+          area.remove();
+        }
+      });
+    });
+
+    document.querySelectorAll(".download-card .btn[data-started]").forEach((button) => {
+      const textNode = Array.from(button.childNodes).find(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim()
+      );
+      const icon = button.querySelector(".btn-icon");
+      if (!textNode || !icon) return;
+      const label = document.createElement("span");
+      label.className = "btn-label";
+      label.textContent = textNode.textContent.trim();
+      button.replaceChild(label, textNode);
+      const original = label.textContent;
+      const originalIcon = icon.innerHTML;
+      const live = document.createElement("span");
+      live.className = "visually-hidden";
+      live.setAttribute("role", "status");
+      button.after(live);
+      let timer = 0;
+      const swap = (text, html) => {
+        label.classList.add("is-swapping");
+        setTimeout(() => {
+          label.textContent = text;
+          icon.innerHTML = html;
+          label.classList.remove("is-swapping");
+        }, 180);
+      };
+      button.addEventListener("click", () => {
+        clearTimeout(timer);
+        if (!button.classList.contains("is-started")) {
+          button.classList.add("is-started");
+          swap(button.dataset.started, tick);
+          live.textContent = button.dataset.started;
+        }
+        timer = setTimeout(() => {
+          button.classList.remove("is-started");
+          swap(original, originalIcon);
+          live.textContent = "";
+        }, 5200);
+      });
+    });
+  });
+
   if (motionAllowed && !reduceQuery.matches) {
     guard(() => {
       if (!("IntersectionObserver" in window)) {
