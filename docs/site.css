@@ -2200,6 +2200,52 @@ html:not([lang="zh-CN"]) .eyebrow { letter-spacing: .14em; }
 @keyframes tick-pop { from { scale: .6; } to { scale: 1; } }
 @keyframes step-stamp { from { scale: .7; rotate: -10deg; opacity: 0; } 55% { opacity: 1; } to { scale: 1; rotate: 0deg; opacity: 1; } }
 
+/* Latin display type (en/es). The serif was tracked for Chinese; in
+   Latin script -.04em lets letters touch and .98 line height lets
+   accents (é, á) hit the descenders above. Open both a little. */
+html:not([lang="zh-CN"]) h1, html:not([lang="zh-CN"]) h2, html:not([lang="zh-CN"]) h3 {
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+}
+html:not([lang="zh-CN"]) .hero h1,
+html:not([lang="zh-CN"]) .download-hero-copy h1 {
+  font-size: clamp(2.9rem, 4.6vw, 3.9rem);
+  line-height: 1.06;
+  letter-spacing: -.022em;
+  padding-bottom: .06em;
+}
+html:not([lang="zh-CN"]) .section-head h2,
+html:not([lang="zh-CN"]) .craft h2,
+html:not([lang="zh-CN"]) .privacy h2,
+html:not([lang="zh-CN"]) .dev-panel h2,
+html:not([lang="zh-CN"]) .pc-copy h2,
+html:not([lang="zh-CN"]) .cta h2 {
+  line-height: 1.1;
+  letter-spacing: -.016em;
+}
+html:not([lang="zh-CN"]) .not-found h1 { line-height: 1.08; letter-spacing: -.018em; }
+html:not([lang="zh-CN"]) .download-card h3 { line-height: 1.1; letter-spacing: -.012em; }
+html:not([lang="zh-CN"]) .tour-card h3,
+html:not([lang="zh-CN"]) .steps-head h3 { letter-spacing: -.01em; }
+html:not([lang="zh-CN"]) .step-number { letter-spacing: -.01em; }
+@media (max-width: 360px) {
+  html[lang="zh-CN"] .hero h1, html[lang="zh-CN"] .download-hero-copy h1 { font-size: 11.2vw; }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  html:not([lang="zh-CN"]) .hero h1,
+  html:not([lang="zh-CN"]) .download-hero-copy h1 { font-size: clamp(3rem, 8vw, 4.9rem); }
+}
+@media (max-width: 640px) {
+  html:not([lang="zh-CN"]) .hero h1,
+  html:not([lang="zh-CN"]) .download-hero-copy h1 { font-size: clamp(2rem, 10vw, 3.9rem); line-height: 1.08; letter-spacing: -.018em; }
+  html:not([lang="zh-CN"]) .hero h1 { font-size: clamp(2rem, 10vw, 3.9rem); }
+  html:not([lang="zh-CN"]) .section-head h2,
+  html:not([lang="zh-CN"]) .craft h2,
+  html:not([lang="zh-CN"]) .privacy h2,
+  html:not([lang="zh-CN"]) .pc-copy h2,
+  html:not([lang="zh-CN"]) .cta h2 { line-height: 1.12; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
