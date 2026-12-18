@@ -4,9 +4,9 @@
 
 # Paperfold
 
-**A local-first PDF and photo toolkit: the Paperfold Android app plus Paperfold PC for Windows.**
+**A local-first PDF, photo and e-book toolkit: the Paperfold Android app plus Paperfold PC for Windows.**
 
-Paperfold turns PDFs into JPGs, builds PDFs from photos, compresses files, opens password-protected PDFs and keeps everything in one calm Works collection on your phone. Paperfold PC is a standalone Windows desktop app that moves files both ways over your own Wi-Fi.
+Paperfold turns PDFs into JPGs, builds PDFs from photos, moves books between EPUB and PDF, compresses files, opens password-protected PDFs and keeps everything in one calm Works collection on your phone. Paperfold PC is a standalone Windows desktop app that moves files both ways over your own Wi-Fi.
 
 > **Early access · public testing**  
 > This is a public test release; features, interface and installation will keep changing. The Android APK and Paperfold PC installer are available from the [download page](https://kiwi9487.github.io/paperfold/download/). The Paperfold PC installer is not signed yet; when you run it, Windows may say “Windows protected your PC” — choose “More info” → “Run anyway”. Get installers only from the download page or the [update channel](https://github.com/Kiwi9487/paperfold-updates).
@@ -29,7 +29,7 @@ Paperfold turns PDFs into JPGs, builds PDFs from photos, compresses files, opens
 **Paperfold for Android**
 
 1. Download the APK from the download page.
-2. Install it and open Paperfold; the first-run “How Paperfold works” guide covers PDF → JPG, JPG → PDF, the PC tab and importing files.
+2. Install it and open Paperfold; the first-run “How Paperfold works” guide covers PDF → JPG, JPG → PDF, e-books, the PC tab and importing files.
 3. Reopen the guide from Settings → How Paperfold works, and check for new versions under Settings → Update Paperfold.
 
 **Paperfold PC for Windows**
@@ -57,9 +57,10 @@ The default shared folder is `Documents\Paperfold` and the inbox is `Documents\P
 
 - **PDF → JPG**: export one high-quality image per page, preserving order; pick page ranges and 150/200/300 dpi.
 - **JPG → PDF**: combine photos into one PDF with explicit order, paper size, orientation and margins.
+- **EPUB ↔ PDF**: bind an e-book into a PDF (contents as bookmarks, running heads and page numbers), or reflow a PDF into a searchable EPUB with resizable type; scans can keep their pages, and encrypted PDFs accept a password.
 - **Compress files**: compress PDFs and photos; PDFs let you choose **Keep text** or **Rasterise** explicitly — no silent blurring.
 - **Password PDFs**: preview, convert and compress password-protected PDFs locally; passwords are never uploaded or written to queue drafts.
-- **Works**: search titles, sources and folders; filter images or PDFs; sort by date or title; share in bulk; deleted items stay in Trash for 30 days.
+- **Works**: search titles, sources and folders; filter images, PDFs or e-books; sort by date or title; e-books appear as covers and open or share straight to a reader; deleted items stay in Trash for 30 days.
 - **Background conversion and queues**: progress continues when minimised; queue drafts recover if the process is reclaimed.
 - **How Paperfold works**: the first-run guide explains the main flows, importing and the notification permission; reopen it from Settings.
 - **Export diagnostics**: create a report that stays on the phone and share it only if you choose; file names and paths are off by default.

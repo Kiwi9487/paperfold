@@ -4,9 +4,9 @@
 
 # Paperfold
 
-**Una herramienta local-first para PDF y fotos: la app Paperfold para Android y Paperfold PC para Windows.**
+**Una herramienta local-first para PDF, fotos y libros digitales: la app Paperfold para Android y Paperfold PC para Windows.**
 
-Paperfold convierte PDF en JPG, compone PDF con fotos, comprime archivos, abre PDF con contraseña y reúne todo en una colección de Trabajos tranquila en tu móvil. Paperfold PC es una app de escritorio independiente para Windows que mueve archivos en ambos sentidos por tu propia Wi-Fi.
+Paperfold convierte PDF en JPG, compone PDF con fotos, pasa libros de EPUB a PDF y de PDF a libro digital, comprime archivos, abre PDF con contraseña y reúne todo en una colección de Trabajos tranquila en tu móvil. Paperfold PC es una app de escritorio independiente para Windows que mueve archivos en ambos sentidos por tu propia Wi-Fi.
 
 > **Early access · pruebas públicas**  
 > Es una versión pública de prueba; las funciones, la interfaz y la instalación seguirán cambiando. La APK de Android y el instalador de Paperfold PC están disponibles en la [página de descargas](https://kiwi9487.github.io/paperfold/es/download/). El instalador de Paperfold PC aún no está firmado; al ejecutarlo, Windows puede mostrar «Windows protegió tu PC»: elige «Más información» → «Ejecutar de todas formas». Descarga solo desde esa página o el [canal de actualizaciones](https://github.com/Kiwi9487/paperfold-updates).
@@ -29,7 +29,7 @@ Paperfold convierte PDF en JPG, compone PDF con fotos, comprime archivos, abre P
 **Paperfold para Android**
 
 1. Descarga la APK desde la página de descargas.
-2. Instálala y abre Paperfold; la guía «Cómo funciona Paperfold» de la primera apertura explica PDF → JPG, JPG → PDF, la pestaña PC y la importación de archivos.
+2. Instálala y abre Paperfold; la guía «Cómo funciona Paperfold» de la primera apertura explica PDF → JPG, JPG → PDF, los libros digitales, la pestaña PC y la importación de archivos.
 3. Puedes volver a abrir la guía en Ajustes → Cómo funciona Paperfold y buscar versiones nuevas en Ajustes → Actualizar la app.
 
 **Paperfold PC para Windows**
@@ -57,9 +57,10 @@ La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de e
 
 - **PDF → JPG**: exporta una imagen de alta calidad por página, conservando el orden; elige páginas y 150/200/300 ppp.
 - **JPG → PDF**: combina fotos en un PDF con orden, tamaño de papel, orientación y márgenes explícitos.
+- **EPUB ↔ PDF**: encuaderna un libro digital en PDF (índice como marcadores, encabezados y números de página) o refluye un PDF en un EPUB con búsqueda y tamaño ajustable; los escaneos pueden conservar sus páginas y los PDF cifrados admiten contraseña.
 - **Comprimir archivos**: comprime PDF y fotos; en PDF puedes elegir **Conservar texto** o **Rasterizar** de forma explícita, sin emborronar a escondidas.
 - **PDF con contraseña**: previsualiza, convierte y comprime PDF con contraseña en el móvil; la contraseña nunca se sube ni se guarda en borradores.
-- **Trabajos**: busca por título, origen o carpeta; filtra imágenes o PDF; ordena por fecha o título; comparte en lote; lo eliminado espera 30 días en la papelera.
+- **Trabajos**: busca por título, origen o carpeta; filtra imágenes, PDF o libros; ordena por fecha o título; los libros se muestran como portadas y se abren o comparten directo en el lector; lo eliminado espera 30 días en la papelera.
 - **Conversión en segundo plano y colas**: el progreso sigue al minimizar; los borradores de cola se recuperan si el proceso se cierra.
 - **Cómo funciona Paperfold**: la guía inicial explica los flujos principales, la importación y el permiso de notificaciones; se puede reabrir desde Ajustes.
 - **Exportar diagnóstico**: crea un informe que se queda en el móvil y se comparte solo si tú lo decides; los nombres y rutas de archivos están desactivados por defecto.
