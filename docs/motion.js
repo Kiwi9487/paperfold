@@ -650,6 +650,25 @@
         scene.classList.add("is-binding");
         return;
       }
+      // If the scene has already settled, snap it back to the closed pre-state
+      // with transitions disabled, then replay from there. Removing and adding
+      // "is-binding" only a frame apart otherwise leaves the cover/sheet almost
+      // in place, so the replay visibly does nothing.
+      if (scene.classList.contains("is-binding")) {
+        section.classList.add("is-resetting");
+        scene.classList.remove("is-binding");
+        void scene.offsetWidth;
+        bindFrame = requestAnimationFrame(() => {
+          section.classList.remove("is-resetting");
+          bindFrame = requestAnimationFrame(() => {
+            scene.classList.add("is-binding");
+            bindTimer = window.setTimeout(() => {
+              bindTimer = 0;
+            }, 2600);
+          });
+        });
+        return;
+      }
       scene.classList.remove("is-binding");
       void scene.offsetWidth;
       bindFrame = requestAnimationFrame(() => {

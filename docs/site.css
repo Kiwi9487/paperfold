@@ -3231,6 +3231,16 @@ html[lang="es"] .bind-tab-title { font-size: clamp(1.28rem, 1.65vw, 1.55rem); le
 }
 .has-motion .bind-scene--bind.is-binding .bind-thread path { stroke-dashoffset: 0; }
 
+/* While replaying, snap the stage back to its closed pre-state without
+   transitions, then let motion.js re-open it on the next frame. */
+.bindery.is-resetting .bind-scene--bind,
+.bindery.is-resetting .bind-scene--bind *,
+.bindery.is-resetting .bind-scene--bind *::before,
+.bindery.is-resetting .bind-scene--bind *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
 /* Replay control */
 .bind-replay {
   position: absolute;
@@ -3934,7 +3944,7 @@ html[lang="es"] .bind-tab-title { font-size: clamp(1.28rem, 1.65vw, 1.55rem); le
   .has-motion .bind-scene--bind:not(.is-binding) .bind-book { transform: rotate(-2.4deg); }
   .has-motion .bind-scene--bind:not(.is-binding) .bind-book-cover { transform: rotateY(-26deg) translateX(-2px); }
   .has-motion .bind-scene--bind:not(.is-binding) .bind-sheet { opacity: 1; transform: rotate(2.6deg); }
-  .has-motion .bind-scene--bind:not(.is-binding) .bind-thread path { stroke-dashoffset: 0; }
+.has-motion .bind-scene--bind:not(.is-binding) .bind-thread path { stroke-dashoffset: 0; }
   .bind-detail.is-active,
   .bind-scene--bind,
   .bind-scene--reflow,
