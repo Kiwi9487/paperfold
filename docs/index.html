@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>纸间 Paperfold — 本地优先的 PDF、图片与电子书工具（Android 与 Paperfold PC）</title>
-  <meta name="description" content="纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。">
+  <meta name="description" content="纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。">
   <meta name="keywords" content="纸间, Paperfold, Paperfold PC, PDF 转 JPG, JPG 转 PDF, EPUB 转 PDF, PDF 转 EPUB, 电子书转换, 压缩文件, 带密码的 PDF, Android PDF 工具, Windows PDF 工具, 本地 PDF 转换, 作品, 手机 PDF 工具, 局域网互传">
   <meta name="author" content="Wenzhe Qiu">
   <meta name="robots" content="index,follow">
@@ -17,7 +17,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css?v=20261219a">
+  <link rel="stylesheet" href="site.css?v=20261219b">
   <script>
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("has-motion");
@@ -26,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="纸间 Paperfold">
   <meta property="og:title" content="纸间 Paperfold — 本地优先的 PDF、图片与电子书工具（Android 与 Paperfold PC）">
-  <meta property="og:description" content="纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。">
+  <meta property="og:description" content="纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。">
   <meta property="og:url" content="https://kiwi9487.github.io/paperfold/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="es_ES">
@@ -36,9 +36,9 @@
   <meta property="og:image:alt" content="把散落的纸页， 放回手里。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="纸间 Paperfold — 本地优先的 PDF、图片与电子书工具（Android 与 Paperfold PC）">
-  <meta name="twitter:description" content="纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。">
+  <meta name="twitter:description" content="纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。">
   <meta name="twitter:image" content="https://kiwi9487.github.io/paperfold/assets/og-zh.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kiwi9487.github.io/paperfold/#website","url":"https://kiwi9487.github.io/paperfold/","name":"纸间 Paperfold","description":"纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"Paperfold","logo":{"@type":"ImageObject","url":"https://kiwi9487.github.io/paperfold/assets/icon-512.png"}}},{"@type":"SoftwareApplication","@id":"https://kiwi9487.github.io/paperfold/#app","name":"Paperfold","alternateName":"纸间","url":"https://kiwi9487.github.io/paperfold/","description":"纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 10+; Paperfold PC: Windows 10/11 x64","inLanguage":"zh-CN","image":"https://kiwi9487.github.io/paperfold/assets/og-zh.png","screenshot":["https://kiwi9487.github.io/paperfold/assets/screens/zh/home-light.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/works.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/compress.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/ebook.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/password.webp"],"author":{"@type":"Person","name":"Wenzhe Qiu"}},{"@type":"FAQPage","@id":"https://kiwi9487.github.io/paperfold/#faq","mainEntity":[{"@type":"Question","name":"删除作品会删掉我的原始文件吗？","acceptedAnswer":{"@type":"Answer","text":"不会。删除只会把纸间生成的 PDF、EPUB 或图片从下载目录/相册移到纸间回收站；你选择的原始 PDF、EPUB 或照片不会被动。30 天内可以恢复，恢复会放回原文件夹并保留文件名；永久删除或清空回收站会把生成的文件从手机移除。"}},{"@type":"Question","name":"能给我的 PDF 加密码吗？","acceptedAnswer":{"@type":"Answer","text":"目前不能。纸间没有单独的「加密」入口；它支持打开已经带密码的 PDF：在 PDF → JPG、压缩或 PDF → EPUB 里选中这类文件后，会弹出密码框，输入后在本机解锁并处理，密码不会上传或保存。如果你希望增加「给 PDF 设置密码」的功能，可以在 GitHub 提 issue 告诉我们。"}},{"@type":"Question","name":"EPUB 和 PDF 互转，排版会乱吗？","acceptedAnswer":{"@type":"Answer","text":"EPUB → PDF 会保留封面、目录、章节与脚注；目录变成书签，页眉与页码落在每一页上，可选 A5 / A4 / Letter 与三种页边距。PDF → EPUB 优先把文字重排成可调字号、可搜索的章节；扫描件或复杂版式可选择「保留原页」（约 150 DPI）。固定版式与中文排版都按原样照顾。"}},{"@type":"Question","name":"带 DRM 的 EPUB 或带密码的 PDF 能转换吗？","acceptedAnswer":{"@type":"Answer","text":"带 DRM 的 EPUB 会说明原因，不会硬转。带密码的 PDF 在 PDF → JPG、压缩或 PDF → EPUB 里选中后会弹出密码框，输入后在本机解锁；密码不上传、不保存，也不写进队列草稿。"}},{"@type":"Question","name":"纸间是什么？","acceptedAnswer":{"@type":"Answer","text":"纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与可选的 Paperfold PC 互传。"}},{"@type":"Question","name":"现在可以下载吗？","acceptedAnswer":{"@type":"Answer","text":"可以。下载页提供纸间 Android 版与 Paperfold PC 的安装包。之后在应用里就能更新，设置和作品都会保留。"}},{"@type":"Question","name":"会上传我的 PDF、照片或电子书吗？","acceptedAnswer":{"@type":"Answer","text":"不会。转换、压缩、预览和导出都在手机上完成；纸间只在你主动检查更新时访问更新源。与 Paperfold PC 的互传是可选的同一 Wi-Fi 局域网连接，需要你主动配对。"}},{"@type":"Question","name":"有 iPhone 版吗？","acceptedAnswer":{"@type":"Answer","text":"目前没有。纸间目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。"}},{"@type":"Question","name":"支持哪些语言？","acceptedAnswer":{"@type":"Answer","text":"中文、English (UK) 和 Español。应用内可以切换，官网也提供三种语言页面。"}},{"@type":"Question","name":"怎么和 Paperfold PC 互传？","acceptedAnswer":{"@type":"Answer","text":"在 Windows 10 / 11 x64 上安装并运行 Paperfold PC（安装完成后会自动打开状态页；之后双击任务栏右下角的 Paperfold PC 图标——可能收在 ^ 里，或右键它选择「打开 Paperfold PC 状态页」），让手机和它连接同一个 Wi-Fi。在手机上打开纸间 →「电脑」页，输入 Paperfold PC 状态页上的 6 位配对码。配对一次后会自动重连；不安装 Paperfold PC 时，本地 PDF 与图片功能仍然完整可用。"}},{"@type":"Question","name":"会收集使用数据吗？","acceptedAnswer":{"@type":"Answer","text":"不会自动收集，也没有接入统计或崩溃 SDK。设置里的「导出诊断」只在本机生成报告，由你决定是否分享；默认不包含文件名或路径，除非你主动打开附带文件信息。"}}]}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kiwi9487.github.io/paperfold/#website","url":"https://kiwi9487.github.io/paperfold/","name":"纸间 Paperfold","description":"纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。","inLanguage":"zh-CN","publisher":{"@type":"Organization","name":"Paperfold","logo":{"@type":"ImageObject","url":"https://kiwi9487.github.io/paperfold/assets/icon-512.png"}}},{"@type":"SoftwareApplication","@id":"https://kiwi9487.github.io/paperfold/#app","name":"Paperfold","alternateName":"纸间","url":"https://kiwi9487.github.io/paperfold/","description":"纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与局域网互传。公开 Early access 已开始。","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 10+; Paperfold PC: Windows 10/11 x64","inLanguage":"zh-CN","image":"https://kiwi9487.github.io/paperfold/assets/og-zh.png","screenshot":["https://kiwi9487.github.io/paperfold/assets/screens/zh/home-light.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/works.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/compress.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/ebook.webp","https://kiwi9487.github.io/paperfold/assets/screens/zh/password.webp"],"author":{"@type":"Person","name":"Wenzhe Qiu"}},{"@type":"FAQPage","@id":"https://kiwi9487.github.io/paperfold/#faq","mainEntity":[{"@type":"Question","name":"删除作品会删掉我的原始文件吗？","acceptedAnswer":{"@type":"Answer","text":"不会。删除只会把纸间生成的 PDF、EPUB 或图片从下载目录/相册移到纸间回收站；你选择的原始 PDF、EPUB 或照片不会被动。30 天内可以恢复，恢复会放回原文件夹并保留文件名；永久删除或清空回收站会把生成的文件从手机移除。"}},{"@type":"Question","name":"能给我的 PDF 加密码吗？","acceptedAnswer":{"@type":"Answer","text":"可以，在 JPG → PDF 里：装订照片时打开「排版设置」，在底部开启「打开密码（可选）」，输入并确认 4–32 位密码即可。它只限制打开；输入密码后，打印、复制与编辑不受限制。原图不会被改动，结果保存在 Download/纸间，文件名会带上「（已加密）」；密码只在本机使用，不上传、不保存，忘记后无法找回。"}},{"@type":"Question","name":"EPUB 和 PDF 互转，排版会乱吗？","acceptedAnswer":{"@type":"Answer","text":"EPUB → PDF 会保留封面、目录、章节与脚注；目录变成书签，页眉与页码落在每一页上，可选 A5 / A4 / Letter 与三种页边距。PDF → EPUB 优先把文字重排成可调字号、可搜索的章节；扫描件或复杂版式可选择「保留原页」（约 150 DPI）。固定版式与中文排版都按原样照顾。"}},{"@type":"Question","name":"带 DRM 的 EPUB 或带密码的 PDF 能转换吗？","acceptedAnswer":{"@type":"Answer","text":"带 DRM 的 EPUB 会说明原因，不会硬转。带密码的 PDF 在 PDF → JPG、压缩或 PDF → EPUB 里选中后会弹出密码框，输入后在本机解锁；密码不上传、不保存，也不写进队列草稿。想给新 PDF 加打开密码，可以用 JPG → PDF 的「打开密码（可选）」。"}},{"@type":"Question","name":"纸间是什么？","acceptedAnswer":{"@type":"Answer","text":"纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与可选的 Paperfold PC 互传。"}},{"@type":"Question","name":"现在可以下载吗？","acceptedAnswer":{"@type":"Answer","text":"可以。下载页提供纸间 Android 版与 Paperfold PC 的安装包。之后在应用里就能更新，设置和作品都会保留。"}},{"@type":"Question","name":"会上传我的 PDF、照片或电子书吗？","acceptedAnswer":{"@type":"Answer","text":"不会。转换、压缩、预览和导出都在手机上完成；纸间只在你主动检查更新时访问更新源。与 Paperfold PC 的互传是可选的同一 Wi-Fi 局域网连接，需要你主动配对。"}},{"@type":"Question","name":"有 iPhone 版吗？","acceptedAnswer":{"@type":"Answer","text":"目前没有。纸间目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。"}},{"@type":"Question","name":"支持哪些语言？","acceptedAnswer":{"@type":"Answer","text":"中文、English (UK) 和 Español。应用内可以切换，官网也提供三种语言页面。"}},{"@type":"Question","name":"怎么和 Paperfold PC 互传？","acceptedAnswer":{"@type":"Answer","text":"在 Windows 10 / 11 x64 上安装并运行 Paperfold PC（安装完成后会自动打开状态页；之后双击任务栏右下角的 Paperfold PC 图标——可能收在 ^ 里，或右键它选择「打开 Paperfold PC 状态页」），让手机和它连接同一个 Wi-Fi。在手机上打开纸间 →「电脑」页，输入 Paperfold PC 状态页上的 6 位配对码。配对一次后会自动重连；不安装 Paperfold PC 时，本地 PDF 与图片功能仍然完整可用。"}},{"@type":"Question","name":"会收集使用数据吗？","acceptedAnswer":{"@type":"Answer","text":"不会自动收集，也没有接入统计或崩溃 SDK。设置里的「导出诊断」只在本机生成报告，由你决定是否分享；默认不包含文件名或路径，除非你主动打开附带文件信息。"}}]}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -71,7 +71,7 @@
     <div class="hero-copy">
       <p class="eyebrow">PDF、图片与电子书 · ANDROID</p>
       <h1 id="hero-title">把散落的纸页，<br><em>放回手里。</em></h1>
-      <p class="hero-lead">PDF 转图片、照片合成 PDF、电子书与 PDF 互转、压缩、打开带密码的 PDF——都在你的 Android 手机上完成，不上传。</p>
+      <p class="hero-lead">PDF 转图片、照片装订成 PDF（还能给 PDF 上一把锁）、电子书与 PDF 互转、压缩、打开带密码的 PDF——都在你的 Android 手机上完成，不上传。</p>
       <div class="hero-actions">
         <a class="btn btn--primary" href="download/#android" target="_blank" rel="noopener">下载 Android 版<span class="btn-icon"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></a>
         <a class="text-link" href="#product">看看能做什么 <svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
@@ -103,9 +103,9 @@
     <header class="section-head reveal">
       <p class="eyebrow">产品一览</p>
       <h2 id="product-title">每一页，<br>都有自己的位置。</h2>
-      <p class="section-lead">转换、压缩、电子书互转、打开带密码的 PDF，再把做过的都收好。</p>
+      <p class="section-lead">转换、压缩、电子书互转、打开带密码的 PDF；装订照片时还能顺手给 PDF 上一把锁，再把做过的都收好。</p>
     </header>
-    <div class="feature-grid feature-grid--core"><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span><h3>PDF → JPG</h3><p>按页导出高清图片，保持原始页序；可选页码与画质。</p></article><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H6.5C5.4 19.5 4.5 18.6 4.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17L9.3 13.2L12 15.9L14.2 13.7L18.5 17" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 8.2a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8Z" fill="currentColor"/></svg></span><h3>JPG → PDF</h3><p>多张照片合成一份 PDF，可调整顺序、纸张、方向和边距。</p></article><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7.2 8.5H9.4M7.2 11.1H9.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>EPUB ↔ PDF</h3><p>把电子书装订成 PDF，也把 PDF 重排成可搜索的电子书；目录变书签，扫描件可保留原页。</p><a class="feature-link" href="#ebooks">走进装帧工坊 <svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a></article></div>
+    <div class="feature-grid feature-grid--core"><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span><h3>PDF → JPG</h3><p>按页导出高清图片，保持原始页序；可选页码与画质。</p></article><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H6.5C5.4 19.5 4.5 18.6 4.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17L9.3 13.2L12 15.9L14.2 13.7L18.5 17" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 8.2a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8Z" fill="currentColor"/></svg></span><h3>JPG → PDF</h3><p>多张照片合成一份 PDF，可调整顺序、纸张、方向和边距；在排版设置里还能选设打开密码。</p></article><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7.2 8.5H9.4M7.2 11.1H9.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>EPUB ↔ PDF</h3><p>把电子书装订成 PDF，也把 PDF 重排成可搜索的电子书；目录变书签，扫描件可保留原页。</p><a class="feature-link" href="#ebooks">走进装帧工坊 <svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a></article></div>
     <div class="tour-grid">
       <article class="tour-card tour-card--ink reveal">
         <div class="tour-copy">
@@ -127,23 +127,22 @@
         <div class="tour-copy">
           <p class="tour-kicker"><span class="tour-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 10.5H15.5C16.6 10.5 17.5 11.4 17.5 12.5V17C17.5 18.1 16.6 19 15.5 19H8.5C7.4 19 6.5 18.1 6.5 17V12.5C6.5 11.4 7.4 10.5 8.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5V7.5C9 5.8 10.3 4.5 12 4.5C13.7 4.5 15 5.8 15 7.5V10.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 15.4V17.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 13.3a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2Z" fill="currentColor"/></svg></span>带密码的 PDF</p>
           <h3>有密码的纸页，也留在本机。</h3>
-          <p>这不是给 PDF 加密码的工具，而是打开本来就带密码的 PDF：在 PDF → JPG、压缩或 PDF → EPUB 里选中后会弹出密码框；密码只在本机解锁，不上传，也不写进队列草稿。</p>
-          <div class="chips"><span class="chip">本机打开</span><span class="chip">不写进草稿</span></div>
+          <p>打开本来就带密码的 PDF；装订照片成 PDF 时，也可以在「排版设置」里顺手给它设一个打开密码。密码只在本机使用：不上传、不保存，也不写进队列草稿。</p>
+          <div class="chips"><span class="chip">本机解锁</span><span class="chip">JPG → PDF 可选密码</span><span class="chip">不写进草稿</span></div>
         </div>
-        <div class="tour-device"><figure class="device device--normal "><img src="assets/screens/zh/password.webp" alt="带密码的 PDF 的本机密码输入框" width="960" height="1981" loading="lazy" decoding="async"></figure></div>
+        <div class="tour-device"><figure class="device device--normal "><img src="assets/screens/zh/password.webp" alt="JPG → PDF 的排版设置：打开密码（可选）" width="960" height="1981" loading="lazy" decoding="async"></figure></div>
       </article>
     </div>
     <div class="steps reveal" aria-label="使用步骤">
       <div class="steps-head"><p class="eyebrow eyebrow--quiet">怎么用</p><h3>三步，把纸页收好。</h3></div>
-      <ol class="steps-list"><li class="step"><span class="step-number">01</span><h3>选择文件</h3><p>PDF、照片或需要压缩的文档，用系统选择器挑出来。</p></li><li class="step"><span class="step-number">02</span><h3>决定怎么处理</h3><p>页序、画质、纸张、压缩方式、电子书怎么排，或带密码 PDF 的解锁密码；每个选择都写得明明白白。</p></li><li class="step"><span class="step-number">03</span><h3>保存到手机</h3><p>图片进入相册，PDF 与 EPUB 进入下载目录；作品还能找回、分享，或从回收站恢复。</p></li></ol>
+      <ol class="steps-list"><li class="step"><span class="step-number">01</span><h3>选择文件</h3><p>PDF、照片或需要压缩的文档，用系统选择器挑出来。</p></li><li class="step"><span class="step-number">02</span><h3>决定怎么处理</h3><p>页序、画质、纸张、压缩方式、电子书怎么排、带密码 PDF 的解锁，甚至给新 PDF 上一把锁；每个选择都写得明明白白。</p></li><li class="step"><span class="step-number">03</span><h3>保存到手机</h3><p>图片进入相册，PDF 与 EPUB 进入下载目录；作品还能找回、分享，或从回收站恢复。</p></li></ol>
     </div>
   </div>
 </section>
 <section id="ebooks" class="section bindery" aria-labelledby="ebooks-title" data-bindery data-bind-mode="bind">
   <div class="bindery-atmosphere" aria-hidden="true">
     <span class="bindery-ghost">装帧</span>
-    <span class="bindery-orbit bindery-orbit--a"></span>
-    <span class="bindery-orbit bindery-orbit--b"></span>
+    <span class="bindery-orbit"></span>
   </div>
   <div class="wrap bindery-wrap">
     <header class="bindery-head">
@@ -152,132 +151,106 @@
         <h2 id="ebooks-title" class="bindery-title">一本书，<br><em>两种装帧。</em></h2>
         <svg class="bindery-stitch" viewBox="0 0 330 24" aria-hidden="true" focusable="false"><path d="M4 15 C 64 4, 124 23, 190 11 S 286 8, 326 14" pathLength="1"/></svg>
       </div>
-      <div class="bindery-intro reveal">
-        <p class="bindery-lead">同一份内容，可以装订成带页码、书签与页眉的纸书；也可以重排成能调字号、能搜索的电子书。两种装帧，都在这台手机里完成。</p>
-        <div class="bindery-seal-row">
-          <div class="bind-seal"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><defs><path id="bind-seal-path" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><circle class="bind-seal-ring" cx="60" cy="60" r="55"/><g class="bind-seal-rotor"><text class="bind-seal-text"><textPath href="#bind-seal-path" startOffset="0">本机装帧 · 不上传 · 原文件不动 · </textPath></text></g><g class="bind-seal-icon" transform="translate(60 60) scale(1.12) translate(-12 -12)"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.2 8.5H9.4M7.2 11.1H9.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></g></svg></div>
-          <p class="bindery-micro">本机装帧 · 不上传 · 原文件不动</p>
-        </div>
-      </div>
+      <p class="bindery-lead reveal">同一份内容，可以装订成带页码、书签和页眉的纸书，也可以重排成能调字号、能搜索的电子书。两种装帧，都在这台手机里完成。</p>
     </header>
 
     <div class="bindery-workbench reveal">
       <div class="bindery-controls">
         <div class="bind-tabs" role="tablist" aria-label="选择装帧方向">
-          <button class="bind-tab is-active" id="bind-tab-bind" type="button" role="tab" aria-selected="true" aria-controls="bind-detail-bind bind-scene-bind" tabindex="0" data-bind-tab="bind">
-            <span class="bind-tab-num" aria-hidden="true">01</span>
-            <span class="bind-tab-copy"><span class="bind-tab-kicker">EPUB → PDF</span><span class="bind-tab-title">装订成纸书</span></span>
-            <span class="bind-tab-glyph" aria-hidden="true"><svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-          </button>
-          <button class="bind-tab" id="bind-tab-reflow" type="button" role="tab" aria-selected="false" aria-controls="bind-detail-reflow bind-scene-reflow" tabindex="-1" data-bind-tab="reflow">
-            <span class="bind-tab-num" aria-hidden="true">02</span>
-            <span class="bind-tab-copy"><span class="bind-tab-kicker">PDF → EPUB</span><span class="bind-tab-title">重排成电子书</span></span>
-            <span class="bind-tab-glyph" aria-hidden="true"><svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-          </button>
+            <button class="bind-tab is-active" id="bind-tab-bind" type="button" role="tab" aria-selected="true" aria-controls="bind-detail-bind bind-scene-bind" tabindex="0" data-bind-tab="bind">
+              <span class="bind-tab-num" aria-hidden="true">01</span>
+              <span class="bind-tab-copy"><span class="bind-tab-kicker">EPUB → PDF</span><span class="bind-tab-title">装订成纸书</span></span>
+              <span class="bind-tab-glyph" aria-hidden="true"><svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
+            </button>
+            <button class="bind-tab" id="bind-tab-reflow" type="button" role="tab" aria-selected="false" aria-controls="bind-detail-reflow bind-scene-reflow" tabindex="-1" data-bind-tab="reflow">
+              <span class="bind-tab-num" aria-hidden="true">02</span>
+              <span class="bind-tab-copy"><span class="bind-tab-kicker">PDF → EPUB</span><span class="bind-tab-title">重排成电子书</span></span>
+              <span class="bind-tab-glyph" aria-hidden="true"><svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
+            </button>
         </div>
         <div class="bind-detail-stack">
           <div class="bind-detail is-active" id="bind-detail-bind" role="tabpanel" aria-labelledby="bind-tab-bind" data-bind-detail="bind" tabindex="0">
-            <p class="bind-detail-lead">封面、目录、章节和脚注，一起装订成一本真正的纸书。可选 A5、A4 或 Letter 与三种页边距；目录自动变成书签，页眉与页码落在每一页上。</p>
-            <ul class="bind-check"><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>封面与插图保留</span></li><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>目录 → 书签</span></li><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>页眉 · 页码 · 脚注</span></li><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>固定版式保留原页</span></li></ul>
-            <p class="bind-detail-note">带 DRM 的书会说明原因，不会硬转。</p>
-            <p class="bind-hint"><span class="bind-hint-dot" aria-hidden="true"></span>看：封面翻开，纸页装订成册</p>
+            <p class="bind-detail-lead">封面、目录、章节和脚注，一起装订成一本真正的纸书。目录自动变成书签，页眉与页码落在每一页上。</p>
+            <ul class="bind-specs"><li>A5 · A4 · Letter</li><li>目录 → 书签</li><li>页眉 · 页码 · 脚注</li></ul>
           </div>
           <div class="bind-detail" id="bind-detail-reflow" role="tabpanel" aria-labelledby="bind-tab-reflow" data-bind-detail="reflow" tabindex="0" hidden>
-            <p class="bind-detail-lead">文字重新流动，字号随你调，整本书都能搜索。扫描件或复杂版式，可以保留原页；带密码的 PDF，输入密码就能开始。</p>
-            <ul class="bind-check"><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>章节、目录、插图保留</span></li><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>文字重排 · 字号可调</span></li><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>全文搜索</span></li><li><span class="bind-check-mark"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.2 8.3L6.4 11.5L12.8 4.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span>扫描页保留原页</span></li></ul>
-            <p class="bind-detail-note">扫描件也能保留原页，约 150 DPI。</p>
-            <p class="bind-hint"><span class="bind-hint-dot" aria-hidden="true"></span>试：调字号、搜「折」，看它重新流动</p>
+            <p class="bind-detail-lead">文字重新流动，字号随你调，整本书都能搜索。扫描件与复杂版式可以保留原页；带密码的 PDF 输入密码就能开始。</p>
+            <ul class="bind-specs"><li>文字重排 · 字号可调</li><li>全文搜索</li><li>扫描页保留原页（约 150 DPI）</li></ul>
           </div>
         </div>
         <p class="bind-sr" data-bind-announce aria-live="polite"></p>
       </div>
 
       <div class="bind-table" data-bind-table>
-        <div class="bind-table-head" aria-hidden="true"><span>装帧台</span><span>本机完成 · 不上传</span></div>
-        <div class="bind-table-body">
-          <div class="bind-scene bind-scene--bind is-active" id="bind-scene-bind" data-bind-scene="bind" role="group" aria-labelledby="bind-tab-bind">
-            <div class="bind-canvas">
-              <span class="bind-scrap bind-scrap--a" aria-hidden="true">折</span>
-              <span class="bind-scrap bind-scrap--b" aria-hidden="true">12</span>
-              <div class="bind-book" aria-hidden="true">
-                <div class="bind-book-pages"></div>
-                <div class="bind-book-cover">
-                  <span class="bind-book-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                  <span class="bind-book-kicker">纸间出版 · 第一卷</span>
-                  <strong class="bind-book-title">纸页之间</strong>
-                  <span class="bind-book-rule"></span>
-                  <span class="bind-book-author">关于折页的一本小书</span>
-                </div>
-                <div class="bind-book-spine"></div>
+        <span class="bind-stamp" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="bind-scene bind-scene--bind is-active" id="bind-scene-bind" data-bind-scene="bind" role="group" aria-labelledby="bind-tab-bind">
+          <div class="bind-canvas">
+            <div class="bind-book" aria-hidden="true">
+              <div class="bind-book-pages"></div>
+              <div class="bind-book-cover">
+                <span class="bind-book-mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <strong class="bind-book-title">纸页之间</strong>
+                <span class="bind-book-rule"></span>
+                <span class="bind-book-pub">纸间 · PAPERFOLD</span>
               </div>
-              <article class="bind-sheet" aria-hidden="true">
-                <div class="bind-sheet-head"><span>第一章 · 折页</span><span>12</span></div>
-                <div class="bind-sheet-ribbon">目录</div>
-                <h3 class="bind-sheet-title">折痕是一条安静的线</h3>
-                <div class="bind-sheet-columns"><p>纸页折过的地方，会留下一条安静的线。折痕不是伤，是它愿意被带走的证据。我们把一本书摊开，让句子在纸面上重新排队。</p><p>目录被缝进书脊，变成随时可以翻到的书签；页眉和页码守在每一页的边上，脚注在页脚落座。</p></div>
-                <div class="bind-sheet-foot"><span>1</span><span>这一页在装订时，保留了自己的边距。</span></div>
-              </article>
-              <svg class="bind-thread" viewBox="0 0 600 446" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M72 352 C 152 420 262 432 352 360 S 502 252 592 288" pathLength="1"/></svg>
+              <div class="bind-book-spine"></div>
             </div>
-            <div class="bind-marks"><span class="bind-mark bind-mark--cover"><i></i>封面保留</span><span class="bind-mark bind-mark--toc"><i></i>目录 → 书签</span><span class="bind-mark bind-mark--head"><i></i>页眉 + 页码</span><span class="bind-mark bind-mark--foot"><i></i>脚注落位</span></div>
-            <button class="bind-replay" type="button" data-bind-replay><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 15a7.5 7.5 0 1 1-1.77-7.8L19.5 8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/></svg>再装订一次</button>
+            <article class="bind-sheet" aria-hidden="true">
+              <div class="bind-sheet-head"><span>第一章 · 折页</span><span>12</span></div>
+              <div class="bind-sheet-ribbon">目录</div>
+              <h3 class="bind-sheet-title">折痕是一条安静的线</h3>
+              <div class="bind-sheet-columns"><p>纸页折过的地方，会留下一条安静的线。折痕不是伤，是它愿意被带走的证据。我们把一本书摊开，让句子在纸面上重新排队。</p><p>目录被缝进书脊，变成随时可以翻到的书签；页眉和页码守在每一页的边上，脚注在页脚落座。纸页摊平的时候，一本书的骨架就安静地立了起来。</p></div>
+              <div class="bind-sheet-foot"><span>1</span><span>这一页在装订时，保留了自己的边距。</span></div>
+            </article>
+            <svg class="bind-thread" viewBox="0 0 600 446" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M72 352 C 152 420 262 432 352 360 S 502 252 592 288" pathLength="1"/></svg>
           </div>
-
-          <div class="bind-scene bind-scene--reflow" id="bind-scene-reflow" data-bind-scene="reflow" role="group" aria-labelledby="bind-tab-reflow" hidden>
-            <div class="reader" data-reader data-layout="reflow" data-size="1" data-size-labels="小,中,大" data-size-prefix="字号" data-status-sep="：" data-match-unit="处">
-              <div class="reader-head">
-                <div class="reader-id"><span class="reader-book">纸页之间</span><span class="reader-chapter">第一章 · 折页</span></div>
-                <div class="reader-layout" role="group" aria-label="PDF → EPUB 的排版方式">
-                  <button class="reader-layout-btn is-active" type="button" data-reader-layout="reflow" aria-pressed="true">文字重排</button>
-                  <button class="reader-layout-btn" type="button" data-reader-layout="fixed" aria-pressed="false">保留原页</button>
-                </div>
-              </div>
-              <div class="reader-body">
-                <div class="reader-reflow" data-reader-panel="reflow">
-                  <div class="reader-page-top"><span>第一章 · 折页</span><span>纸页之间</span></div>
-                  <h3>折痕是一条安静的线</h3>
-                  <p>纸页<mark class="reader-hit">折</mark>过的地方，会留下一条安静的线。<mark class="reader-hit">折</mark>痕不是伤，是它愿意被带走的证据。</p><p>把一本书重新摊开，让句子顺着屏幕的宽度流动。一张<mark class="reader-hit">折</mark>起的信可以重新展开，字号可以放大，读到一半的那个词，也能立刻找到。</p><p>有些页面更适合原样留下：地图、谱子、旧照片，还有那些只在固定版式里才成立的留白。读完这一页，再<mark class="reader-hit">折</mark>回原来的角。</p>
-                </div>
-                <div class="reader-fixed" data-reader-panel="fixed" hidden>
-                  <div class="reader-scan" aria-hidden="true">
-                    <div class="scan-col">
-                      <span class="scan-kicker">第一章 · 折页</span>
-                      <strong class="scan-title">折痕是一条安静的线</strong>
-                      <p class="scan-text">纸页折过的地方，会留下一条安静的线。折痕不是伤，是它愿意被带走的证据。</p>
-                      <p class="scan-text">目录被缝进书脊，变成随时可以翻到的书签；页眉和页码守在每一页的边上，脚注在页脚落座。</p>
-                    </div>
-                    <div class="scan-figure"><svg viewBox="0 0 120 84" role="presentation" focusable="false"><rect x="8" y="10" width="104" height="64" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M42 10V74M78 10V74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/><path d="M16 60 C 30 38 42 56 52 40 S 74 24 86 38 S 100 40 108 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="86" cy="38" r="3.6" fill="currentColor" opacity=".85"/><path d="M60 50l8 8M68 50l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><text x="60" y="83" text-anchor="middle" font-size="5" fill="currentColor" opacity=".7">折页图</text></svg><span>固定版式</span></div>
-                  </div>
-                  <p class="reader-fixed-note">保留原页 · 约 150 DPI</p>
-                </div>
-              </div>
-              <div class="reader-tools">
-                <div class="reader-font" role="group" aria-label="字号">
-                  <button type="button" data-reader-font="-1" aria-label="缩小字号">A−</button>
-                  <span class="reader-size" data-reader-size-label aria-hidden="true">中</span>
-                  <button type="button" data-reader-font="1" aria-label="放大字号">A+</button>
-                </div>
-                <button class="reader-search" type="button" data-reader-search aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.0"/><path d="M15.6 15.6L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg><span>搜「折」</span></button>
-                <span class="reader-status" data-reader-status aria-live="polite" aria-label="阅读演示状态"></span>
-              </div>
-            </div>
-            <figure class="bind-proof">
-              <div class="bind-proof-phone"><img src="assets/screens/zh/ebook.webp" alt="PDF → EPUB：在手机上选择文字重排或保留原页" width="960" height="2133" loading="lazy" decoding="async"></div>
-              <figcaption>App 实拍 · 选择文字重排或保留原页</figcaption>
-            </figure>
-          </div>
+          <button class="bind-replay" type="button" data-bind-replay><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 15a7.5 7.5 0 1 1-1.77-7.8L19.5 8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/></svg>再装订一次</button>
         </div>
-        <div class="bind-table-foot" aria-hidden="true"><span>A5 · A4 · Letter</span><span>Paperfold · 纸间</span></div>
+
+        <div class="bind-scene bind-scene--reflow" id="bind-scene-reflow" data-bind-scene="reflow" role="group" aria-labelledby="bind-tab-reflow" hidden>
+          <div class="reader" data-reader data-layout="reflow" data-size="1" data-size-labels="小,中,大" data-size-prefix="字号" data-status-sep="：" data-match-unit="处">
+            <div class="reader-head">
+              <span class="reader-book">纸页之间</span>
+              <div class="reader-layout" role="group" aria-label="PDF → EPUB 的排版方式">
+                <button class="reader-layout-btn is-active" type="button" data-reader-layout="reflow" aria-pressed="true">文字重排</button>
+                <button class="reader-layout-btn" type="button" data-reader-layout="fixed" aria-pressed="false">保留原页</button>
+              </div>
+            </div>
+            <div class="reader-body">
+              <div class="reader-reflow" data-reader-panel="reflow">
+                <h3>折痕是一条安静的线</h3>
+                <p>纸页<mark class="reader-hit">折</mark>过的地方，会留下一条安静的线。<mark class="reader-hit">折</mark>痕不是伤，是它愿意被带走的证据。</p><p>把一本书重新摊开，让句子顺着屏幕的宽度流动。一张<mark class="reader-hit">折</mark>起的信可以重新展开，字号可以放大，读到一半的那个词，也能立刻找到。</p><p>有些页面更适合原样留下：地图、谱子、旧照片，还有那些只在固定版式里才成立的留白。读完这一页，再<mark class="reader-hit">折</mark>回原来的角。</p>
+              </div>
+              <div class="reader-fixed" data-reader-panel="fixed" hidden>
+                <div class="reader-scan" aria-hidden="true">
+                  <div class="scan-col">
+                    <span class="scan-kicker">第一章 · 折页</span>
+                    <strong class="scan-title">折痕是一条安静的线</strong>
+                    <p class="scan-text">纸页折过的地方，会留下一条安静的线。折痕不是伤，是它愿意被带走的证据。</p>
+                  </div>
+                  <div class="scan-figure"><svg viewBox="0 0 120 84" role="presentation" focusable="false"><rect x="8" y="10" width="104" height="64" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M42 10V74M78 10V74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/><path d="M16 60 C 30 38 42 56 52 40 S 74 24 86 38 S 100 40 108 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="86" cy="38" r="3.6" fill="currentColor" opacity=".85"/><path d="M60 50l8 8M68 50l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+                </div>
+                <p class="reader-fixed-note">保留原页 · 约 150 DPI</p>
+              </div>
+            </div>
+            <div class="reader-tools">
+              <div class="reader-font" role="group" aria-label="字号">
+                <button type="button" data-reader-font="-1" aria-label="缩小字号">A−</button>
+                <span class="reader-size" data-reader-size-label aria-hidden="true">中</span>
+                <button type="button" data-reader-font="1" aria-label="放大字号">A+</button>
+              </div>
+              <button class="reader-search" type="button" data-reader-search aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.0"/><path d="M15.6 15.6L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg><span>搜「折」</span></button>
+              <span class="reader-status" data-reader-status aria-live="polite" aria-label="阅读演示状态"></span>
+            </div>
+          </div>
+          <figure class="bind-proof">
+            <div class="bind-proof-phone"><img src="assets/screens/zh/ebook.webp" alt="PDF → EPUB：在手机上选择文字重排或保留原页" width="960" height="2133" loading="lazy" decoding="async"></div>
+          </figure>
+        </div>
       </div>
     </div>
 
-    <div class="bindery-trail reveal">
-      <div class="bindery-trail-head">
-        <p class="eyebrow">装帧之后</p>
-        <p>原文件不动，结果留在手机；带密码的 PDF 也只在本机解锁。</p>
-      </div>
-      <ol class="bindery-trail-steps"><li><span>01</span><strong>选一份 EPUB 或 PDF</strong><em>从手机里挑，不上传</em></li><li><span>02</span><strong>装订或重排</strong><em>封面、书签、字号与搜索都在本机完成</em></li><li><span>03</span><strong>落进 Download/纸间</strong><em>原文件不动，结果随时可分享</em></li></ol>
-    </div>
+    <p class="bindery-coda reveal"><span class="bindery-coda-line" aria-hidden="true"></span><span>原文件不动。</span><em>结果留在 Download/纸间。</em></p>
     <noscript><p class="bindery-noscript">装帧演示需要 JavaScript。EPUB → PDF：封面、目录、章节与脚注装订成带书签、页眉和页码的纸书；PDF → EPUB：重排成可调字号、可搜索的电子书，扫描页可保留原页。两个方向都在本机完成。</p></noscript>
   </div>
 </section>
@@ -405,7 +378,7 @@
       <p class="eyebrow">常见问题</p>
       <h2 id="faq-title">你可能想先知道。</h2>
     </header>
-    <div class="faq-list reveal"><details class="faq-item"><summary><span>删除作品会删掉我的原始文件吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会。删除只会把纸间生成的 PDF、EPUB 或图片从下载目录/相册移到纸间回收站；你选择的原始 PDF、EPUB 或照片不会被动。30 天内可以恢复，恢复会放回原文件夹并保留文件名；永久删除或清空回收站会把生成的文件从手机移除。</p></div></details><details class="faq-item"><summary><span>能给我的 PDF 加密码吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>目前不能。纸间没有单独的「加密」入口；它支持打开已经带密码的 PDF：在 PDF → JPG、压缩或 PDF → EPUB 里选中这类文件后，会弹出密码框，输入后在本机解锁并处理，密码不会上传或保存。如果你希望增加「给 PDF 设置密码」的功能，可以在 GitHub 提 issue 告诉我们。</p></div></details><details class="faq-item"><summary><span>EPUB 和 PDF 互转，排版会乱吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF 会保留封面、目录、章节与脚注；目录变成书签，页眉与页码落在每一页上，可选 A5 / A4 / Letter 与三种页边距。PDF → EPUB 优先把文字重排成可调字号、可搜索的章节；扫描件或复杂版式可选择「保留原页」（约 150 DPI）。固定版式与中文排版都按原样照顾。</p></div></details><details class="faq-item"><summary><span>带 DRM 的 EPUB 或带密码的 PDF 能转换吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>带 DRM 的 EPUB 会说明原因，不会硬转。带密码的 PDF 在 PDF → JPG、压缩或 PDF → EPUB 里选中后会弹出密码框，输入后在本机解锁；密码不上传、不保存，也不写进队列草稿。</p></div></details><details class="faq-item"><summary><span>纸间是什么？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF、EPUB ↔ PDF、压缩文件、带密码的 PDF、作品与可选的 Paperfold PC 互传。</p></div></details><details class="faq-item"><summary><span>现在可以下载吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>可以。下载页提供纸间 Android 版与 Paperfold PC 的安装包。之后在应用里就能更新，设置和作品都会保留。</p></div></details><details class="faq-item"><summary><span>会上传我的 PDF、照片或电子书吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会。转换、压缩、预览和导出都在手机上完成；纸间只在你主动检查更新时访问更新源。与 Paperfold PC 的互传是可选的同一 <span class="nowrap">Wi-Fi</span> 局域网连接，需要你主动配对。</p></div></details><details class="faq-item"><summary><span>有 iPhone 版吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>目前没有。纸间目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。</p></div></details><details class="faq-item"><summary><span>支持哪些语言？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>中文、English (UK) 和 Español。应用内可以切换，官网也提供三种语言页面。</p></div></details><details class="faq-item"><summary><span>怎么和 Paperfold PC 互传？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>在 Windows 10 / 11 x64 上安装并运行 Paperfold PC（安装完成后会自动打开状态页；之后双击任务栏右下角的 Paperfold PC 图标——可能收在 ^ 里，或右键它选择「打开 Paperfold PC 状态页」），让手机和它连接同一个 <span class="nowrap">Wi-Fi</span>。在手机上打开纸间 →「电脑」页，输入 Paperfold PC 状态页上的 6 位配对码。配对一次后会自动重连；不安装 Paperfold PC 时，本地 PDF 与图片功能仍然完整可用。</p></div></details><details class="faq-item"><summary><span>会收集使用数据吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会自动收集，也没有接入统计或崩溃 SDK。设置里的「导出诊断」只在本机生成报告，由你决定是否分享；默认不包含文件名或路径，除非你主动打开附带文件信息。</p></div></details></div>
+    <div class="faq-list reveal"><details class="faq-item"><summary><span>删除作品会删掉我的原始文件吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会。删除只会把纸间生成的 PDF、EPUB 或图片从下载目录/相册移到纸间回收站；你选择的原始 PDF、EPUB 或照片不会被动。30 天内可以恢复，恢复会放回原文件夹并保留文件名；永久删除或清空回收站会把生成的文件从手机移除。</p></div></details><details class="faq-item"><summary><span>能给我的 PDF 加密码吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>可以，在 JPG → PDF 里：装订照片时打开「排版设置」，在底部开启「打开密码（可选）」，输入并确认 4–32 位密码即可。它只限制打开；输入密码后，打印、复制与编辑不受限制。原图不会被改动，结果保存在 Download/纸间，文件名会带上「（已加密）」；密码只在本机使用，不上传、不保存，忘记后无法找回。</p></div></details><details class="faq-item"><summary><span>EPUB 和 PDF 互转，排版会乱吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF 会保留封面、目录、章节与脚注；目录变成书签，页眉与页码落在每一页上，可选 A5 / A4 / Letter 与三种页边距。PDF → EPUB 优先把文字重排成可调字号、可搜索的章节；扫描件或复杂版式可选择「保留原页」（约 150 DPI）。固定版式与中文排版都按原样照顾。</p></div></details><details class="faq-item"><summary><span>带 DRM 的 EPUB 或带密码的 PDF 能转换吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>带 DRM 的 EPUB 会说明原因，不会硬转。带密码的 PDF 在 PDF → JPG、压缩或 PDF → EPUB 里选中后会弹出密码框，输入后在本机解锁；密码不上传、不保存，也不写进队列草稿。想给新 PDF 加打开密码，可以用 JPG → PDF 的「打开密码（可选）」。</p></div></details><details class="faq-item"><summary><span>纸间是什么？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转、压缩文件、带密码的 PDF、作品与可选的 Paperfold PC 互传。</p></div></details><details class="faq-item"><summary><span>现在可以下载吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>可以。下载页提供纸间 Android 版与 Paperfold PC 的安装包。之后在应用里就能更新，设置和作品都会保留。</p></div></details><details class="faq-item"><summary><span>会上传我的 PDF、照片或电子书吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会。转换、压缩、预览和导出都在手机上完成；纸间只在你主动检查更新时访问更新源。与 Paperfold PC 的互传是可选的同一 <span class="nowrap">Wi-Fi</span> 局域网连接，需要你主动配对。</p></div></details><details class="faq-item"><summary><span>有 iPhone 版吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>目前没有。纸间目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。</p></div></details><details class="faq-item"><summary><span>支持哪些语言？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>中文、English (UK) 和 Español。应用内可以切换，官网也提供三种语言页面。</p></div></details><details class="faq-item"><summary><span>怎么和 Paperfold PC 互传？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>在 Windows 10 / 11 x64 上安装并运行 Paperfold PC（安装完成后会自动打开状态页；之后双击任务栏右下角的 Paperfold PC 图标——可能收在 ^ 里，或右键它选择「打开 Paperfold PC 状态页」），让手机和它连接同一个 <span class="nowrap">Wi-Fi</span>。在手机上打开纸间 →「电脑」页，输入 Paperfold PC 状态页上的 6 位配对码。配对一次后会自动重连；不安装 Paperfold PC 时，本地 PDF 与图片功能仍然完整可用。</p></div></details><details class="faq-item"><summary><span>会收集使用数据吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会自动收集，也没有接入统计或崩溃 SDK。设置里的「导出诊断」只在本机生成报告，由你决定是否分享；默认不包含文件名或路径，除非你主动打开附带文件信息。</p></div></details></div>
   </div>
 </section>
 <section class="cta" aria-labelledby="cta-title">
@@ -442,6 +415,6 @@
   </div>
   <div class="wrap footer-bottom"><span>© 2026 Wenzhe Qiu。保留所有权利。尚未开源。</span><span class="footer-made">纸页之间，一切自然流动。</span></div>
 </footer>
-<script src="motion.js?v=20261219a" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
+<script src="motion.js?v=20261219b" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
 </body>
 </html>

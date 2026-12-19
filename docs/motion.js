@@ -719,6 +719,14 @@
     const replay = section.querySelector("[data-bind-replay]");
     if (replay) replay.addEventListener("click", () => activate("bind", { force: true }));
 
+    // Clicking the bound book itself also re-opens it; a quiet extra for pointer users.
+    const bookEl = section.querySelector(".bind-book");
+    if (bookEl) {
+      bookEl.addEventListener("click", () => {
+        if (section.dataset.bindMode === "bind") activate("bind", { force: true });
+      });
+    }
+
     syncTabs();
 
     // Reader: type size, reflow / keep-pages and search.
