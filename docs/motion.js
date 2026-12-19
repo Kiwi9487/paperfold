@@ -611,6 +611,288 @@
     });
   }
 
+
+
+
+
+
+
+
+  // ==== BINDERY: EPUB <-> PDF stage ====
+  // The Bindery: an interactive EPUB <-> PDF stage. The tabs, the lock
+  // animation, the reflow reader and its type/search controls all work without
+  // the scroll-reveal motion; reduced-motion readers simply skip the timing.
+  guard(() => {
+    const section = document.querySelector("[data-bindery]");
+    if (!section) return;
+    const still = reduceQuery.matches;
+    const animated = motionAllowed && !still;
+    const tabs = Array.from(section.querySelectorAll("[data-bind-tab]"));
+    const details = Array.from(section.querySelectorAll("[data-bind-detail]"));
+    const scenes = Array.from(section.querySelectorAll("[data-bind-scene]"));
+    const table = section.querySelector("[data-bind-table]");
+    const announce = section.querySelector("[data-bind-announce]");
+    let mode = section.dataset.bindMode === "reflow" ? "reflow" : "bind";
+    let bindFrame = 0;
+    let bindTimer = 0;
+
+    const bindScene = () => section.querySelector('[data-bind-scene="bind"]');
+
+    // Arm and replay the binding: the cover closes (pre-state from CSS), then
+    // the cover opens, the sheet slides out and the marks appear in sequence.
+    const playBind = () => {
+      const scene = bindScene();
+      if (!scene) return;
+      cancelAnimationFrame(bindFrame);
+      clearTimeout(bindTimer);
+      section.classList.add("is-live");
+      if (!animated) {
+        scene.classList.add("is-binding");
+        return;
+      }
+      scene.classList.remove("is-binding");
+      void scene.offsetWidth;
+      bindFrame = requestAnimationFrame(() => {
+        bindFrame = requestAnimationFrame(() => {
+          scene.classList.add("is-binding");
+          bindTimer = window.setTimeout(() => {
+            // Keep the settled state; the next replay removes it first.
+            bindTimer = 0;
+          }, 2600);
+        });
+      });
+    };
+
+    const syncTabs = () => {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.bindTab === mode;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.tabIndex = active ? 0 : -1;
+      });
+      details.forEach((panel) => {
+        const active = panel.dataset.bindDetail === mode;
+        panel.hidden = !active;
+        panel.classList.toggle("is-active", active);
+      });
+      scenes.forEach((scene) => {
+        const active = scene.dataset.bindScene === mode;
+        scene.hidden = !active;
+        scene.classList.toggle("is-active", active);
+      });
+      if (announce) {
+        const tab = tabs.find((item) => item.dataset.bindTab === mode);
+        announce.textContent = tab ? tab.querySelector(".bind-tab-title")?.textContent || "" : "";
+      }
+    };
+
+    const activate = (next, { force = false } = {}) => {
+      if (next !== "bind" && next !== "reflow") return;
+      if (next === mode && !force) {
+        if (next === "bind") playBind();
+        return;
+      }
+      mode = next;
+      section.dataset.bindMode = mode;
+      syncTabs();
+      if (mode === "bind") {
+        requestAnimationFrame(playBind);
+      }
+    };
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activate(tab.dataset.bindTab));
+      tab.addEventListener("keydown", (event) => {
+        let targetIndex = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") targetIndex = (index + 1) % tabs.length;
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp") targetIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") targetIndex = 0;
+        else if (event.key === "End") targetIndex = tabs.length - 1;
+        if (targetIndex === null) return;
+        event.preventDefault();
+        const next = tabs[targetIndex];
+        activate(next.dataset.bindTab);
+        next.focus();
+      });
+    });
+
+    const replay = section.querySelector("[data-bind-replay]");
+    if (replay) replay.addEventListener("click", () => activate("bind", { force: true }));
+
+    syncTabs();
+
+    // Reader: type size, reflow / keep-pages and search.
+    guard(() => {
+      const reader = section.querySelector("[data-reader]");
+      if (!reader) return;
+      const fontButtons = Array.from(reader.querySelectorAll("[data-reader-font]"));
+      const sizeLabel = reader.querySelector("[data-reader-size-label]");
+      const layoutButtons = Array.from(reader.querySelectorAll("[data-reader-layout]"));
+      const panels = Array.from(reader.querySelectorAll("[data-reader-panel]"));
+      const searchButton = reader.querySelector("[data-reader-search]");
+      const status = reader.querySelector("[data-reader-status]");
+      const hits = Array.from(reader.querySelectorAll(".reader-hit"));
+      const sizeLabels = (reader.dataset.sizeLabels || "S,M,L").split(",").map((item) => item.trim());
+      const sizePrefix = reader.dataset.sizePrefix || "Type size";
+      const statusSep = reader.dataset.statusSep || ": ";
+      const matchUnit = reader.dataset.matchUnit || "matches";
+      hits.forEach((hit, index) => hit.style.setProperty("--hit-i", String(index)));
+      const maxSize = Math.max(0, sizeLabels.length - 1);
+      let sizeIndex = Math.min(1, maxSize);
+      let layout = "reflow";
+      let searching = false;
+      let statusTimer = 0;
+
+      const setStatus = (text, clearAfter = 0) => {
+        if (!status) return;
+        clearTimeout(statusTimer);
+        status.textContent = text;
+        if (clearAfter > 0) {
+          statusTimer = window.setTimeout(() => {
+            if (status.textContent === text) status.textContent = "";
+          }, clearAfter);
+        }
+      };
+      const sizeText = () => `${sizePrefix}${statusSep}${sizeLabels[sizeIndex] ?? ""}`;
+      const syncFontButtons = () => {
+        fontButtons.forEach((button) => {
+          const delta = parseInt(button.dataset.readerFont || "0", 10);
+          const atEdge = (delta < 0 && sizeIndex <= 0) || (delta > 0 && sizeIndex >= maxSize);
+          button.disabled = layout !== "reflow" || atEdge;
+        });
+        if (sizeLabel) sizeLabel.textContent = sizeLabels[sizeIndex] ?? "";
+      };
+      const setSearch = (on, { announceCount = true } = {}) => {
+        searching = Boolean(on) && layout === "reflow";
+        reader.classList.toggle("is-searching", searching);
+        searchButton.setAttribute("aria-pressed", searching ? "true" : "false");
+        if (searching) {
+          if (announceCount) setStatus(`${hits.length} ${matchUnit}`);
+        } else if (layout === "reflow") {
+          setStatus("");
+        }
+      };
+      const applyLayout = (next) => {
+        layout = next === "fixed" ? "fixed" : "reflow";
+        reader.dataset.layout = layout;
+        layoutButtons.forEach((button) => {
+          const active = button.dataset.readerLayout === layout;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.readerPanel !== layout;
+        });
+        setSearch(false);
+        setStatus("");
+        if (searchButton) searchButton.disabled = layout !== "reflow";
+        if (layout === "fixed") reader.classList.remove("is-searching");
+        syncFontButtons();
+      };
+      const applySize = (next, { announce = true } = {}) => {
+        sizeIndex = Math.max(0, Math.min(maxSize, next));
+        reader.dataset.size = String(sizeIndex);
+        syncFontButtons();
+        if (announce) setStatus(sizeText(), 2400);
+      };
+
+      fontButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (layout !== "reflow") return;
+          const delta = parseInt(button.dataset.readerFont || "0", 10);
+          setSearch(false);
+          applySize(sizeIndex + delta);
+        });
+      });
+      layoutButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.readerLayout === layout) return;
+          applyLayout(button.dataset.readerLayout || "reflow");
+        });
+      });
+      if (searchButton) {
+        searchButton.addEventListener("click", () => {
+          if (layout !== "reflow") return;
+          if (searching) {
+            setSearch(false);
+          } else {
+            setSearch(true);
+          }
+        });
+      }
+      applyLayout("reflow");
+      applySize(1, { announce: false });
+    });
+
+    // Pointer depth for the bind table on fine pointers, subtle only.
+    if (animated && finePointer.matches && window.matchMedia("(min-width: 1000px)").matches && table) {
+      let frame = 0;
+      let tx = 0;
+      let ty = 0;
+      const write = () => {
+        frame = 0;
+        table.style.setProperty("--mx", tx.toFixed(3));
+        table.style.setProperty("--my", ty.toFixed(3));
+      };
+      table.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = table.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          tx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+          ty = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+          if (!frame) frame = requestAnimationFrame(write);
+        },
+        { passive: true }
+      );
+      const rest = () => {
+        tx = 0;
+        ty = 0;
+        if (!frame) frame = requestAnimationFrame(write);
+      };
+      table.addEventListener("pointerleave", rest);
+      table.addEventListener("pointercancel", rest);
+      window.addEventListener("blur", rest);
+    }
+
+    // Reveal the heading stitch when the heading arrives, and run the binding
+    // once when the workbench first enters the viewport.
+    const head = section.querySelector(".bindery-head");
+    let played = false;
+    const startTable = () => {
+      section.classList.add("is-live");
+      if (played) return;
+      played = true;
+      if (mode === "bind") playBind();
+    };
+    if ("IntersectionObserver" in window) {
+      if (head) {
+        const headObserver = new IntersectionObserver(
+          (entries, observer) => {
+            if (!entries.some((entry) => entry.isIntersecting)) return;
+            section.classList.add("is-live");
+            observer.disconnect();
+          },
+          { threshold: 0.2, rootMargin: "0px 0px -8% 0px" }
+        );
+        headObserver.observe(head);
+      }
+      const tableObserver = new IntersectionObserver(
+        (entries, observer) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          startTable();
+          observer.disconnect();
+        },
+        { threshold: 0.28, rootMargin: "0px 0px -8% 0px" }
+      );
+      tableObserver.observe(table || section);
+    } else {
+      startTable();
+    }
+  });
+
+  // ==== /BINDERY ====
+
   // If setup failed in a way the guard above did not catch, never leave
   // scroll-reveal content hidden.
   window.addEventListener("pageshow", () => {
