@@ -22,9 +22,54 @@
   // Phone: a rounded slab in thin layers, then the screen.
   const phone = (g, a, b, mix, white) => {
     const out = [], n = 9;
-    for (let j = 0; j < n; j++) { const e = Math.abs(j / (n - 1) - .5) * 2, sh = 1 - e * e * .012, col = e > .9 ? .1 : .24 - e * .08; out.push({ m: model(g.x, g.y, g.z + j * .011 * g.s, 0, 0, g.rz, g.s * sh), size: [1, 2.105], bend: [0, 0, 0, 0], a: white, kind: 0, color: [col, col, col * .95], gloss: 0, alpha: 1, r: .135 }); }
-    out.push({ m: model(g.x, g.y, g.z + n * .011 * g.s, 0, 0, g.rz, g.s), size: [.94, 2.045], bend: [0, 0, 0, 0], a: a || white, b: b || white, mix, kind: 2, fit: [1, 1], gloss: .25, alpha: 1, r: .108 });
+    for (let j = 0; j < n; j++) { const e = Math.abs(j / (n - 1) - .5) * 2, sh = 1 - e * e * .012, col = e > .9 ? .1 : .24 - e * .08; out.push({ id: "phone", m: model(g.x, g.y, g.z + j * .011 * g.s, 0, 0, g.rz, g.s * sh), size: [1, 2.105], bend: [0, 0, 0, 0], a: white, kind: 0, color: [col, col, col * .95], gloss: 0, alpha: 1, r: .135 }); }
+    out.push({ id: "phone", m: model(g.x, g.y, g.z + n * .011 * g.s, 0, 0, g.rz, g.s), size: [.94, 2.045], bend: [0, 0, 0, 0], a: a || white, b: b || white, mix, kind: 2, fit: [1, 1], gloss: .25, alpha: 1, r: .108 });
     return out;
+  };
+
+  // Paper cannot pass through paper. `items` are ordered from the table up; each one is lifted just enough to clear
+  // everything below it. The clearance fades out beside a sheet instead of stopping at its edge, so lifts stay smooth.
+  // An item is a pose { x, y, z, rx, ry, rz, s, k, ka, c } with a `size`; only z changes.
+  const GAP = .013, SLOPE = 1.6, SX = 9, SY = 12;
+  const surface = o => {
+    let lifted = 0;
+    const m = model(o.x, o.y, o.z, o.rx || 0, o.ry || 0, o.rz || 0, o.s), k = o.k || 0, c = o.c > .01 ? o.c : 0, dx = Math.cos(o.ka || 0), dy = Math.sin(o.ka || 0), hw = o.size[0] / 2, hh = o.size[1] / 2;
+    const det = m[0] * m[5] - m[4] * m[1], s0 = -hw + .1 * o.size[0], flat = Math.abs(k) < .001;
+    const at = (px, py) => { // a point of the sheet, in the world
+      let a = px, b = py, h = 0;
+      if (!flat) { const s = px * dx + py * dy, q = Math.sin(k * s) / k - s; a += dx * q; b += dy * q; h = (1 - Math.cos(k * s)) / k; }
+      if (c > 0) { const t = Math.max(px - s0, 0); a = Math.min(px, s0) + Math.sin(c * t) / c; b = py; h = (1 - Math.cos(c * t)) / c; }
+      return [m[0] * a + m[4] * b + m[8] * h + m[12], m[1] * a + m[5] * b + m[9] * h + m[13], m[2] * a + m[6] * b + m[10] * h + m[14]];
+    };
+    const height = (x, y, side) => { // of the sheet at x, y; beside the sheet it falls away (side -1) or climbs (side 1)
+      let h = 0, a = 0, b = 0;
+      for (let i = 0; i < 3; i++) {
+        const u = x - m[12] - m[8] * h, v = y - m[13] - m[9] * h; a = (u * m[5] - v * m[4]) / det; b = (v * m[0] - u * m[1]) / det;
+        if (c > 0) { const t = clamp(c * (a - s0), 0, 1); h = (1 - Math.sqrt(1 - t * t)) / c; }
+        else if (!flat) { const t = clamp(k * (a * dx + b * dy), -1, 1); h = (1 - Math.sqrt(1 - t * t)) / k; }
+      }
+      let px = a, py = b;
+      if (c > 0) { const t = c * (a - s0); if (t > 0) px = s0 + (t < 1 ? Math.asin(t) / c : Math.PI / 2 / c + (t - 1) / c); }
+      else if (!flat) { const w = a * dx + b * dy, t = k * w, s = Math.asin(clamp(t, -1, 1)) / k + (Math.abs(t) > 1 ? (t - Math.sign(t)) / k : 0); px += dx * (s - w); py += dy * (s - w); }
+      const qx = clamp(px, -hw, hw), qy = clamp(py, -hh, hh);
+      return at(qx, qy)[2] + lifted + side * SLOPE * Math.hypot(px - qx, py - qy) * o.s;
+    };
+    const pts = []; for (let i = 0; i < SX; i++) for (let j = 0; j < SY; j++) pts.push(at((i / (SX - 1) * 2 - 1) * hw, (j / (SY - 1) * 2 - 1) * hh));
+    return { pts, k, tilt: Math.abs(o.rx || 0) + Math.abs(o.ry || 0), height, raise: d => { lifted += d; pts.forEach(p => { p[2] += d; }); }, x: o.x, y: o.y, rad: Math.hypot(hw, hh) * o.s + Math.abs(c) * .2, top: Math.max(...pts.map(p => p[2])), low: Math.min(...pts.map(p => p[2])) };
+  };
+  const stack = items => {
+    const done = [];
+    for (const o of items) {
+      const me = surface(o); let lift = Math.max(0, .004 - me.low);
+      for (const un of done) {
+        const gap = GAP + Math.min(.02, (me.k + un.k) * .03 + Math.abs(me.tilt - un.tilt) * .05); // curved sheets are only sampled, so give them more air
+        const reach = un.top + gap - me.low; if (reach <= lift || Math.hypot(un.x - me.x, un.y - me.y) > un.rad + me.rad + (reach - lift) / SLOPE) continue;
+        for (const p of me.pts) lift = Math.max(lift, un.height(p[0], p[1], -1) + gap - p[2]);
+        for (const p of un.pts) lift = Math.max(lift, p[2] + gap - me.height(p[0], p[1], 1));
+      }
+      if (lift > 0) { o.z += lift; me.raise(lift); me.top += lift; }
+      done.push(me);
+    }
   };
 
   const create = canvas => {
@@ -36,10 +81,10 @@
       vec2 p=(q-.5)*uSize; vec3 r=vec3(p,0.);
       if(uBend.w>0.){ float e=abs(p.x)-uBend.w; if(e>0.) r=vec3(sign(p.x)*uBend.w,p.y,-e); return r; }
       float k=uBend.x;
-      if(abs(k)>.001){ vec2 d=vec2(cos(uBend.y),sin(uBend.y)); float s=dot(p,d); r=vec3(p+d*(sin(k*s)/k-s),(1.-cos(k*s))/k); }
-      if(uBend.z>0.){ // the cover lifts away from its spine
-        float s=q.x*uSize.x, s0=.1*uSize.x; float u=max(s-s0,0.), kc=uBend.z;
-        r=vec3(-.5*uSize.x+min(s,s0)+sin(kc*u)/kc,p.y,(1.-cos(kc*u))/kc);
+      if(abs(k)>.001){ vec2 d=vec2(cos(uBend.y),sin(uBend.y)); float s=dot(p,d); float h=sin(k*s*.5); r=vec3(p+d*(sin(k*s)/k-s),2.*h*h/k); }
+      if(uBend.z>.01){ // the cover lifts away from its spine
+        float s=q.x*uSize.x, s0=.1*uSize.x, u=max(s-s0,0.), kc=uBend.z, h=sin(kc*u*.5);
+        r=vec3(-.5*uSize.x+min(s,s0)+sin(kc*u)/kc,p.y,2.*h*h/kc);
       }
       return r;
     }`;
@@ -76,7 +121,10 @@
       if(uR>0.){ float d=rect(vQ,uSize,uR), w=fwidth(d); al*=1.-smoothstep(-w,0.,d); if(al<.01) discard; }
       vec3 c=uColor;
       if(uKind>.5){ vec2 q=(vQ-.5)*uFit+vec2(.5); if(uKind>1.5) q.y=1.-(1.-vQ.y)*uFit.y;
-        vec3 t=mix(texture(uA,q).rgb,texture(uB,q).rgb,uMix);
+        vec3 t;
+        if(uKind>1.5&&uMix>0.){ float x=q.x-1.+uMix; // screens push each other aside, as in the app
+          vec3 l=textureGrad(uA,vec2(q.x+uMix*.3,q.y),dFdx(q),dFdy(q)).rgb*(1.-.35*uMix), r=textureGrad(uB,vec2(x,q.y),dFdx(q),dFdy(q)).rgb; t=mix(l*(1.-.25*exp(min(x,0.)*30.)),r,smoothstep(-.002,.002,x)); }
+        else t=mix(texture(uA,q).rgb,texture(uB,q).rgb,uMix);
         c=gl_FrontFacing?t:mix(vec3(.975,.95,.91),texture(uA,q,3.).rgb,.07); }
       float v=light(n), lit=dot(n,uL)/uL.z;
       if(uKind<1.5) c*=mix(clamp(.64+.36*lit,.5,1.04),1.,uGlow);
@@ -142,5 +190,5 @@
   const resize = dpr => { const r = canvas.getBoundingClientRect(); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } return r.width / r.height; };
   return { texture, white, camera, render, resize };
   };
-  window.PaperGL = { create, light, load, phone, mul, model, clamp, lerp, ease, out, VIEW };
+  window.PaperGL = { create, stack, light, load, phone, mul, model, clamp, lerp, ease, out, VIEW };
 })();

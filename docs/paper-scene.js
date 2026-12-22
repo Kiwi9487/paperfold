@@ -10,7 +10,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const desk = window.PaperGL && PaperGL.create(canvas);
   if (!desk) { document.documentElement.classList.remove("gl"); return; }
-  const { light, load, phone, model, clamp, lerp, ease, out, VIEW } = PaperGL, { texture, white } = desk;
+  const { light, load, phone, stack, model, clamp, lerp, ease, out, VIEW } = PaperGL, { texture, white } = desk;
   const SUN = light([-.42, .62, 1.15]);
 
   /* ---------- sheets ---------- */
@@ -39,21 +39,21 @@
     [FERN]: [1.25, .34, .4, .2, .8, .28, .9], [RECEIPT]: [-.12, .16, 1.4, .24, .72, .55, 1.57], [SCORE]: [-1.05, .9, .3, .24, .86, .2, .5],
     [ARCHES]: [-.9, -1.5, .5, -.14, .8, .2, 1], [MATH]: [1.2, -1.6, .4, .2, .8, .2, 2.2], [TOC]: [.3, -1.65, .3, -.1, .8, .2, .6],
   };
-  const GONE = P(0, -.1, .5, 0, { s: .62, a: 0 });
+  // The pile from the table up; the hand of cards at the end is dealt from it in the same order.
+  const PILE = [SCORE, SKY, CHAPTER, MAP, MATH, FERN, TOC, HILLS, SEA, ARCHES, RECEIPT, COVER];
+  const GONE = P(0, -.1, .01, 0, { s: .62, a: 0 });
 
   // Every key: where the sheets, the phone and the camera are. `at` is in screens of scrolling.
   function keys(asp) {
     const tall = asp < 1, hw = VIEW / 2 * asp, hh = VIEW / 2, H = tall ? TALL : WIDE;
     const ph = (x, y, rz, s = 1, z = .02) => ({ x, y, z, rz, s });
     const each = f => sheets.map((_, i) => f(i));
-    const pileOrder = [TOC, MATH, SCORE, FERN, SKY, MAP, ARCHES, HILLS, RECEIPT, SEA, CHAPTER, COVER];
-    const pile = i => pileOrder.indexOf(i);
+    const pile = i => PILE.indexOf(i);
     const quarter = i => i === HILLS || i === ARCHES ? Math.PI / 2 : 0; // landscape prints lie sideways in a pile
     // offsets move the whole desk beside (wide) or above (tall) the words
     const cam = (tilt, zoom = 1, turn = 0) => tall ? { tilt, zoom: zoom * .60, turn, ox: 0, oy: .30 } : { tilt, zoom: zoom * .9 * Math.min(1, asp / 1.55), turn, ox: .33, oy: 0 };
     const fan = [CHAPTER, MATH, TOC, MAP, FERN, SKY, SCORE, COVER];
     const photos = [HILLS, SEA, ARCHES, RECEIPT];
-    const drawer = [SKY, SCORE, MAP, HILLS, MATH, SEA, FERN, CHAPTER, ARCHES, TOC, RECEIPT, COVER];
     const list = [
       { at: 0, cam: { tilt: 0, zoom: 1, turn: 0, ox: 0, oy: tall ? .09 : 0 }, phone: ph(tall ? 0 : hw * .4, -hh * 2.4, .2, 1.2, 1.4), screen: 0, live: 1,
         pose: each(i => { const [u, v, z, r, s, k, ka] = H[i]; return P(u * hw, v * hh, z, r, { s, k, ka }); }) },
@@ -79,19 +79,19 @@
       { at: 4, cam: cam(.92, .98, -.34), phone: ph(-1.25, -.1, .1, 1.0, .06), screen: 3,
         pose: each(i => P(.62, -.45, .05 + pile(i) * .118, quarter(i), { s: 1.12, k: .06 })) },
       { at: 4.75, cam: cam(.92, .98, -.34), phone: ph(-1.25, -.1, .1, 1.0, .06), screen: 3,
-        pose: each(i => P(.62, -.02, .02 + pile(i) * .0125, quarter(i), { s: 1.18 })) },
+        pose: each(i => P(.62, -.02, .02 + pile(i) * .013, quarter(i), { s: 1.18 })) },
       { at: 5.75, cam: cam(.5, 1.05, .14), phone: ph(-1.18, 0, -.05, 1.05, .08), screen: 4, band: 1,
-        pose: each(i => P(.62, 0, .02 + pile(i) * .0125, -.06 + quarter(i), { s: 1.36 })) },
+        pose: each(i => P(.62, 0, .02 + pile(i) * .013, -.06 + quarter(i), { s: 1.36 })) },
       { at: 6.75, cam: cam(.34, .96, 0), phone: ph(-1.3, 0, .05, 1.1, .06), screen: 5,
         pose: each(i => { // spread like a hand of cards
-          const n = drawer.indexOf(i), t = (5.5 - n) * .138, q = quarter(i), R = 1.5 + (i === SEA ? .34 : 0);
+          const n = pile(i), t = (5.5 - n) * .138, q = quarter(i), R = 1.5 + (i === SEA ? .34 : 0);
           return P(.58 - Math.sin(t) * R, -1.45 + Math.cos(t) * R, .03 + n * .022, t + q, { s: (i === RECEIPT ? 1 : .84), k: .1, ka: t });
         }) },
     ];
     // On a phone the same scenes are packed closer together, seen from a little further away.
     if (tall) list.slice(2).forEach(b => {
       b.cam.zoom *= .86 * clamp(asp / .48, 1, 1.5); b.cam.oy = .25; b.phone.x = b.phone.x * .8; b.phone.s *= .86;
-      b.pose = b.pose.map(p => ({ ...p, x: .06 + p.x * .72, y: p.y * .84, s: p.s * .8 }));
+      b.pose = b.pose.map(p => ({ ...p, x: .04 + p.x * .75, y: p.y * .84, s: p.s * .78 }));
       if (b.band) b.band = .82;
       if (b.at > 6) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
     });
@@ -111,7 +111,7 @@
   const measure = () => {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
     dpr = Math.min(devicePixelRatio || 1, [2, 1.35, 1][slow]);
-    asp = desk.resize(dpr); K = keys(asp); scrolled(); dirty = true;
+    asp = desk.resize(dpr); K = keys(asp); forget(); scrolled(); dirty = true;
   };
   const scrolled = () => {
     const r = root.getBoundingClientRect(), vh = canvas.clientHeight || innerHeight;
@@ -119,47 +119,84 @@
     seen = r.bottom > 0 && r.top < innerHeight;
   };
 
-  const layer = [TOC, MATH, SCORE, FERN, SKY, MAP, ARCHES, HILLS, SEA, RECEIPT, CHAPTER, COVER].reduce((a, i, n) => (a[i] = n, a), []);
+  // Who lies on whom. The order changes only at beat 2, where every sheet has its own place and nothing overlaps.
+  const HERO = [SKY, MATH, SCORE, MAP, FERN, HILLS, TOC, SEA, CHAPTER, COVER, ARCHES, RECEIPT];
 
-  function draw(now) {
-    const intro = calm.matches ? 9 : (now - born) / 1000;
+  // Where everything is at a point of the scroll. `now` adds the floating of the opening, `intro` its first seconds.
+  function place(cur, now, intro = 9) {
     let i = 0; while (i < K.length - 2 && cur >= K[i + 1].at) i++;
-    const A = K[i], B = K[i + 1], raw = clamp((cur - A.at) / (B.at - A.at)), t = clamp((raw - .12) / .76);
-    const T = calm.matches ? (raw < .5 ? 0 : 1) : ease(t), cam = {};
-    for (const k in A.cam) cam[k] = lerp(A.cam[k], B.cam[k], T);
-    // camera
-    const eyeAt = desk.camera(cam, mx, my);
-
-    const list = [], live = (A.live || 0) * (1 - T);
-    const n = sheets.length;
+    const A = K[i], B = K[i + 1], still = calm.matches, raw = clamp((cur - A.at) / (B.at - A.at)), t = clamp((raw - .12) / .76);
+    const T = still ? (raw < .5 ? 0 : 1) : ease(t), live = still || now === undefined ? 0 : (A.live || 0) * (1 - T), n = sheets.length, pose = [];
+    // the paper band comes on after the pile has settled, and leaves before it moves
+    const own = B.band ? clamp(t / .7) : A.band ? clamp((t - .3) / .7) : t;
     for (let j = 0; j < n; j++) {
-      const a = A.pose[j], b = B.pose[j], d = (j * 5 % n) / n * .3, q = calm.matches ? T : ease(clamp((t * 1.3 - d))), o = {};
+      const a = A.pose[j], b = B.pose[j], d = (j * 5 % n) / n * .3, q = still ? T : ease(clamp(own * 1.3 - d)), o = { size: sheets[j].size };
       for (const k in a) o[k] = lerp(a[k], b[k], q);
       const mid = Math.sin(Math.PI * q), far = Math.hypot(a.x - b.x, a.y - b.y);
       const flight = mid * Math.min(1, far * .7);
-      // each sheet travels in its own layer of air, so none cuts through another
-      o.z += mid * .1 + Math.sin(Math.PI * T) * layer[j] * (cur < 3 ? .12 : .045); o.k += flight * .4; o.ry += flight * .1 * (j % 2 ? 1 : -1); o.rx += flight * .06;
+      // in the air they bend and lean the same way, like a flock
+      o.z += mid * .1; o.k += flight * .4; o.ka = lerp(o.ka, .7, flight); o.ry += flight * .08; o.rx += flight * .06;
       if (b.a < 1) o.a = 1 - clamp((q - .8) / .2); else if (a.a < 1) o.a = clamp(q / .15);
-      if (live > 0 && !calm.matches) {
+      if (live > 0) {
         const w = now / 1000, p = j * 1.7;
         o.z += Math.sin(w * .7 + p) * .07 * live; o.rx += Math.sin(w * .52 + p) * .055 * live; o.ry += Math.cos(w * .43 + p * 1.3) * .06 * live; o.rz += Math.sin(w * .31 + p) * .018 * live;
         o.k += Math.sin(w * .8 + p) * .07 * live; o.x += mx * o.z * .1 * live; o.y += my * o.z * .08 * live;
         const e = out(clamp((intro - .06 - (j * 7 % n) * .055) / 1.5));
         if (e < 1) { o.z += (1 - e) * 2.2; o.x *= 1 + (1 - e) * .9; o.y = o.y * (1 + (1 - e) * .9) + (1 - e) * .5; o.rz += (1 - e) * (j % 2 ? .9 : -.9); o.k += (1 - e) * .9; }
       }
-      if (o.a > .02) list.push({ m: model(o.x, o.y, o.z, o.rx, o.ry, o.rz, o.s), size: sheets[j].size, bend: [o.k, o.ka, o.c, 0], a: sheets[j].tex || white, kind: 1, gloss: sheets[j].gloss, alpha: o.a, r: 0 });
+      pose.push(o);
+    }
+    const g = { size: [1, 2.105] }; for (const k in A.phone) g[k] = lerp(A.phone[k], B.phone[k], T);
+    g.z += Math.sin(Math.PI * T) * .12;
+    return { A, B, t, T, pose, g, order: [...(cur < 2 ? HERO : PILE).map(j => pose[j]), g] }; // the phone is always on top
+  }
+
+  // How far each sheet must rise to clear the others, looked up a little before and after the current point,
+  // so that it starts to rise early and gently instead of jumping when two sheets meet.
+  // Raising one sheet can push it into the next, so the same is done again for what is left over.
+  const STEP = 1 / 80, REACH = 8, ROUNDS = 3, rises = [], peaks = []; let ahead = 0;
+  const forget = () => { ahead = 0; for (let r = 0; r < ROUNDS; r++) { rises[r] = new Map(); peaks[r] = new Map(); } };
+  const once = (map, i, make) => { if (!map.has(i)) map.set(i, make()); return map.get(i); };
+  const rise = (r, i) => once(rises[r], i, () => {
+    const { pose, g, order } = place(i * STEP), all = [...pose, g]; eased(i * STEP, r).forEach((v, j) => { all[j].z += v; });
+    const z = all.map(o => o.z); stack(order); return all.map((o, j) => o.z - z[j]);
+  });
+  const peak = (r, i) => once(peaks[r], i, () => {
+    const m = rise(r, i).slice(); for (let k = -REACH; k <= REACH; k++) rise(r, i + k).forEach((v, j) => { m[j] = Math.max(m[j], v); }); return m;
+  });
+  function eased(at, rounds = ROUNDS) {
+    const f = at / STEP, sum = Array(sheets.length + 1).fill(0);
+    for (let r = 0; r < rounds; r++) {
+      let all = 0; const s = sum.map(() => 0);
+      for (let i = Math.ceil(f - REACH); i <= f + REACH; i++) { const u = (i - f) / REACH, w = (1 - u * u) ** 2; if (w <= 0) continue; all += w; peak(r, i).forEach((v, j) => { s[j] += v * w; }); }
+      s.forEach((v, j) => { sum[j] += v / all; });
+    }
+    return sum;
+  }
+
+  // The rest of the way is worked out while the page has nothing else to do.
+  const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 6 }), 60));
+  const prepare = left => { const end = K[K.length - 1].at; while (ahead <= end && left.timeRemaining() > 3) { eased(ahead); ahead += STEP; } if (ahead <= end) idle(prepare); };
+
+  function draw(now) {
+    const { A, B, t, T, pose, g, order } = place(cur, now, (now - born) / 1000), still = calm.matches, n = sheets.length, cam = {}, list = [];
+    for (const k in A.cam) cam[k] = lerp(A.cam[k], B.cam[k], T);
+    const eyeAt = desk.camera(cam, mx, my);
+    if (!still) eased(cur).forEach((v, j) => { (pose[j] || g).z += v; });
+    stack(order);
+    for (let j = 0; j < n; j++) {
+      const o = pose[j];
+      if (o.a > .02) list.push({ id: sheets[j].name, m: model(o.x, o.y, o.z, o.rx, o.ry, o.rz, o.s), size: sheets[j].size, bend: [o.k, o.ka, o.c, 0], a: sheets[j].tex || white, kind: 1, gloss: sheets[j].gloss, alpha: o.a, r: 0 });
     }
     // paper band and seal of the password beat
-    const packed = (A.band || B.band || 1), band = lerp(A.band ? 1 : 0, B.band ? 1 : 0, calm.matches ? T : clamp((T - (B.band ? .72 : 0)) / .28));
+    const packed = A.band || B.band || 1, band = A.band ? 1 - clamp(t / .3) : B.band ? (still ? T : clamp((t - .72) / .28)) : 0;
     if (band > .01) {
-      const p = (B.band ? B : A).pose[COVER], z = .185, c = Math.cos(p.rz), s = Math.sin(p.rz), at = (x, y) => [p.x + x * c - y * s, p.y + x * s + y * c], q = 1 - band, [bx, by] = at(0, -.4 * packed);
-      list.push({ m: model(bx, by, z + q * 1.2, 0, 0, p.rz, packed), size: [1.7, .3], bend: [0, 0, 0, .685], a: white, kind: 0, color: [.9, .357, .216], gloss: .6, alpha: clamp(band * 2), r: 0 });
-      list.push({ m: model(bx, by, z + .012 + q * 1.6, 0, 0, p.rz + q * .8, packed), size: [.46, .46], bend: [0, 0, 0, 0], a: seal, kind: 1, gloss: 1, alpha: clamp(band * 2), r: .23 });
+      const p = pose[COVER], z = p.z + .013, c = Math.cos(p.rz), s = Math.sin(p.rz), q = 1 - ease(band), bx = p.x + .4 * packed * s, by = p.y - .4 * packed * c;
+      list.push({ id: "band", m: model(bx, by, z + q * 1.2, 0, 0, p.rz, packed), size: [1.7, .3], bend: [0, 0, 0, .685], a: white, kind: 0, color: [.9, .357, .216], gloss: .6, alpha: clamp(band * 3), r: 0 });
+      list.push({ id: "seal", m: model(bx, by, z + .012 + q * 1.6, 0, 0, p.rz + q * .8, packed), size: [.46, .46], bend: [0, 0, 0, 0], a: seal, kind: 1, gloss: 1, alpha: clamp(band * 3), r: .23 });
     }
-    const g = {}; for (const k in A.phone) g[k] = lerp(A.phone[k], B.phone[k], T);
     if (g.y > -VIEW) {
-      const a = tex[screens[A.screen]], b = tex[screens[B.screen]]; g.z += Math.sin(Math.PI * T) * .12;
-      list.push(...phone(g, a, b, A.screen === B.screen ? 0 : clamp((T - .35) / .3), white));
+      const a = tex[screens[A.screen]], b = tex[screens[B.screen]]; list.push(...phone(g, a, b, A.screen === B.screen ? 0 : ease(clamp((T - .25) / .5)), white));
     }
     desk.render(list, eyeAt, SUN);
 
@@ -170,6 +207,7 @@
       el.style.opacity = v.toFixed(3); el.style.translate = `0 ${((cur < at ? 1 : -1) * (1 - v) * 18).toFixed(1)}px`; el.classList.toggle("is-off", v < .02);
     });
     root.dataset.at = cur.toFixed(2);
+    return list;
   }
 
   const tex = {};
@@ -193,8 +231,8 @@
   const dir = root.dataset.sheets, shots = root.dataset.screens;
   measure(); cur = want;
   Promise.all(sheets.map(s => load(`${dir}/${s.name}.webp`).then(im => { s.tex = texture(im); }))).then(() => {
-    born = performance.now(); root.classList.add("is-ready"); dirty = true; requestAnimationFrame(tick);
+    born = performance.now(); root.classList.add("is-ready"); dirty = true; requestAnimationFrame(tick); if (!calm.matches) idle(prepare);
     screens.forEach(s => load(`${shots}/${s}.webp`).then(im => { tex[s] = texture(im); dirty = true; }));
   }).catch(() => document.documentElement.classList.remove("gl"));
-  window.__desk = { still(at, sec = 9) { want = cur = at; born = -1e6; draw(sec * 1000); }, ready: () => root.classList.contains("is-ready") && Object.keys(tex).length === screens.length };
+  window.__desk = { still(at, sec = 9, since = 99) { want = cur = at; born = (sec - since) * 1000; return draw(sec * 1000); }, ready: () => root.classList.contains("is-ready") && Object.keys(tex).length === screens.length };
 })();
