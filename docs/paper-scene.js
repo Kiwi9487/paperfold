@@ -31,14 +31,14 @@
   const WIDE = {
     [COVER]: [.34, .30, 1.05, .13, 1.2, .16, .7], [SEA]: [.70, .47, .62, -.1, 1.28, .22, 2.2], [CHAPTER]: [.60, -.46, .8, .1, 1.22, .3, .4],
     [MAP]: [.98, -.36, .4, -.2, 1.2, .25, 2.4], [SKY]: [1.0, .80, .28, .2, 1.15, .2, .8], [HILLS]: [.10, .93, .5, -.16, 1.1, .3, 1.2],
-    [FERN]: [.22, -.98, .45, -.24, 1.05, .28, .9], [RECEIPT]: [.36, -.50, 1.5, -.3, 1.05, .55, 1.57], [SCORE]: [-.36, 1.12, .3, .14, 1.05, .2, .5],
-    [ARCHES]: [.76, -1.02, 1.25, .2, 1.05, .25, 1], [MATH]: [-.92, 1.08, .5, -.18, 1.1, .3, 2.2], [TOC]: [-.62, -1.27, .4, .16, 1.05, .2, .6],
+    [FERN]: [.22, -.98, .45, -.24, 1.05, .28, .9], [RECEIPT]: [.36, -.50, 1.5, -.3, 1.05, .55, 1.57], [SCORE]: [-.40, 1.16, .3, .12, 1.05, .2, .5],
+    [ARCHES]: [.76, -1.02, 1.25, .2, 1.05, .25, 1], [MATH]: [-.70, -1.42, .3, -.18, 1.05, .2, 2.2], [TOC]: [-.18, -1.36, .5, .16, 1.0, .2, .6],
   };
   const TALL = {
-    [COVER]: [-.34, .52, 1, -.1, .92, .16, .7], [SEA]: [.44, .60, .7, .12, .98, .22, 2.2], [CHAPTER]: [.52, .06, .9, -.09, .86, .3, .4],
-    [MAP]: [-.92, .16, .5, .2, .86, .25, 2.4], [SKY]: [.98, .98, .3, -.2, .9, .2, .8], [HILLS]: [-.2, 1.0, .5, .1, .9, .3, 1.2],
-    [FERN]: [1.15, .3, .4, .2, .8, .28, .9], [RECEIPT]: [-.10, .10, 1.45, .26, .8, .55, 1.57], [SCORE]: [-1.05, .84, .3, .24, .86, .2, .5],
-    [ARCHES]: [-.7, -1.12, .5, -.14, .8, .2, 1], [MATH]: [1.1, -1.1, .4, .2, .8, .2, 2.2], [TOC]: [.3, -1.3, .3, -.1, .8, .2, .6],
+    [COVER]: [-.36, .46, 1, -.1, .88, .16, .7], [SEA]: [.50, .62, .7, .12, .98, .22, 2.2], [CHAPTER]: [.56, .16, .9, -.09, .8, .3, .4],
+    [MAP]: [-.98, .10, .5, .2, .84, .25, 2.4], [SKY]: [1.0, 1.02, .3, -.2, .9, .2, .8], [HILLS]: [-.1, .98, .5, .1, .9, .3, 1.2],
+    [FERN]: [1.25, .34, .4, .2, .8, .28, .9], [RECEIPT]: [-.12, .16, 1.4, .24, .72, .55, 1.57], [SCORE]: [-1.05, .9, .3, .24, .86, .2, .5],
+    [ARCHES]: [-.9, -1.2, .5, -.14, .8, .2, 1], [MATH]: [1.2, -1.22, .4, .2, .8, .2, 2.2], [TOC]: [.3, -1.42, .3, -.1, .8, .2, .6],
   };
   const GONE = P(0, -.1, .5, 0, { s: .62, a: 0 });
 
@@ -49,46 +49,53 @@
     const each = f => sheets.map((_, i) => f(i));
     const pileOrder = [TOC, MATH, SCORE, FERN, SKY, MAP, ARCHES, HILLS, RECEIPT, SEA, CHAPTER, COVER];
     const pile = i => pileOrder.indexOf(i);
+    const quarter = i => i === HILLS || i === ARCHES ? Math.PI / 2 : 0; // landscape prints lie sideways in a pile
     // offsets move the whole desk beside (wide) or above (tall) the words
-    const cam = (tilt, zoom = 1, turn = 0) => tall ? { tilt, zoom: zoom * .60, turn, ox: 0, oy: .30 } : { tilt, zoom: zoom * Math.min(1, asp / 1.5), turn, ox: .36, oy: 0 };
+    const cam = (tilt, zoom = 1, turn = 0) => tall ? { tilt, zoom: zoom * .60, turn, ox: 0, oy: .30 } : { tilt, zoom: zoom * .9 * Math.min(1, asp / 1.55), turn, ox: .33, oy: 0 };
     const fan = [CHAPTER, MATH, TOC, MAP, FERN, SKY, SCORE, COVER];
     const photos = [HILLS, SEA, ARCHES, RECEIPT];
     const drawer = [SKY, SCORE, MAP, HILLS, MATH, SEA, FERN, CHAPTER, ARCHES, TOC, RECEIPT, COVER];
-    return [
+    const list = [
       { at: 0, cam: { tilt: 0, zoom: 1, turn: 0, ox: 0, oy: 0 }, phone: ph(tall ? 0 : hw * .4, -hh * 2.4, .2, 1.2, 1.4), screen: 0, live: 1,
         pose: each(i => { const [u, v, z, r, s, k, ka] = H[i]; return P(u * hw, v * hh, z, r, { s, k, ka }); }) },
       { at: 1, cam: cam(.16), phone: ph(0, 0, -.07, 1.42, .3), screen: 0,
         pose: each(i => {
-          const under = { [MAP]: [-.92, .42, .05, .26], [SEA]: [.98, .62, .07, -.2], [SKY]: [.86, -.62, .04, .16], [CHAPTER]: [-.86, -.58, .09, -.17], [COVER]: [.1, .98, .02, -.05] }[i];
-          return under ? P(under[0], under[1], under[2], under[3], { s: 1.05, k: .1 }) : GONE;
+          const under = { [MAP]: [-.95, .5, .05, .2], [SEA]: [.98, .66, .12, -.16], [SKY]: [1.28, -.12, .02, -.34], [CHAPTER]: [-.92, -.52, .13, -.13], [COVER]: [.94, -.66, .2, .13] }[i];
+          return under ? P(under[0], under[1], under[2], under[3], { s: 1.05 }) : GONE;
         }) },
-      { at: 2, cam: cam(.2, .98), phone: ph(-1.28, 0, .06, 1.12, .1), screen: 0,
+      { at: 2, cam: cam(.2, .98), phone: ph(-1.3, 0, .05, 1.1, .1), screen: 0,
         pose: each(i => {
           const n = fan.indexOf(i);
-          if (n < 0) return P(-1.28, .1, .06, .05, { s: .6 });
+          if (n < 0) return P(-1.3, .1, .06, .05, { s: .6 });
           const c = n % 4, r = n >> 2;
-          return P(-.38 + c * .72, r ? -.62 : .5, .05 + n * .045, (n % 3 - 1) * .035 - .02, { s: .68, k: .22, ka: .3 + n * .4 });
+          return P(-.27 + c * .66, r ? -.53 : .53, .05 + n * .03, (n % 3 - 1) * .03 - .01, { s: .6, k: .22, ka: .3 + n * .4 });
         }) },
-      { at: 3, cam: cam(.42, 1.04, -.12), phone: ph(-1.22, .05, .08, 1.05, .1), screen: 0,
+      { at: 3, cam: cam(.42, .98, -.1), phone: ph(-1.28, .02, .08, 1.05, .1), screen: 0,
         pose: each(i => {
           const n = photos.indexOf(i);
-          if (i === COVER) return P(.42, 0, .2, .03, { s: 1.36, c: 2.1 });
-          if (n >= 0) return P([.46, .5, 1.62, 1.72][n], [.36, -.36, .62, -.55][n], [.17, .185, .3, .34][n], [.03, .03, -.24, .3][n], { s: [.86, .84, .8, .85][n], k: n > 1 ? .4 : 0 });
-          return P(.42, 0, .02 + pile(i) * .02, .03, { s: 1.36 });
+          if (i === COVER) return P(.42, 0, .24, .03, { s: 1.3, c: 1.75 });
+          if (n >= 0) return P([.42, .47, 1.62, 1.6][n], [.36, -.4, .74, -.42][n], [.19, .2, .3, .5][n], [.03, .0, -.2, .3][n], { s: [1.02, .8, .8, .95][n], k: n > 1 ? .4 : 0 });
+          return P(.42, 0, .02 + pile(i) * .013, .03 + quarter(i), { s: 1.3 });
         }) },
-      { at: 4, cam: cam(.95, .98, -.38), phone: ph(-1.35, -.15, .1, 1.0, .06), screen: 2,
-        pose: each(i => P(.52, 0, .06 + pile(i) * .165, 0, { s: 1.18, k: .1 })) },
-      { at: 4.75, cam: cam(.95, .98, -.38), phone: ph(-1.35, -.15, .1, 1.0, .06), screen: 2,
-        pose: each(i => P(.52, 0, .02 + pile(i) * .0125, 0, { s: 1.18 })) },
+      { at: 4, cam: cam(.92, .98, -.34), phone: ph(-1.25, -.1, .1, 1.0, .06), screen: 2,
+        pose: each(i => P(.62, -.45, .05 + pile(i) * .118, quarter(i), { s: 1.12, k: .06 })) },
+      { at: 4.75, cam: cam(.92, .98, -.34), phone: ph(-1.25, -.1, .1, 1.0, .06), screen: 2,
+        pose: each(i => P(.62, -.02, .02 + pile(i) * .0125, quarter(i), { s: 1.18 })) },
       { at: 5.75, cam: cam(.5, 1.05, .14), phone: ph(-1.18, 0, -.05, 1.05, .08), screen: 1, band: 1,
-        pose: each(i => P(.5, 0, .02 + pile(i) * .0125, -.06, { s: 1.36 })) },
-      { at: 6.75, cam: cam(.62, .94, 0), phone: ph(-1.36, -.1, .05, 1.12, .06), screen: 3,
-        pose: each(i => {
-          const n = drawer.indexOf(i), h = sheets[i].size[1], lean = 1.02, s = 1.04 / Math.max(.8, sheets[i].size[0]) * (i === RECEIPT ? .62 : .94);
-          const up = i === SEA ? .34 : 0;
-          return P(.5 + (n % 3 - 1) * .05, 1.5 - n * .25 + Math.cos(lean) * h * s / 2, .04 + Math.sin(lean) * h * s / 2 + up, 0, { s, rx: lean, k: .06, ka: 0 });
+        pose: each(i => P(.62, 0, .02 + pile(i) * .0125, -.06 + quarter(i), { s: 1.36 })) },
+      { at: 6.75, cam: cam(.34, .96, 0), phone: ph(-1.3, 0, .05, 1.1, .06), screen: 3,
+        pose: each(i => { // spread like a hand of cards
+          const n = drawer.indexOf(i), t = (5.5 - n) * .138, q = quarter(i), R = 1.5 + (i === SEA ? .34 : 0);
+          return P(.58 - Math.sin(t) * R, -1.45 + Math.cos(t) * R, .03 + n * .022, t + q, { s: (i === RECEIPT ? 1 : .84), k: .1, ka: t });
         }) },
     ];
+    // On a phone the same scenes are packed closer together, seen from a little further away.
+    if (tall) list.slice(2).forEach(b => {
+      b.cam.zoom *= .86 * clamp(asp / .48, 1, 1.5); b.cam.oy = .25; b.phone.x = b.phone.x * .8; b.phone.s *= .86;
+      b.pose = b.pose.map(p => ({ ...p, x: .1 + p.x * .76, y: p.y * .84, s: p.s * .82 }));
+      if (b.band) b.band = .82;
+    });
+    return list;
   }
 
   /* ---------- GL ---------- */
@@ -130,7 +137,7 @@
       float a=6.283*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))); mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));
       float b=0.,c=0.; for(int i=0;i<16;i+=2){ float d=texture(uShadow,s.xy+R*D[i]*.022).r; if(d<s.z-.0012){b+=d;c+=1.;} }
       if(c<.5) return 1.;
-      float r=clamp((s.z-b/c)*.34,.0011,.03), v=0.; for(int i=0;i<16;i++) v+=step(s.z-.0012,texture(uShadow,s.xy+R*D[i]*r).r);
+      float r=clamp((s.z-b/c)*.34,.0011,.02), v=0.; for(int i=0;i<16;i++) v+=step(s.z-.0012,texture(uShadow,s.xy+R*D[i]*r).r);
       return v/16.;
     }
     void main(){
@@ -141,7 +148,7 @@
         vec3 t=mix(texture(uA,q).rgb,texture(uB,q).rgb,uMix);
         c=gl_FrontFacing?t:mix(vec3(.975,.95,.91),texture(uA,q,3.).rgb,.07); }
       float v=light(n), lit=dot(n,uL)/uL.z;
-      if(uKind<1.5) c*=clamp(.52+.48*lit,.45,1.05);
+      if(uKind<1.5) c*=clamp(.64+.36*lit,.5,1.04);
       vec3 e=normalize(uEye-vW), h=normalize(e+normalize(uL+vec3(.25,.1,0.)));
       if(gl_FrontFacing) c+=uGloss*vec3(1.,.96,.9)*pow(max(dot(n,h),0.),46.)*.13;
       c*=mix(uKind>1.5?vec3(.86):vec3(.70,.655,.615),vec3(1.),v);
@@ -199,7 +206,7 @@
   let W = 0, H = 0, asp = 1, K = [], dpr = 1, cur = 0, want = 0, mx = 0, my = 0, tx = 0, ty = 0, born = 0, dirty = true, seen = true, last = 0, slow = 0;
   const measure = () => {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
-    dpr = Math.min(devicePixelRatio || 1, 2, slow ? 1.25 : 2);
+    dpr = Math.min(devicePixelRatio || 1, [2, 1.35, 1][slow]);
     W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     asp = r.width / r.height; K = keys(asp); scrolled(); dirty = true;
   };
@@ -208,6 +215,8 @@
     want = clamp(-r.top / vh, 0, K.length ? K[K.length - 1].at : 0);
     seen = r.bottom > 0 && r.top < innerHeight;
   };
+
+  const layer = [TOC, MATH, SCORE, FERN, SKY, MAP, ARCHES, HILLS, SEA, RECEIPT, CHAPTER, COVER].reduce((a, i, n) => (a[i] = n, a), []);
 
   function draw(now) {
     const intro = calm.matches ? 9 : (now - born) / 1000;
@@ -230,7 +239,8 @@
       for (const k in a) o[k] = lerp(a[k], b[k], q);
       const mid = Math.sin(Math.PI * q), far = Math.hypot(a.x - b.x, a.y - b.y);
       const flight = mid * Math.min(1, far * .7);
-      o.z += flight * .55; o.k += flight * .5; o.ry += flight * .22 * (j % 2 ? 1 : -1); o.rx += flight * .12;
+      // each sheet travels in its own layer of air, so none cuts through another
+      o.z += mid * .1 + Math.sin(Math.PI * T) * layer[j] * (cur < 3 ? .12 : .045); o.k += flight * .4; o.ry += flight * .1 * (j % 2 ? 1 : -1); o.rx += flight * .06;
       if (b.a < 1) o.a = 1 - clamp((q - .8) / .2); else if (a.a < 1) o.a = clamp(q / .15);
       if (live > 0 && !calm.matches) {
         const w = now / 1000, p = j * 1.7;
@@ -242,11 +252,11 @@
       if (o.a > .02) list.push({ m: model(o.x, o.y, o.z, o.rx, o.ry, o.rz, o.s), size: sheets[j].size, bend: [o.k, o.ka, o.c, 0], a: sheets[j].tex || white, kind: 1, gloss: sheets[j].gloss, alpha: o.a, r: 0 });
     }
     // paper band and seal of the password beat
-    const band = lerp(A.band || 0, B.band || 0, calm.matches ? T : clamp((T - (B.band ? .72 : 0)) / .28));
+    const packed = (A.band || B.band || 1), band = lerp(A.band ? 1 : 0, B.band ? 1 : 0, calm.matches ? T : clamp((T - (B.band ? .72 : 0)) / .28));
     if (band > .01) {
-      const p = (B.band ? B : A).pose[COVER], z = .185, c = Math.cos(p.rz), s = Math.sin(p.rz), at = (x, y) => [p.x + x * c - y * s, p.y + x * s + y * c], q = 1 - band, [bx, by] = at(0, -.12);
-      list.push({ m: model(bx, by, z + q * 1.2, 0, 0, p.rz, 1), size: [1.7, .3], bend: [0, 0, 0, .685], a: white, kind: 0, color: [.9, .357, .216], gloss: .6, alpha: clamp(band * 2), r: 0 });
-      list.push({ m: model(bx, by, z + .012 + q * 1.6, 0, 0, p.rz + q * .8, 1), size: [.46, .46], bend: [0, 0, 0, 0], a: seal, kind: 1, gloss: 1, alpha: clamp(band * 2), r: .23 });
+      const p = (B.band ? B : A).pose[COVER], z = .185, c = Math.cos(p.rz), s = Math.sin(p.rz), at = (x, y) => [p.x + x * c - y * s, p.y + x * s + y * c], q = 1 - band, [bx, by] = at(0, -.4 * packed);
+      list.push({ m: model(bx, by, z + q * 1.2, 0, 0, p.rz, packed), size: [1.7, .3], bend: [0, 0, 0, .685], a: white, kind: 0, color: [.9, .357, .216], gloss: .6, alpha: clamp(band * 2), r: 0 });
+      list.push({ m: model(bx, by, z + .012 + q * 1.6, 0, 0, p.rz + q * .8, packed), size: [.46, .46], bend: [0, 0, 0, 0], a: seal, kind: 1, gloss: 1, alpha: clamp(band * 2), r: .23 });
     }
     // phone: a rounded slab in thin layers, then glass and screen
     const g = {}; for (const k in A.phone) g[k] = lerp(A.phone[k], B.phone[k], T);
@@ -290,7 +300,7 @@
     requestAnimationFrame(tick);
     if (!seen || !K.length || document.hidden) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000 || .016);
-    if (last && now - last > 30 && now - last < 200) slow === 0 && ++tick.bad > 40 && (slow = 1, measure()); else tick.bad = Math.max(0, tick.bad - 1);
+    if (last && now - last > 30 && now - last < 200) { if (slow < 2 && ++tick.bad > 30) { slow++; tick.bad = 0; measure(); } } else tick.bad = Math.max(0, tick.bad - 1);
     last = now;
     const f = 1 - Math.exp(-dt * 10), g = 1 - Math.exp(-dt * 4);
     const moving = Math.abs(want - cur) > .0004 || Math.abs(tx - mx) + Math.abs(ty - my) > .002 || (cur < .95 && !calm.matches);

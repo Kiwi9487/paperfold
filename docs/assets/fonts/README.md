@@ -7,4 +7,4 @@ These subset WOFF2 files are served by the Paperfold showcase.
 
 Source families: <https://fonts.google.com/specimen/Manrope> and <https://fonts.google.com/noto/specimen/Noto+Serif+SC>.
 
-`paper-serif-600.woff2` only holds the characters the pages use. A headline character that is missing from it falls back to the system sans in the middle of a word, so after changing Chinese copy, rebuild the subset from the Google Fonts variable font (weight 600, same version) with every Chinese character found in the pages and `motion.js`.
+`paper-serif-600.woff2` only holds the characters the pages use. A headline character that is missing from it falls back to the system sans in the middle of a word, so after changing Chinese copy, run `python tools/build_serif.py` with the Google Fonts variable font.

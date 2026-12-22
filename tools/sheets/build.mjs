@@ -26,7 +26,7 @@ const W = 720, H = 1018;
 const eq = (s, n) => `<div class="eq"><i>${tex(s)}</i>${n ? `<b>(${n})</b>` : ''}</div>`;
 const sheets = {
   cover: [W, H, `<div style="position:absolute;inset:0;background:${C.orange}"></div>
-    <svg viewBox="0 0 720 1018" style="position:absolute;inset:0">${[...Array(9)].map((_, i) => `<path d="M${330 + i * 34} 1018V${470 + i * 26}L${720} ${230 + i * 62}" fill="none" stroke="#1c1f19" stroke-opacity="${.9 - i * .07}" stroke-width="${7 - i * .62}"/>`).join('')}</svg>
+    <svg viewBox="0 0 720 1018" style="position:absolute;inset:0">${[...Array(9)].map((_, i) => `<path d="M${330 + i * 34} 1018V${560 + i * 24}L${720} ${345 + i * 56}" fill="none" stroke="#1c1f19" stroke-opacity="${.9 - i * .07}" stroke-width="${7 - i * .62}"/>`).join('')}</svg>
     <div style="position:absolute;left:64px;top:62px;font:600 182px/1.16 'Noto Serif SC';color:#fffbf4">${T.cover.map(x => `<div>${x}</div>`).join('')}</div>
     <img src="${icon}" style="position:absolute;left:64px;bottom:62px;width:74px">`],
   chapter: [W, H, `<div class="pg"><div class="hd"><span>${T.chapter.head}</span><span>${T.chapter.page}</span></div><p class="no">${T.chapter.no}</p><h1>${T.chapter.title}</h1><div class="tx drop">${T.chapter.body.map(p => `<p>${p}</p>`).join('')}</div></div>`],
