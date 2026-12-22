@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)"), fine = matchMedia("(hover: hover) and (pointer: fine)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const guard = f => { try { f(); } catch (e) { console.error(e); } };
 
@@ -39,17 +39,6 @@
     // until someone takes the edge, dusk falls with the scroll
     const fall = () => { if (touched) return; const r = box.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); set(calm.matches ? 50 : 100 - clamp((p - .22) / .56, 0, 1) * 100); };
     addEventListener("scroll", fall, { passive: true }); addEventListener("resize", fall); fall();
-  });
-
-  guard(() => { // phone and PC
-    const box = $(".pc-visual"), stage = $(".pc-stage");
-    const fit = () => box.style.setProperty("--fit", (box.clientWidth / stage.offsetWidth).toFixed(4));
-    new ResizeObserver(fit).observe(box); fit();
-    new IntersectionObserver(es => es.forEach(e => stage.classList.toggle("is-live", e.intersectionRatio > (stage.classList.contains("is-live") ? .04 : .28))), { threshold: [0, .04, .28, .5] }).observe(stage);
-    if (!fine.matches) return;
-    const put = (x, y) => { stage.style.setProperty("--mx", x.toFixed(3)); stage.style.setProperty("--my", y.toFixed(3)); };
-    box.addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); put(clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1), clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1)); });
-    box.addEventListener("pointerleave", () => put(0, 0));
   });
 
   guard(() => { // one answer at a time
