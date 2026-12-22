@@ -8,18 +8,8 @@
   const desk = PaperGL.create(canvas);
   if (!desk) return;
   root.classList.add("is-live");
-  const { light, load, phone, mul, model, clamp, lerp, ease, out, VIEW } = PaperGL, { texture, white } = desk;
-  const SUN = light([-.5, -.12, 1.15]), LEAN = 1.24, LOOP = 12;
-
-  const keyboard = (() => {
-    const c = document.createElement("canvas"), g = c.getContext("2d"), box = (x, y, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); };
-    c.width = 1160; c.height = 780; g.fillStyle = "#d3cdc1"; g.fillRect(0, 0, 1160, 780);
-    g.fillStyle = "#b9b2a5"; box(72, 52, 1016, 402, 20); g.fill(); g.fillStyle = "#2a2c27";
-    [[14, 1], [14, 1], [13, 1.12], [12, 1.2], [11, 1.3]].forEach(([n], r) => { const w = 1000 / n; for (let i = 0; i < n; i++) { box(80 + i * w + 3, 60 + r * 64, w - 6, 57, 8); g.fill(); } });
-    [[1, 1.1], [2.2, 1], [3.3, 1], [4.4, 5], [9.5, 1], [10.6, 1], [11.7, 1], [12.8, 1.2]].forEach(([x, w]) => { box(80 + (x - 1) * 77 + 3, 380, w * 77 - 6, 64, 8); g.fill(); });
-    g.fillStyle = "#c9c2b5"; box(385, 492, 390, 248, 18); g.fill(); g.strokeStyle = "#aea698"; g.lineWidth = 2.5; g.stroke();
-    return texture(c);
-  })();
+  const { LEAN, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, out, VIEW } = PaperGL, { texture, white } = desk, keys = texture(keyboard());
+  const SUN = light([-.5, -.12, 1.15]), LOOP = 12;
 
   // Which page goes where, and when it leaves (seconds into the loop).
   const A4 = [1, 1.414];
@@ -33,24 +23,13 @@
   const TRIP = 1.7, tex = {};
   let asp = 2, dpr = 1, clock = 0, last = 0, seen = false, playing = !calm.matches, mx = 0, my = 0, tx = 0, ty = 0, dirty = true, slow = 0, bad = 0, jump = null, veil = 1;
 
-  const slab = (id, list, m, size, r, thick, n, col) => {
-    for (let i = 0; i < n; i++) { const e = i === 0 || i === n - 1 ? .86 : 1; list.push({ id, m: mul(m, model(0, 0, -thick + thick * i / (n - 1), 0, 0, 0, 1)), size, bend: [0, 0, 0, 0], a: white, kind: 0, color: col.map(c => c * e), gloss: 0, alpha: 1, r }); }
-  };
-
   function draw() {
     const tall = asp < 1.15, t = clock % LOOP, list = [];
     const cam = tall ? { tilt: .72, zoom: .69 * clamp(asp / .76, .9, 1.35), turn: 0, ox: 0, oy: -.06 } : { tilt: .82, zoom: .83 * clamp(asp / 2, .55, 1.08), turn: 0, ox: 0, oy: -.165 };
     const lap = tall ? { x: .08, y: .74, rz: -.05 } : { x: .95, y: -.42, rz: -.1 }, ph = tall ? { x: -.78, y: -1.42, z: .02, rz: .12, s: 1.0 } : { x: -1.98, y: -.62, z: .02, rz: .13, s: 1.02 };
-    // laptop
-    const base = mul(model(lap.x, lap.y, 0, 0, 0, lap.rz, 1), model(0, 0, .1, 0, 0, 0, 1));
-    slab("laptop", list, base, [2.96, 1.98], .1, .08, 5, [.80, .775, .73]);
-    list.push({ id: "laptop", m: mul(base, model(0, 0, .004, 0, 0, 0, 1)), size: [2.93, 1.95], bend: [0, 0, 0, 0], a: keyboard, kind: 1, gloss: .2, alpha: 1, r: .09 });
-    const lid = mul(base, mul(model(0, .99, .02, LEAN, 0, 0, 1), model(0, .97, 0, 0, 0, 0, 1)));
-    slab("laptop", list, lid, [2.96, 1.92], .1, .05, 4, [.15, .155, .14]);
-    list.push({ id: "laptop", m: mul(lid, model(0, .015, .006, 0, 0, 0, 1)), size: [2.82, 1.7625], bend: [0, 0, 0, 0], a: tex.pc || white, kind: 2, fit: [1, 1], gloss: .15, alpha: 1, r: .035 });
     // the screen dims a little behind the pages it is holding
     const held = Math.max(0, ...pages.map(p => p.back ? clamp((t - p.from + .5) / .4) * clamp((p.from + .5 - t) / .5) : clamp((t - p.from - TRIP * .6) / .5) * clamp((p.from + TRIP + 2.4 - t) / .5))) * veil;
-    if (held > .01) list.push({ id: "laptop", m: mul(lid, model(0, .015, .01, 0, 0, 0, 1)), size: [2.82, 1.7625], bend: [0, 0, 0, 0], a: white, kind: 0, color: [.11, .17, .13], glow: 1, gloss: 0, alpha: held * .86, r: .035 });
+    const { list: machine, lid } = laptop(lap, keys, tex.pc, null, 0, held * .86, white); list.push(...machine);
     // phone
     list.push(...phone(ph, tex.phone, null, 0, white));
     const onPhone = { x: ph.x, y: ph.y, z: ph.z + .13, rx: 0, ry: 0, rz: ph.rz, s: .62 };
