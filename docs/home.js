@@ -7,14 +7,14 @@
   const guard = f => { try { f(); } catch (e) { console.error(e); } };
 
   guard(() => { // header steps aside on the way down
-    const bar = $(".bar"), menu = $(".menu"), desk = $("[data-desk]"); let y0 = scrollY;
+    const bar = $(".bar"), menu = $(".menu"), desk = $("[data-desk]"); let y0 = scrollY; // download pages have no desk
     const on = () => {
       const y = scrollY, d = y - y0; if (Math.abs(d) < 6 && y > 10) return;
       bar.classList.toggle("is-away", d > 0 && y > innerHeight * .5 && !menu.open);
-      bar.classList.toggle("is-solid", y > desk.offsetTop + desk.offsetHeight - innerHeight || menu.open); y0 = y;
+      if (desk) bar.classList.toggle("is-solid", y > desk.offsetTop + desk.offsetHeight - innerHeight || menu.open); y0 = y;
     };
     addEventListener("scroll", on, { passive: true });
-    menu.addEventListener("toggle", () => bar.classList.toggle("is-solid", menu.open || scrollY > desk.offsetHeight));
+    if (desk) menu.addEventListener("toggle", () => bar.classList.toggle("is-solid", menu.open || scrollY > desk.offsetHeight));
     $$(".menu a").forEach(a => a.addEventListener("click", () => { menu.open = false; }));
     addEventListener("keydown", e => { if (e.key === "Escape" && menu.open) { menu.open = false; $("summary", menu).focus(); } });
     document.addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
@@ -23,13 +23,13 @@
   });
 
   guard(() => { // the reflowing page
-    const box = $("[data-reader]"), size = $("#type-size"), find = $("#find"), page = $(".slate-page", box);
+    const box = $("[data-reader]"); if (!box) return; const size = $("#type-size"), find = $("#find"), page = $(".slate-page", box);
     size.addEventListener("input", () => page.style.setProperty("--type", size.value + "px"));
     find.addEventListener("click", () => find.setAttribute("aria-pressed", String(page.classList.toggle("is-finding"))));
   });
 
   guard(() => { // day and night
-    const box = $("[data-daynight]"), dusk = $("#dusk"); let held = false, touched = false;
+    const box = $("[data-daynight]"), dusk = $("#dusk"); if (!box) return; let held = false, touched = false;
     const set = v => { v = clamp(v, 0, 100); dusk.value = v; box.style.setProperty("--x", v.toFixed(2) + "%"); };
     const at = e => { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
     dusk.addEventListener("input", () => { touched = true; set(+dusk.value); });

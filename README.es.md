@@ -21,7 +21,7 @@ Paperfold convierte PDF en JPG, compone PDF con fotos, pasa libros de EPUB a PDF
 ## Un primer vistazo
 
 <p align="center">
-  <img src="docs/assets/overview-es.jpg" alt="Pantallas de Paperfold: Trabajos, compresión de archivos y PDF con contraseña" width="92%">
+  <img src="docs/assets/overview-es.jpg" alt="Paperfold en un móvil y Paperfold PC en un portátil, con tres páginas recién enviadas" width="92%">
 </p>
 
 ## Cómo empezar

@@ -37,7 +37,7 @@
     [COVER]: [-.36, .46, 1, -.1, .88, .16, .7], [SEA]: [.50, .62, .7, .12, .98, .22, 2.2], [CHAPTER]: [.56, .16, .9, -.09, .8, .3, .4],
     [MAP]: [-.98, .10, .5, .2, .84, .25, 2.4], [SKY]: [1.0, 1.02, .3, -.2, .9, .2, .8], [HILLS]: [-.1, .98, .5, .1, .9, .3, 1.2],
     [FERN]: [1.25, .34, .4, .2, .8, .28, .9], [RECEIPT]: [-.12, .16, 1.4, .24, .72, .55, 1.57], [SCORE]: [-1.05, .9, .3, .24, .86, .2, .5],
-    [ARCHES]: [-.9, -1.2, .5, -.14, .8, .2, 1], [MATH]: [1.2, -1.22, .4, .2, .8, .2, 2.2], [TOC]: [.3, -1.42, .3, -.1, .8, .2, .6],
+    [ARCHES]: [-.9, -1.5, .5, -.14, .8, .2, 1], [MATH]: [1.2, -1.6, .4, .2, .8, .2, 2.2], [TOC]: [.3, -1.65, .3, -.1, .8, .2, .6],
   };
   const GONE = P(0, -.1, .5, 0, { s: .62, a: 0 });
 
@@ -55,7 +55,7 @@
     const photos = [HILLS, SEA, ARCHES, RECEIPT];
     const drawer = [SKY, SCORE, MAP, HILLS, MATH, SEA, FERN, CHAPTER, ARCHES, TOC, RECEIPT, COVER];
     const list = [
-      { at: 0, cam: { tilt: 0, zoom: 1, turn: 0, ox: 0, oy: 0 }, phone: ph(tall ? 0 : hw * .4, -hh * 2.4, .2, 1.2, 1.4), screen: 0, live: 1,
+      { at: 0, cam: { tilt: 0, zoom: 1, turn: 0, ox: 0, oy: tall ? .09 : 0 }, phone: ph(tall ? 0 : hw * .4, -hh * 2.4, .2, 1.2, 1.4), screen: 0, live: 1,
         pose: each(i => { const [u, v, z, r, s, k, ka] = H[i]; return P(u * hw, v * hh, z, r, { s, k, ka }); }) },
       { at: 1, cam: cam(.16), phone: ph(0, 0, -.07, 1.42, .3), screen: 0,
         pose: each(i => {
@@ -91,8 +91,9 @@
     // On a phone the same scenes are packed closer together, seen from a little further away.
     if (tall) list.slice(2).forEach(b => {
       b.cam.zoom *= .86 * clamp(asp / .48, 1, 1.5); b.cam.oy = .25; b.phone.x = b.phone.x * .8; b.phone.s *= .86;
-      b.pose = b.pose.map(p => ({ ...p, x: .1 + p.x * .76, y: p.y * .84, s: p.s * .82 }));
+      b.pose = b.pose.map(p => ({ ...p, x: .06 + p.x * .72, y: p.y * .84, s: p.s * .8 }));
       if (b.band) b.band = .82;
+      if (b.at > 6) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
     });
     return list;
   }
