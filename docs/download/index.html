@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
@@ -16,12 +16,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" href="../assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.css?v=20261222a">
-  <script>
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("has-motion");
-    }
-  </script>
+  <link rel="stylesheet" href="../home.css?v=1">
+  <link rel="stylesheet" href="../download.css?v=1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="纸间 Paperfold">
   <meta property="og:title" content="下载纸间 Paperfold 与 Paperfold PC · Early access">
@@ -32,56 +28,31 @@
   <meta property="og:image" content="https://kiwi9487.github.io/paperfold/assets/og-zh.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="先把它带回去， 再用起来。">
+  <meta property="og:image:alt" content="把散落的纸页，放回手里。">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="下载纸间 Paperfold 与 Paperfold PC · Early access">
   <meta name="twitter:description" content="纸间 Paperfold 公开 Early access：下载纸间 Android 安装包与 Paperfold PC（Windows 桌面程序）安装包。查看版本、大小、SHA-256、Windows 安装提示与第一次配对步骤。">
   <meta name="twitter:image" content="https://kiwi9487.github.io/paperfold/assets/og-zh.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://kiwi9487.github.io/paperfold/download/#webpage","url":"https://kiwi9487.github.io/paperfold/download/","name":"下载纸间 Paperfold 与 Paperfold PC · Early access","description":"纸间 Paperfold 公开 Early access：下载纸间 Android 安装包与 Paperfold PC（Windows 桌面程序）安装包。查看版本、大小、SHA-256、Windows 安装提示与第一次配对步骤。","inLanguage":"zh-CN"},{"@type":"SoftwareApplication","name":"Paperfold","alternateName":"纸间","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 10+","softwareVersion":"1.23.0","downloadUrl":"https://raw.githubusercontent.com/Kiwi9487/paperfold-updates/main/Paperfold-v1.23.0-48ccc869.apk","fileSize":"12836796 bytes","author":{"@type":"Person","name":"Wenzhe Qiu"}},{"@type":"SoftwareApplication","name":"Paperfold PC","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10/11 x64","softwareVersion":"1.0.2","downloadUrl":"https://raw.githubusercontent.com/Kiwi9487/paperfold-updates/main/Paperfold-PC-Setup-1.0.2.exe","fileSize":"25004426 bytes","author":{"@type":"Person","name":"Wenzhe Qiu"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"安装包为什么没有签名？","acceptedAnswer":{"@type":"Answer","text":"这是 Early access 的 Paperfold PC 安装包。在购买代码签名证书前，Windows 的安全提示（SmartScreen）可能出现；请只从本页或官方 GitHub 仓库下载，并核对页面上的 SHA-256。"}},{"@type":"Question","name":"安装 Android APK 时提示“禁止安装未知来源应用”怎么办？","acceptedAnswer":{"@type":"Answer","text":"按系统提示允许当前使用的浏览器或文件管理器安装应用，然后返回继续。安装完成后，可以在系统设置里关闭这项权限。APK 请只从本页下载，并核对 SHA-256。"}},{"@type":"Question","name":"更新会丢失数据吗？","acceptedAnswer":{"@type":"Answer","text":"纸间的应用内更新，以及直接运行 Paperfold PC 新安装包升级（不用先卸载），都会保留你的设置、配对与已有文件。卸载纸间会移除应用、设置和作品列表（已导出到相册或下载目录的文件会保留）；卸载 Paperfold PC 会移除程序与本机配置（共享文件夹和收件箱中的文件会保留）。"}},{"@type":"Question","name":"需要一直开着 Paperfold PC 吗？","acceptedAnswer":{"@type":"Answer","text":"只有使用手机与 Paperfold PC 的互传时才需要。默认共享文件夹是「文档\\Paperfold」，收件箱是「文档\\Paperfold\\Inbox」，可在 Paperfold PC 状态页更改。Paperfold PC 会随 Windows 启动并常驻任务栏右下角；可在 Windows「设置 → 应用 → 启动」中关闭自启。手动启动 Paperfold PC 时会打开状态页；任务栏右下角的图标可能收在 ^ 里，点击 ^ 展开。"}},{"@type":"Question","name":"哪些系统可以使用？","acceptedAnswer":{"@type":"Answer","text":"Android 10 及以上；Paperfold PC 面向 Windows 10 / 11 x64。iPhone 版暂未提供。"}},{"@type":"Question","name":"手机找不到 Paperfold PC 怎么办？","acceptedAnswer":{"@type":"Answer","text":"先确认手机和 Paperfold PC 在同一个 Wi-Fi，且 Paperfold PC 正在运行。首次启动 Paperfold PC 时，Windows 防火墙要允许 Paperfold PC（在防火墙里可能显示为 Node.js JavaScript Runtime）在专用网络通信。仍找不到时，在纸间的「电脑」页点「手动输入地址」，填入 Paperfold PC 状态页上显示的地址（例如 192.168.1.8:8787）。"}},{"@type":"Question","name":"卸载后重新安装或换电脑后需要重新配对吗？","acceptedAnswer":{"@type":"Answer","text":"需要。卸载后重新安装 Paperfold PC 或换一台电脑后，配对码会更新；纸间会提示输入新的 6 位配对码，不需要清空应用数据。直接运行新安装包升级（不用先卸载）会保留配对。如果仍停在连接失败，请先把纸间更新到最新版本。"}},{"@type":"Question","name":"怎么卸载 Paperfold PC？","acceptedAnswer":{"@type":"Answer","text":"打开 Paperfold PC 状态页 →「更新与卸载」→「卸载 Paperfold PC」（或点页脚「卸载 Paperfold PC」），再按页面上的按钮打开 Windows 设置；也可以直接到 Windows「设置 → 应用」找到 Paperfold PC 并卸载（Windows 10 为「应用和功能」，Windows 11 为「已安装的应用」）。卸载会移除程序与本机设置（包括配对记录和运行记录），不会删除共享文件夹和收件箱里的文件。"}},{"@type":"Question","name":"卸载纸间会删除什么？","acceptedAnswer":{"@type":"Answer","text":"卸载纸间会移除应用、设置与作品列表（含回收站记录）；已经导出到相册或下载目录的图片和 PDF 仍会留在手机里。与 Paperfold PC 的配对也会清除，重新安装后需要重新配对（Paperfold PC 的配对码不变）。如果这些导出文件对你有用，卸载前请确认它们已经保存在手机中。"}}]}]}</script>
 </head>
-<body>
-<a class="skip-link" href="#main">跳到主要内容</a>
-<header class="site-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="../" aria-label="纸间 Paperfold">
-      <img class="brand-mark" src="../assets/icon.png" width="40" height="40" alt="">
-      <span class="brand-copy"><span class="brand-name">纸间</span><span class="brand-sub">PAPERFOLD</span></span>
-    </a>
-    <nav class="desktop-nav" aria-label="主导航"><a href="../#product">功能</a><a href="../#ebooks">电子书</a><a href="../#privacy">本地优先</a><a href="../#pc">Paperfold PC</a><a href="../#faq">常见问题</a></nav>
-    <div class="header-actions">
-      <nav class="lang-links lang-links--desktop" aria-label="语言"><a href="./" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="../en/download/" hreflang="en-GB" lang="en-GB">English</a><a href="../es/download/" hreflang="es" lang="es">Español</a></nav>
-      <a class="header-download" aria-current="page" href="./">下载 <svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8 11.5L12 15.5L16 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5 19.5H19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-      <a class="header-github" href="https://github.com/Kiwi9487/paperfold">GitHub <svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5H19V10" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19 5L11.5 12.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 7H6.5C5.7 7 5 7.7 5 8.5V17.5C5 18.3 5.7 19 6.5 19H15.5C16.3 19 17 18.3 17 17.5V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-      <details class="mobile-menu">
-        <summary aria-label="打开导航菜单"><span class="menu-lines" aria-hidden="true"></span><span>菜单</span></summary>
-        <div class="mobile-panel">
-          <nav class="mobile-links" aria-label="主导航"><a href="../#product">功能</a><a href="../#ebooks">电子书</a><a href="../#privacy">本地优先</a><a href="../#pc">Paperfold PC</a><a href="../#faq">常见问题</a><a href="./">下载</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a></nav>
-          <nav class="lang-links lang-links--mobile" aria-label="语言"><a href="./" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="../en/download/" hreflang="en-GB" lang="en-GB">English</a><a href="../es/download/" hreflang="es" lang="es">Español</a></nav>
-        </div>
-      </details>
-    </div>
-  </div>
+<body class="dl">
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="bar is-solid" id="top">
+  <a class="logo" href="../" aria-label="纸间 Paperfold"><img src="../assets/icon.png" width="38" height="38" alt=""><b>纸间</b><span>Paperfold</span></a>
+  <div class="slip"><nav class="bar-nav" aria-label="主导航"><a href="../#tools">功能</a><a href="../#ebooks">电子书</a><a href="../#pc">电脑互传</a><a href="../#privacy">隐私</a><a href="../#faq">常见问题</a></nav>
+  <nav class="bar-lang" aria-label="语言"><a href="./" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="../en/download/" hreflang="en-GB" lang="en-GB">English</a><a href="../es/download/" hreflang="es" lang="es">Español</a></nav>
+  <a class="bar-get" href="./" aria-current="page">下载</a>
+  <details class="menu"><summary>菜单</summary><div><nav aria-label="主导航"><a href="../#tools">功能</a><a href="../#ebooks">电子书</a><a href="../#pc">电脑互传</a><a href="../#privacy">隐私</a><a href="../#faq">常见问题</a></nav><nav class="menu-lang" aria-label="语言"><a href="./" hreflang="zh-Hans" lang="zh-CN" aria-current="true">中文</a><a href="../en/download/" hreflang="en-GB" lang="en-GB">English</a><a href="../es/download/" hreflang="es" lang="es">Español</a></nav></div></details></div>
 </header>
 <main id="main">
-<section class="download-hero" aria-labelledby="download-title">
-  <div class="download-hero-ornament download-hero-ornament--one" aria-hidden="true"></div>
-  <div class="download-hero-ornament download-hero-ornament--two" aria-hidden="true"></div>
-  <div class="wrap download-hero-grid">
-    <div class="download-hero-copy reveal">
-      <p class="eyebrow">Early access · 公开测试</p>
-      <h1 id="download-title">先把它带回去，<br><em>再用起来。</em></h1>
-      <p class="section-lead">纸间 Android 版与 Paperfold PC 的 Early access 都可以下载。它们仍是测试版，界面、功能与安装体验还会继续变化；欢迎在真实使用后把问题告诉我们。</p>
-      <div class="download-trust"><span class="download-trust-item"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>本地处理</span></span><span class="download-trust-item"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>没有账号</span></span><span class="download-trust-item"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>没有自动统计</span></span></div>
-      <div class="download-hero-actions">
-        <a class="btn btn--primary" href="#android">下载 Android 版<span class="btn-icon"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8 11.5L12 15.5L16 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5 19.5H19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></a>
-        <a class="text-link" href="../">了解产品 <svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-      </div>
-    </div>
-    <div class="download-hero-art reveal reveal--from-right" aria-hidden="true">
-      <div class="download-art-halo"></div>
-      <div class="download-art-ring download-art-ring--one"></div>
-      <div class="download-art-ring download-art-ring--two"></div>
-      <div class="dl-stage">
+<section class="pick" aria-labelledby="download-title">
+  <div class="pick-copy">
+    <h1 id="download-title">先把它带回去，<br>再用起来。</h1>
+    <p>两个安装包都在这里。现在还是公开测试版，会一直更新，用着不顺手的地方请告诉我们。</p>
+    <div class="get"><a class="btn" href="#android">下载 Android 版<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a><a class="link" href="../">先看看它能做什么</a></div>
+  </div>
+  <div class="pick-art" aria-hidden="true">
+    <div class="dl-stage">
       <img class="download-art-mark" src="../assets/icon.png" width="104" height="104" alt="">
       <div class="dl-phone">
         <div class="dl-phone-screen">
@@ -101,117 +72,54 @@
       </div>
       <span class="dl-slip dl-slip--apk">.apk</span>
       <span class="dl-slip dl-slip--exe">.exe</span>
-      <span class="download-stamp">EARLY ACCESS</span>
       </div>
-    </div>
   </div>
 </section>
-<section class="section download-section" id="downloads" aria-labelledby="downloads-title">
-  <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">下载</p>
-      <h2 id="downloads-title">选一个平台，开始试用。</h2>
-      <p class="section-lead">纸间在手机上完成本地转换；Paperfold PC 是可选的 Windows 桌面程序，让手机与电脑在同一 <span class="nowrap">Wi-Fi</span> 下互传文件。你的文件不经过云端。</p>
-    </header>
-    <div class="download-grid">
-      <article class="download-card download-card--android reveal" id="android">
-      <div class="download-card-top">
-        <span class="download-label">Android 应用</span>
-        <span class="download-card-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span>
-      </div>
-      <h3>纸间 Android 版</h3>
-      <p class="download-card-note">PDF ↔ JPG、JPG → PDF（可选打开密码）、EPUB ↔ PDF、压缩文件、带密码的 PDF、作品与可选的 Paperfold PC 互传。</p>
-      <div class="download-facts"><div class="download-fact"><span>版本</span><strong>1.23.0 (59)</strong></div><div class="download-fact"><span>发布</span><strong>2026-12-22</strong></div><div class="download-fact"><span>大小</span><strong>12.2 MB</strong></div><div class="download-fact"><span>系统</span><strong>Android 10+</strong></div></div>
-      <a class="btn btn--primary" href="https://raw.githubusercontent.com/Kiwi9487/paperfold-updates/main/Paperfold-v1.23.0-48ccc869.apk" download data-started="下载已开始">下载 Android APK<span class="btn-icon"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8 11.5L12 15.5L16 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5 19.5H19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></a>
-      <div class="download-card-after"><p class="download-card-unknown">第一次安装时，手机可能会请你允许浏览器或文件管理「安装未知应用」，按提示打开开关再返回安装即可。</p>
-      <p class="download-card-foot">装好后在「设置 → 应用更新」检查新版本；更新前会校验 <span class="nowrap">SHA-256</span>、包名与签名。</p></div>
-      <details class="download-verify"><summary>文件名与 SHA-256</summary><div class="download-file"><span>文件</span><code>Paperfold-v1.23.0-48ccc869.apk</code></div>
-      <div class="download-hash"><span>SHA-256</span><code>48ccc86922642decfe93b53b2c24596f0ccf93b73316fcde8a93436449fad6e4</code><button class="download-copy" type="button" data-copy="48ccc86922642decfe93b53b2c24596f0ccf93b73316fcde8a93436449fad6e4" data-done="已复制" aria-label="复制 SHA-256">复制</button></div></details>
+
+<section class="packs" id="downloads">
+    <article class="pack pack--android" id="android">
+      <h2>纸间 Android 版</h2>
+      <p class="pack-note">转换、装订、压缩和加密，都在手机里完成。</p>
+      <dl class="pack-facts"><div><dt>版本</dt><dd>1.23.0 (59)</dd></div><div><dt>发布</dt><dd>2026-12-22</dd></div><div><dt>大小</dt><dd>12.2 MB</dd></div><div><dt>系统</dt><dd>Android 10+</dd></div></dl>
+      <a class="pack-get" href="https://raw.githubusercontent.com/Kiwi9487/paperfold-updates/main/Paperfold-v1.23.0-48ccc869.apk" download data-started="下载已开始"><span>下载 Android APK</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a>
+      <p class="pack-foot">第一次安装时，手机可能会问要不要允许「安装未知应用」。打开开关，再返回安装就行。</p>
+      <details class="sum"><summary>文件名与 SHA-256</summary><div class="sum-row"><span>文件</span><code>Paperfold-v1.23.0-48ccc869.apk</code></div>
+      <div class="sum-row"><span>SHA-256</span><code>48ccc86922642decfe93b53b2c24596f0ccf93b73316fcde8a93436449fad6e4</code><button class="copy" type="button" data-copy="48ccc86922642decfe93b53b2c24596f0ccf93b73316fcde8a93436449fad6e4" data-done="已复制" aria-label="复制 SHA-256">复制</button></div></details>
     </article>
-      <article class="download-card download-card--pc reveal" id="windows">
-      <div class="download-card-top">
-        <span class="download-label">Windows 桌面程序</span>
-        <span class="download-card-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5H15V14H3.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7 19H12.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.75 14V19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M18.5 9H21V19.5H18.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.75 17.5H19.75" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-      </div>
-      <h3>Paperfold PC</h3>
-      <p class="download-card-note">独立的 Windows 桌面程序：常驻任务栏右下角、随 Windows 启动；在 Paperfold PC 状态页完成配对、共享文件夹与收件箱设置。</p>
-      <div class="download-facts"><div class="download-fact"><span>版本</span><strong>1.0.2</strong></div><div class="download-fact"><span>发布</span><strong>2026-12-16</strong></div><div class="download-fact"><span>大小</span><strong>23.8 MB</strong></div><div class="download-fact"><span>系统</span><strong>Windows 10 / 11 · x64</strong></div></div>
-      <a class="btn btn--light" href="https://raw.githubusercontent.com/Kiwi9487/paperfold-updates/main/Paperfold-PC-Setup-1.0.2.exe" download data-started="下载已开始">下载 Paperfold PC 安装包<span class="btn-icon"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8 11.5L12 15.5L16 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5 19.5H19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></a>
-      <div class="download-card-after"><p class="download-card-foot">Paperfold PC 启动时会检查更新；运行安装包时，Windows 可能提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可继续。</p></div>
-      <details class="download-verify"><summary>文件名与 SHA-256</summary><div class="download-file"><span>文件</span><code>Paperfold-PC-Setup-1.0.2.exe</code></div>
-      <div class="download-hash"><span>SHA-256</span><code>fcf57dfab4d5d69d97cf9b1b6861f612de02c082a0513b1a6e84b84924cb981b</code><button class="download-copy" type="button" data-copy="fcf57dfab4d5d69d97cf9b1b6861f612de02c082a0513b1a6e84b84924cb981b" data-done="已复制" aria-label="复制 SHA-256">复制</button></div></details>
+    <article class="pack pack--pc" id="windows">
+      <h2>Paperfold PC</h2>
+      <p class="pack-note">可选。让手机和电脑在同一个 <span class="nowrap">Wi-Fi</span> 里直接互传文件。</p>
+      <dl class="pack-facts"><div><dt>版本</dt><dd>1.0.2</dd></div><div><dt>发布</dt><dd>2026-12-16</dd></div><div><dt>大小</dt><dd>23.8 MB</dd></div><div><dt>系统</dt><dd>Windows 10 / 11 · x64</dd></div></dl>
+      <a class="pack-get" href="https://raw.githubusercontent.com/Kiwi9487/paperfold-updates/main/Paperfold-PC-Setup-1.0.2.exe" download data-started="下载已开始"><span>下载 Paperfold PC 安装包</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a>
+      <p class="pack-foot">运行安装包时，Windows 可能提示「Windows 已保护你的电脑」。点「更多信息」，再点「仍要运行」。</p>
+      <details class="sum"><summary>文件名与 SHA-256</summary><div class="sum-row"><span>文件</span><code>Paperfold-PC-Setup-1.0.2.exe</code></div>
+      <div class="sum-row"><span>SHA-256</span><code>fcf57dfab4d5d69d97cf9b1b6861f612de02c082a0513b1a6e84b84924cb981b</code><button class="copy" type="button" data-copy="fcf57dfab4d5d69d97cf9b1b6861f612de02c082a0513b1a6e84b84924cb981b" data-done="已复制" aria-label="复制 SHA-256">复制</button></div></details>
     </article>
-    </div>
-        <aside class="download-ebooks reveal" aria-labelledby="download-ebooks-title">
-      <div class="download-ebooks-copy">
-        <p class="eyebrow">装帧工坊 · EPUB ↔ PDF</p>
-        <h3 id="download-ebooks-title">一本书，两种装帧。</h3>
-        <p>装订成带书签与页码的纸书，或重排成能调字号、能搜索的电子书；带密码的 PDF 也可先解锁。两个方向都在本机完成。</p>
-        <a class="download-ebooks-link" href="../#ebooks">走进装帧工坊 <svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-      </div>
-      <div class="download-ebooks-side">
-        <div class="download-ebooks-visual" aria-hidden="true">
-          <span class="dl-bind-stitch"></span>
-          <div class="dl-bind-book"><strong>纸页之间</strong><span>纸间出版 · 第一卷</span></div>
-          <div class="dl-bind-paper"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="download-ebooks-paths"><div class="download-ebooks-path"><strong>EPUB → PDF</strong><p>封面、目录、页眉、页码与 TeX / MathML 数学公式（公式自动折行，行内也换行），装订成纸书。</p></div><div class="download-ebooks-path"><strong>PDF → EPUB</strong><p>文字重排、字号可调、全文搜索；扫描页可保留原页。</p></div></div>
-      </div>
-    </aside>
-<aside class="download-early reveal" role="note">
-      <span class="download-early-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L18.5 6.3V11.5C18.5 15.6 16 18.4 12 20.2C8 18.4 5.5 15.6 5.5 11.5V6.3Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 11.8L11.3 13.9L15 9.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-      <div>
-        <h3>这是 Early access，不是正式版。</h3>
-        <p>请先备份重要文件，并只处理即使重做也不可惜的文件。遇到问题时，可在纸间的「设置 → 导出诊断」生成一份只保存在本机的报告，再由你决定是否发给开发者。</p>
-      </div>
-    </aside>
-  </div>
 </section>
-<section class="section download-notes" aria-labelledby="download-notes-title">
+
+<section class="early"><div class="wrap"><h2>还在测试，<br>请先备份。</h2><p>重要的文件先留一份备份。遇到问题，可以在「设置 → 导出诊断」里生成一份报告。它只存在手机里，要不要发给开发者由你决定。</p></div></section>
+
+<section class="guide" aria-labelledby="guide-title">
   <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">从下载到第一次互传</p>
-      <h2 id="download-notes-title">装好，连上，开始用。</h2>
-    </header>
-    <div class="download-guide-grid">
-      <ol class="download-steps reveal"><li class="download-step"><span class="download-step-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8 11.5L12 15.5L16 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5 19.5H19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><h3>先装好两端</h3><p>在手机安装 Android APK；在 Windows 上运行 Paperfold PC 安装包。运行安装包时，Windows 可能提示「Windows 已保护你的电脑」，点「更多信息 → 仍要运行」即可继续。</p></div></li><li class="download-step"><span class="download-step-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L18.5 6.3V11.5C18.5 15.6 16 18.4 12 20.2C8 18.4 5.5 15.6 5.5 11.5V6.3Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 11.8L11.3 13.9L15 9.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><h3>允许 Windows 防火墙访问</h3><p>首次启动 Paperfold PC 时，如果 Windows 防火墙询问，请允许 Paperfold PC（在防火墙里可能显示为 Node.js JavaScript Runtime）在「专用网络」通信。若当时点了取消，可在 Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙 中重新允许。手机和电脑要连接同一个 <span class="nowrap">Wi-Fi</span>。</p></div></li><li class="download-step"><span class="download-step-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5H15V14H3.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7 19H12.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.75 14V19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M18.5 9H21V19.5H18.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.75 17.5H19.75" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><h3>读取配对码</h3><p>双击任务栏右下角的 Paperfold PC 图标（可能在 ^ 里），打开 Paperfold PC 状态页（http://127.0.0.1:8787/），找到 6 位配对码。配对码和设置只在这台电脑上显示。</p></div></li><li class="download-step"><span class="download-step-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5V19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 7.5L8 5L10.5 7.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M16 19V5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 16.5L16 19L18.5 16.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><h3>配对一次，开始互传</h3><p>在手机上打开纸间，进入「电脑」页，输入 6 位配对码。配对后：在手机上选择文件「发送到电脑」，文件会进入收件箱；在电脑文件列表里选择文件，可「保存到手机」。</p></div></li><li class="download-step"><span class="download-step-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 15a7.5 7.5 0 1 1-1.77-7.8L19.5 8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.5 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><h3>以后和更新</h3><p>配对一次后，下次会自动重连。卸载后重新安装或换一台电脑后，纸间会提示输入新的配对码。纸间在「设置 → 应用更新」检查更新；Paperfold PC 启动时也会检查更新，发现新版时，任务栏右下角图标的右键菜单会变成「下载新版本」，点击后打开官网下载页。</p></div></li></ol>
-      <div class="download-side"><article class="download-side-card reveal"><span class="download-side-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L15.3 5L18.2 7.2L18.8 10.5V13.5L17.2 16.7L14.2 19L12 20.2L9.8 19L6.8 16.7L5.2 13.5V10.5L5.8 7.2L8.7 5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8.5 12.1L11 14.6L15.6 9.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>校验下载文件</h3><p>下载后可以核对页面上显示的 <span class="nowrap">SHA-256</span>；哈希一致后再安装。Windows 可以用 PowerShell 计算文件哈希：</p><div class="download-commands"><div class="download-command"><span>Paperfold PC 安装包</span><code>Get-FileHash -Algorithm SHA256 .\Paperfold-PC-Setup-*.exe</code></div><div class="download-command"><span>Android APK</span><code>Get-FileHash -Algorithm SHA256 .\Paperfold-v*.apk</code></div></div></article><article class="download-side-card reveal"><span class="download-side-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 15a7.5 7.5 0 1 1-1.77-7.8L19.5 8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.5 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>更新怎么工作</h3><p>纸间在「设置 → 应用更新」检查新版本；更新会校验 <span class="nowrap">SHA-256</span>、包名与签名。Paperfold PC 启动时会检查更新；发现新版时，任务栏右下角图标的右键菜单会变成「下载新版本」，点击后打开官网下载页。更新通道保持公开。</p></article><article class="download-side-card download-side-card--sage reveal"><span class="download-side-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L18.5 6.3V11.5C18.5 15.6 16 18.4 12 20.2C8 18.4 5.5 15.6 5.5 11.5V6.3Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 11.8L11.3 13.9L15 9.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>仍然只在本机。</h3><p>转换与预览在手机上完成；与 Paperfold PC 的互传只在同一 <span class="nowrap">Wi-Fi</span> 的局域网内进行。没有账号、广告或自动统计；导出诊断只有你手动分享时才会离开设备。</p></article></div>
+    <h2 id="guide-title">装好，连上，<br>开始用。</h2>
+    <ol><li><h3>先装好两端</h3><p>在手机上安装 APK，在电脑上运行 Paperfold PC 安装包。只用手机的话，装好就可以开始了，不用看后面几步。</p></li><li><h3>允许防火墙访问</h3><p>第一次启动时，如果 Windows 防火墙询问，请允许 Paperfold PC 在「专用网络」通信（名称可能显示为 Node.js JavaScript Runtime）。当时点了取消，可以到「Windows 安全中心 → 防火墙和网络保护 → 允许应用通过防火墙」里重新打开。</p></li><li><h3>找到配对码</h3><p>双击任务栏右下角的 Paperfold PC 图标（可能收在 ^ 里），状态页上有 6 位配对码。它只在这台电脑上显示。</p></li><li><h3>在手机上输入一次</h3><p>打开纸间的「电脑」页，输入 6 位配对码。手机和电脑要连着同一个 <span class="nowrap">Wi-Fi</span>。之后就能互相发送文件，下次会自动连上。</p></li></ol>
+    <div class="guide-more">
+      <div><h3>核对安装包</h3><p>下载后可以在 PowerShell 里算一下 <span class="nowrap">SHA-256</span>，和上面显示的一致再安装。</p><code>Get-FileHash -Algorithm SHA256 .\Paperfold*</code></div>
+      <div><h3>以后怎么更新</h3><p>手机在「设置 → 应用更新」里检查，更新前会核对 <span class="nowrap">SHA-256</span>、包名和签名。Paperfold PC 启动时自己检查，有新版时，右键菜单里会出现「下载新版本」。</p></div>
     </div>
   </div>
 </section>
-<section class="section faq download-faq" id="faq" aria-labelledby="faq-title">
-  <div class="wrap faq-wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">常见问题</p>
-      <h2 id="faq-title">下载前可能想确认的事。</h2>
-    </header>
-    <div class="faq-list reveal"><details class="faq-item"><summary><span>安装包为什么没有签名？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>这是 Early access 的 Paperfold PC 安装包。在购买代码签名证书前，Windows 的安全提示（SmartScreen）可能出现；请只从本页或官方 GitHub 仓库下载，并核对页面上的 <span class="nowrap">SHA-256</span>。</p></div></details><details class="faq-item"><summary><span>安装 Android APK 时提示“禁止安装未知来源应用”怎么办？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>按系统提示允许当前使用的浏览器或文件管理器安装应用，然后返回继续。安装完成后，可以在系统设置里关闭这项权限。APK 请只从本页下载，并核对 <span class="nowrap">SHA-256</span>。</p></div></details><details class="faq-item"><summary><span>更新会丢失数据吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>纸间的应用内更新，以及直接运行 Paperfold PC 新安装包升级（不用先卸载），都会保留你的设置、配对与已有文件。卸载纸间会移除应用、设置和作品列表（已导出到相册或下载目录的文件会保留）；卸载 Paperfold PC 会移除程序与本机配置（共享文件夹和收件箱中的文件会保留）。</p></div></details><details class="faq-item"><summary><span>需要一直开着 Paperfold PC 吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>只有使用手机与 Paperfold PC 的互传时才需要。默认共享文件夹是「文档\Paperfold」，收件箱是「文档\Paperfold\Inbox」，可在 Paperfold PC 状态页更改。Paperfold PC 会随 Windows 启动并常驻任务栏右下角；可在 Windows「设置 → 应用 → 启动」中关闭自启。手动启动 Paperfold PC 时会打开状态页；任务栏右下角的图标可能收在 ^ 里，点击 ^ 展开。</p></div></details><details class="faq-item"><summary><span>哪些系统可以使用？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Android 10 及以上；Paperfold PC 面向 Windows 10 / 11 x64。iPhone 版暂未提供。</p></div></details><details class="faq-item"><summary><span>手机找不到 Paperfold PC 怎么办？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>先确认手机和 Paperfold PC 在同一个 <span class="nowrap">Wi-Fi</span>，且 Paperfold PC 正在运行。首次启动 Paperfold PC 时，Windows 防火墙要允许 Paperfold PC（在防火墙里可能显示为 Node.js JavaScript Runtime）在专用网络通信。仍找不到时，在纸间的「电脑」页点「手动输入地址」，填入 Paperfold PC 状态页上显示的地址（例如 192.168.1.8:8787）。</p></div></details><details class="faq-item"><summary><span>卸载后重新安装或换电脑后需要重新配对吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>需要。卸载后重新安装 Paperfold PC 或换一台电脑后，配对码会更新；纸间会提示输入新的 6 位配对码，不需要清空应用数据。直接运行新安装包升级（不用先卸载）会保留配对。如果仍停在连接失败，请先把纸间更新到最新版本。</p></div></details><details class="faq-item"><summary><span>怎么卸载 Paperfold PC？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>打开 Paperfold PC 状态页 →「更新与卸载」→「卸载 Paperfold PC」（或点页脚「卸载 Paperfold PC」），再按页面上的按钮打开 Windows 设置；也可以直接到 Windows「设置 → 应用」找到 Paperfold PC 并卸载（Windows 10 为「应用和功能」，Windows 11 为「已安装的应用」）。卸载会移除程序与本机设置（包括配对记录和运行记录），不会删除共享文件夹和收件箱里的文件。</p></div></details><details class="faq-item"><summary><span>卸载纸间会删除什么？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>卸载纸间会移除应用、设置与作品列表（含回收站记录）；已经导出到相册或下载目录的图片和 PDF 仍会留在手机里。与 Paperfold PC 的配对也会清除，重新安装后需要重新配对（Paperfold PC 的配对码不变）。如果这些导出文件对你有用，卸载前请确认它们已经保存在手机中。</p></div></details></div>
-  </div>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid"><h2 id="faq-title">下载前，<br>再确认一下。</h2><div class="faq-list"><details class="faq-item"><summary><span>安装包为什么没有签名？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>这是 Early access 的 Paperfold PC 安装包。在购买代码签名证书前，Windows 的安全提示（SmartScreen）可能出现；请只从本页或官方 GitHub 仓库下载，并核对页面上的 <span class="nowrap">SHA-256</span>。</p></div></details><details class="faq-item"><summary><span>安装 Android APK 时提示“禁止安装未知来源应用”怎么办？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>按系统提示允许当前使用的浏览器或文件管理器安装应用，然后返回继续。安装完成后，可以在系统设置里关闭这项权限。APK 请只从本页下载，并核对 <span class="nowrap">SHA-256</span>。</p></div></details><details class="faq-item"><summary><span>更新会丢失数据吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>纸间的应用内更新，以及直接运行 Paperfold PC 新安装包升级（不用先卸载），都会保留你的设置、配对与已有文件。卸载纸间会移除应用、设置和作品列表（已导出到相册或下载目录的文件会保留）；卸载 Paperfold PC 会移除程序与本机配置（共享文件夹和收件箱中的文件会保留）。</p></div></details><details class="faq-item"><summary><span>需要一直开着 Paperfold PC 吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>只有使用手机与 Paperfold PC 的互传时才需要。默认共享文件夹是「文档\Paperfold」，收件箱是「文档\Paperfold\Inbox」，可在 Paperfold PC 状态页更改。Paperfold PC 会随 Windows 启动并常驻任务栏右下角；可在 Windows「设置 → 应用 → 启动」中关闭自启。手动启动 Paperfold PC 时会打开状态页；任务栏右下角的图标可能收在 ^ 里，点击 ^ 展开。</p></div></details><details class="faq-item"><summary><span>哪些系统可以使用？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Android 10 及以上；Paperfold PC 面向 Windows 10 / 11 x64。iPhone 版暂未提供。</p></div></details><details class="faq-item"><summary><span>手机找不到 Paperfold PC 怎么办？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>先确认手机和 Paperfold PC 在同一个 <span class="nowrap">Wi-Fi</span>，且 Paperfold PC 正在运行。首次启动 Paperfold PC 时，Windows 防火墙要允许 Paperfold PC（在防火墙里可能显示为 Node.js JavaScript Runtime）在专用网络通信。仍找不到时，在纸间的「电脑」页点「手动输入地址」，填入 Paperfold PC 状态页上显示的地址（例如 192.168.1.8:8787）。</p></div></details><details class="faq-item"><summary><span>卸载后重新安装或换电脑后需要重新配对吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>需要。卸载后重新安装 Paperfold PC 或换一台电脑后，配对码会更新；纸间会提示输入新的 6 位配对码，不需要清空应用数据。直接运行新安装包升级（不用先卸载）会保留配对。如果仍停在连接失败，请先把纸间更新到最新版本。</p></div></details><details class="faq-item"><summary><span>怎么卸载 Paperfold PC？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>打开 Paperfold PC 状态页 →「更新与卸载」→「卸载 Paperfold PC」（或点页脚「卸载 Paperfold PC」），再按页面上的按钮打开 Windows 设置；也可以直接到 Windows「设置 → 应用」找到 Paperfold PC 并卸载（Windows 10 为「应用和功能」，Windows 11 为「已安装的应用」）。卸载会移除程序与本机设置（包括配对记录和运行记录），不会删除共享文件夹和收件箱里的文件。</p></div></details><details class="faq-item"><summary><span>卸载纸间会删除什么？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>卸载纸间会移除应用、设置与作品列表（含回收站记录）；已经导出到相册或下载目录的图片和 PDF 仍会留在手机里。与 Paperfold PC 的配对也会清除，重新安装后需要重新配对（Paperfold PC 的配对码不变）。如果这些导出文件对你有用，卸载前请确认它们已经保存在手机中。</p></div></details></div></div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand brand--footer" href="../" aria-label="纸间 Paperfold">
-        <img class="brand-mark" src="../assets/icon.png" width="40" height="40" alt="">
-        <span class="brand-copy"><span class="brand-name">纸间</span><span class="brand-sub">PAPERFOLD</span></span>
-      </a>
-      <p>一款本地优先的 PDF、图片与电子书工具，正在公开 Early access 中。</p>
-      <span class="status-pill status-pill--footer"><span class="status-dot" aria-hidden="true"></span>纸间 Paperfold · Early access · Android + Paperfold PC</span>
-    </div>
-    <div class="footer-col"><span class="footer-label">探索</span><a href="../#product">功能</a><a href="../#ebooks">电子书</a><a href="../#privacy">本地优先</a><a href="../#pc">Paperfold PC</a><a href="../#faq">常见问题</a></div>
-    <div class="footer-col"><span class="footer-label">项目</span>
-      <a href="https://github.com/Kiwi9487/paperfold">GitHub</a>
-      <a href="https://github.com/Kiwi9487/paperfold/issues">问题反馈</a>
-      <a href="./">下载</a>
-      <a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">许可证</a>
-    </div>
-    <div class="footer-col"><span class="footer-label">语言</span><a href="./" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="../en/download/" hreflang="en-GB" lang="en-GB">English</a><a href="../es/download/" hreflang="es" lang="es">Español</a>
-      <a class="back-top" href="#top">回到顶部 <svg class="glyph glyph--small glyph--up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9L12 15.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-    </div>
-  </div>
-  <div class="wrap footer-bottom"><span>© 2026 Wenzhe Qiu。保留所有权利。尚未开源。</span><span class="footer-made">纸页之间，一切自然流动。</span></div>
+<footer class="foot">
+  <div class="wrap"><p class="foot-line">纸页之间，一切自然流动。</p>
+    <nav aria-label="页脚"><a href="../#tools">功能</a><a href="../#ebooks">电子书</a><a href="../#pc">电脑互传</a><a href="../#privacy">隐私</a><a href="../#faq">常见问题</a><a href="./" aria-current="page">下载</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">问题反馈</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">许可证</a></nav>
+    <p class="foot-legal"><span>© 2026 Wenzhe Qiu。保留所有权利。尚未开源。</span><a href="#top">回到顶部</a></p></div>
 </footer>
-<script src="../motion.js?v=20261222a" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
+<script src="../home.js?v=1" defer></script>
+<script src="../download.js?v=1" defer></script>
 </body>
 </html>

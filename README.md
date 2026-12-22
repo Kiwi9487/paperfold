@@ -21,7 +21,7 @@
 ## 先看整体
 
 <p align="center">
-  <img src="docs/assets/overview-zh.jpg" alt="纸间：作品、压缩文件与加密 PDF 的界面一览" width="92%">
+  <img src="docs/assets/overview-zh.jpg" alt="手机上的纸间和电脑上的 Paperfold PC，三张纸刚从手机传到电脑" width="92%">
 </p>
 
 ## 开始使用

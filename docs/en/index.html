@@ -17,11 +17,10 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" href="../assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.css?v=20261222a">
+  <link rel="stylesheet" href="../home.css?v=1">
   <script>
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      document.documentElement.classList.add("has-motion");
-    }
+    // The pinned desk needs WebGL2; without it the page reads as plain sections.
+    try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
   </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paperfold">
@@ -33,7 +32,7 @@
   <meta property="og:image" content="https://kiwi9487.github.io/paperfold/assets/og-en.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Between pages, everything flows.">
+  <meta property="og:image:alt" content="Loose pages, back in hand.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Paperfold — A local-first PDF, photo &amp; e-book toolkit for Android and Paperfold PC">
   <meta name="twitter:description" content="Paperfold is a local-first PDF, photo and e-book toolkit: the Paperfold Android app and Paperfold PC for Windows. PDF to JPG, JPG to PDF (with an optional open password), EPUB ↔ PDF (with TeX/MathML formula typesetting, automatic line breaking and inline wrapping), compress files, password-protected PDFs, Works and local network transfer. Public early access is open.">
@@ -41,380 +40,138 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://kiwi9487.github.io/paperfold/en/#website","url":"https://kiwi9487.github.io/paperfold/en/","name":"Paperfold","description":"Paperfold is a local-first PDF, photo and e-book toolkit: the Paperfold Android app and Paperfold PC for Windows. PDF to JPG, JPG to PDF (with an optional open password), EPUB ↔ PDF (with TeX/MathML formula typesetting, automatic line breaking and inline wrapping), compress files, password-protected PDFs, Works and local network transfer. Public early access is open.","inLanguage":"en-GB","publisher":{"@type":"Organization","name":"Paperfold","logo":{"@type":"ImageObject","url":"https://kiwi9487.github.io/paperfold/assets/icon-512.png"}}},{"@type":"SoftwareApplication","@id":"https://kiwi9487.github.io/paperfold/en/#app","name":"Paperfold","alternateName":"纸间","url":"https://kiwi9487.github.io/paperfold/en/","description":"Paperfold is a local-first PDF, photo and e-book toolkit: the Paperfold Android app and Paperfold PC for Windows. PDF to JPG, JPG to PDF (with an optional open password), EPUB ↔ PDF (with TeX/MathML formula typesetting, automatic line breaking and inline wrapping), compress files, password-protected PDFs, Works and local network transfer. Public early access is open.","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 10+; Paperfold PC: Windows 10/11 x64","inLanguage":"en-GB","image":"https://kiwi9487.github.io/paperfold/assets/og-en.png","screenshot":["https://kiwi9487.github.io/paperfold/assets/screens/en/home-light.webp","https://kiwi9487.github.io/paperfold/assets/screens/en/works.webp","https://kiwi9487.github.io/paperfold/assets/screens/en/compress.webp","https://kiwi9487.github.io/paperfold/assets/screens/en/ebook.webp","https://kiwi9487.github.io/paperfold/assets/screens/en/password.webp"],"author":{"@type":"Person","name":"Wenzhe Qiu"}},{"@type":"FAQPage","@id":"https://kiwi9487.github.io/paperfold/en/#faq","mainEntity":[{"@type":"Question","name":"How are formulas in an EPUB typeset?","acceptedAnswer":{"@type":"Answer","text":"EPUB → PDF typesets TeX and MathML formulas offline: matrices, cases, aligned derivations, integrals, sums, equation numbers and \\eqref references follow TeX rules, and a display formula never splits across pages. A reference to a formula in another chapter shows that formula’s number and takes you to its chapter; such books are numbered by chapter, so the formulas in Chapter 3 read (3.1), (3.2). A single-line formula far wider than the measure breaks automatically at top-level relations and operators (parentheses and matrices stay whole); formulas only slightly too wide still scale down, and author-written multi-line displays are left as written. Inline formulas wider than half a line are split at top-level operators so they wrap naturally, while short formulas, formulas with references/numbers and formulas containing environments stay whole. Body text and formulas take part in pagination, short lead-ins move with their formula, body text stays searchable and copyable, and every formula carries an invisible TeX-source layer. Inline pieces do not break inside parentheses, matrices or \\text; fixed-layout books are left as they are."}},{"@type":"Question","name":"Does deleting a work delete my original file?","acceptedAnswer":{"@type":"Answer","text":"No. Deleting only moves the PDF, EPUB or images generated by Paperfold from Downloads/gallery into Paperfold’s Trash; the PDF, EPUB or photos you picked are never touched. You can restore within 30 days and the files return to their original folder and file names; permanent delete or Empty trash removes the generated files from your phone."}},{"@type":"Question","name":"Can Paperfold add a password to my PDF?","acceptedAnswer":{"@type":"Answer","text":"Yes — in JPG → PDF. While binding photos, open Page settings, switch on “Open password (optional)” at the bottom, and enter and confirm a 4–32 character password. It only locks opening; once unlocked, printing, copying and editing stay allowed. Your photos are untouched, the PDF is saved to Downloads/Paperfold with “(locked)” in its name, and the password is used on your phone only — never uploaded or saved, and it cannot be recovered if forgotten."}},{"@type":"Question","name":"Will the layout survive an EPUB ↔ PDF conversion?","acceptedAnswer":{"@type":"Answer","text":"EPUB → PDF keeps the cover, contents, chapters and footnotes; contents become bookmarks, with running heads and page numbers on every page, and A5, A4 or Letter with three margin choices. PDF → EPUB prefers reflowed, resizable, searchable text; scans and complex layouts can keep their original pages at around 150 DPI. Fixed layouts and Chinese typesetting are handled with care."}},{"@type":"Question","name":"Can I convert DRM-protected EPUBs or password-protected PDFs?","acceptedAnswer":{"@type":"Answer","text":"DRM-protected EPUBs explain why they can’t be converted; nothing is forced. A password-protected PDF asks for its password when you pick it in PDF → JPG, Compress or PDF → EPUB; it unlocks on your phone and the password is never uploaded, saved, or written into queue drafts. To add an open password to a new PDF, use the optional open password in JPG → PDF."}},{"@type":"Question","name":"What is Paperfold?","acceptedAnswer":{"@type":"Answer","text":"Paperfold is a local-first PDF, photo and e-book toolkit: the Paperfold Android app and Paperfold PC for Windows, with PDF to JPG, JPG to PDF (with an optional open password), EPUB ↔ PDF, compressing files, password-protected PDFs, Works and optional Paperfold PC transfer."}},{"@type":"Question","name":"Can I download it now?","acceptedAnswer":{"@type":"Answer","text":"Yes. The download page has the Paperfold Android app and Paperfold PC. After that, updates arrive inside the app, and your settings and Works are kept."}},{"@type":"Question","name":"Will my PDFs, photos or e-books be uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Conversion, compression, preview and export happen on the phone. The Android app contacts the update source only when you check for updates. Paperfold PC transfer is an optional same Wi-Fi local-network connection that you start and pair yourself."}},{"@type":"Question","name":"Is there an iPhone version?","acceptedAnswer":{"@type":"Answer","text":"Not currently. Paperfold is for Android 10 and above. There are no iOS or web-app plans right now."}},{"@type":"Question","name":"Which languages are supported?","acceptedAnswer":{"@type":"Answer","text":"Chinese, English (UK) and Español. You can switch inside the app; the website is available in all three."}},{"@type":"Question","name":"How do I connect to Paperfold PC?","acceptedAnswer":{"@type":"Answer","text":"Install and open Paperfold PC on Windows 10 / 11 x64 (the status page opens after install; later, double-click the Paperfold PC icon in the bottom-right corner of the taskbar — it may be under ^ — or right-click it and choose “Open Paperfold PC status page”), then put your phone on the same Wi-Fi. Open Paperfold → PC tab and enter the 6-digit pairing code shown on the Paperfold PC status page. Pair once and the phone reconnects automatically. Every local PDF and photo feature works without Paperfold PC."}},{"@type":"Question","name":"Do you collect usage data?","acceptedAnswer":{"@type":"Answer","text":"Not automatically, and there are no analytics or crash-reporting tools. “Export diagnostics” in Settings creates a report on the device and you choose whether to share it; file names and paths are omitted unless you turn them on."}}]}]}</script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="../" aria-label="Paperfold">
-      <img class="brand-mark" src="../assets/icon.png" width="40" height="40" alt="">
-      <span class="brand-copy"><span class="brand-name">Paperfold</span><span class="brand-sub">BETWEEN PAGES</span></span>
-    </a>
-    <nav class="desktop-nav" aria-label="Primary"><a href="#product">Features</a><a href="#ebooks">E-books</a><a href="#privacy">Local-first</a><a href="#pc">Paperfold PC</a><a href="#faq">FAQ</a></nav>
-    <div class="header-actions">
-      <nav class="lang-links lang-links--desktop" aria-label="Language"><a href="../" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="./" hreflang="en-GB" lang="en-GB" aria-current="true">English</a><a href="../es/" hreflang="es" lang="es">Español</a></nav>
-      <a class="header-download" href="download/" target="_blank" rel="noopener">Download <svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8 11.5L12 15.5L16 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5 19.5H19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-      <a class="header-github" href="https://github.com/Kiwi9487/paperfold">GitHub <svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5H19V10" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19 5L11.5 12.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 7H6.5C5.7 7 5 7.7 5 8.5V17.5C5 18.3 5.7 19 6.5 19H15.5C16.3 19 17 18.3 17 17.5V15" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-      <details class="mobile-menu">
-        <summary aria-label="Open navigation menu"><span class="menu-lines" aria-hidden="true"></span><span>Menu</span></summary>
-        <div class="mobile-panel">
-          <nav class="mobile-links" aria-label="Primary"><a href="#product">Features</a><a href="#ebooks">E-books</a><a href="#privacy">Local-first</a><a href="#pc">Paperfold PC</a><a href="#faq">FAQ</a><a href="download/" target="_blank" rel="noopener">Download</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a></nav>
-          <nav class="lang-links lang-links--mobile" aria-label="Language"><a href="../" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="./" hreflang="en-GB" lang="en-GB" aria-current="true">English</a><a href="../es/" hreflang="es" lang="es">Español</a></nav>
-        </div>
-      </details>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar" id="top">
+  <a class="logo" href="./" aria-label="Paperfold"><img src="../assets/icon.png" width="38" height="38" alt=""><b>Paperfold</b></a>
+  <div class="slip"><nav class="bar-nav" aria-label="Main"><a href="#tools">Tools</a><a href="#ebooks">E-books</a><a href="#pc">Phone and PC</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav>
+  <nav class="bar-lang" aria-label="Language"><a href="../" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="./" hreflang="en-GB" lang="en-GB" aria-current="true">English</a><a href="../es/" hreflang="es" lang="es">Español</a></nav>
+  <a class="bar-get" href="download/" target="_blank" rel="noopener">Download</a>
+  <details class="menu"><summary>Menu</summary><div><nav aria-label="Main"><a href="#tools">Tools</a><a href="#ebooks">E-books</a><a href="#pc">Phone and PC</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav><nav class="menu-lang" aria-label="Language"><a href="../" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="./" hreflang="en-GB" lang="en-GB" aria-current="true">English</a><a href="../es/" hreflang="es" lang="es">Español</a></nav></div></details></div>
 </header>
 <main id="main">
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-ornament hero-ornament--one" aria-hidden="true"></div>
-  <div class="hero-ornament hero-ornament--two" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">PDF, PHOTO &amp; E-BOOK TOOLS · ANDROID</p>
-      <h1 id="hero-title">Between pages,<br><em>everything flows.</em></h1>
-      <p class="hero-lead">Turn PDFs into images and photos into a PDF (with an optional open password), convert between EPUB and PDF, compress files and open password-protected PDFs — all on your Android phone, nothing uploaded.</p>
-      <div class="hero-actions">
-        <a class="btn btn--primary" href="download/#android" target="_blank" rel="noopener">Download for Android<span class="btn-icon"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></a>
-        <a class="text-link" href="#product">See what it does <svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
+<section class="desk" data-desk data-sheets="../assets/sheets/en" data-screens="../assets/screens/en" aria-labelledby="hero-title">
+  <div class="desk-pin">
+    <canvas aria-hidden="true"></canvas>
+    <div class="beats">
+      <div class="beat beat--hero" data-beat="0">
+        <h1 id="hero-title">Loose pages,<br>back in hand.</h1>
+        <p>Put PDFs, photos and e-books in order, right on your phone. Nothing is uploaded and there is no account to make.</p>
+        <div class="get"><a class="btn" href="download/#android" target="_blank" rel="noopener">Get it for Android<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a><a class="link" href="download/#windows" target="_blank" rel="noopener">For Windows</a></div>
+        <p class="fine">Open beta, for Android 10 and later</p>
       </div>
-      <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Early access · Android 10 and later</p>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-stage">
-        <div class="hero-halo" aria-hidden="true"></div>
-        <div class="hero-ring hero-ring--outer" aria-hidden="true"></div>
-        <div class="hero-ring hero-ring--inner" aria-hidden="true"></div>
-        <div class="device device--back">
-          <img src="../assets/screens/en/works-select.webp" alt="Works in multi-select mode" width="960" height="1981" loading="lazy" decoding="async">
-        </div>
-        <div class="device device--front device--hero">
-          <img src="../assets/screens/en/home-light.webp" alt="Paperfold home in the light theme" width="960" height="1981" fetchpriority="high" decoding="async">
-        </div>
-        <div class="hero-plaque">
-          <span class="plaque-mark"><img src="../assets/icon.png" width="28" height="28" alt=""></span>
-          <span><strong>Paperfold</strong><small>BETWEEN PAGES</small></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="proof-strip" aria-label="Product principles"><div class="wrap proof-grid"><div class="proof-item reveal"><span class="proof-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L18.5 6.3V11.5C18.5 15.6 16 18.4 12 20.2C8 18.4 5.5 15.6 5.5 11.5V6.3Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 11.8L11.3 13.9L15 9.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><strong>On-device by default</strong><p>Conversion, preview and export stay on your phone.</p></div></div><div class="proof-item reveal"><span class="proof-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L15.3 5L18.2 7.2L18.8 10.5V13.5L17.2 16.7L14.2 19L12 20.2L9.8 19L6.8 16.7L5.2 13.5V10.5L5.8 7.2L8.7 5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8.5 12.1L11 14.6L15.6 9.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><strong>No accounts. No ads.</strong><p>No sign-up, no advertising, no tracking.</p></div></div><div class="proof-item reveal"><span class="proof-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 15a7.5 7.5 0 1 1-1.77-7.8L19.5 8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.5 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><strong>Work keeps going</strong><p>Background jobs continue after progress is minimised; queue drafts can recover.</p></div></div><div class="proof-item reveal"><span class="proof-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H6.5C5.4 19.5 4.5 18.6 4.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17L9.3 13.2L12 15.9L14.2 13.7L18.5 17" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 8.2a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8Z" fill="currentColor"/></svg></span><div><strong>Up to 300 DPI</strong><p>Sharp page images, always in order.</p></div></div></div></section>
-<section id="product" class="section product" aria-labelledby="product-title">
-  <div class="wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">Product tour</p>
-      <h2 id="product-title">A place for<br>every page.</h2>
-      <p class="section-lead">Convert, compress, move between EPUB and PDF, open protected PDFs, add an open password while binding photos — and keep everything you have made in one place.</p>
-    </header>
-    <div class="feature-grid feature-grid--core"><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span><h3>PDF → JPG</h3><p>Export high-quality images page by page, preserving the original order; choose pages and quality.</p></article><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H6.5C5.4 19.5 4.5 18.6 4.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17L9.3 13.2L12 15.9L14.2 13.7L18.5 17" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 8.2a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8Z" fill="currentColor"/></svg></span><h3>JPG → PDF</h3><p>Combine photos into one PDF; adjust order, paper size, orientation and margins — and optionally add an open password in Page settings.</p></article><article class="feature reveal"><span class="feature-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7.2 8.5H9.4M7.2 11.1H9.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>EPUB ↔ PDF</h3><p>Bind an e-book into a PDF, or reflow a PDF into a searchable e-book — contents as bookmarks, and scans can keep their pages.</p><a class="feature-link" href="#ebooks">Enter the Bindery <svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a></article></div>
-    <div class="tour-grid">
-      <article class="tour-card tour-card--ink reveal">
-        <div class="tour-copy">
-          <p class="tour-kicker"><span class="tour-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 4.5H13.5L17.5 8.5V19.5H7.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 4.5V8.5H17.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M10 12H15M10 15.5H15M4.5 7.5V17.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>Works</p>
-          <h3>Everything you make, kept close.</h3>
-          <p>Search by title, source or folder. Sort by date or title. Select several to share or tidy together. Deleting moves the generated files out of Downloads/gallery into Trash for 30 days; permanent delete removes them from the phone.</p>
-          <div class="chips"><span class="chip">Search</span><span class="chip">Sort</span><span class="chip">Select</span><span class="chip">Trash</span></div>
-        </div>
-        <div class="tour-device"><figure class="device device--normal "><img src="../assets/screens/en/works.webp" alt="Works with search, sorting, multi-select and Trash" width="960" height="1981" loading="lazy" decoding="async"></figure></div>
-      </article><article class="tour-card tour-card--light reveal">
-        <div class="tour-copy">
-          <p class="tour-kicker"><span class="tour-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 10V13M10 11.5L12 13.5L14 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 18V15M10 16.5L12 14.5L14 16.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>Compress files</p>
-          <h3>Lighter, without the guesswork.</h3>
-          <p>Compress PDFs and photos; for PDFs, keep text and vectors or explicitly choose Rasterise. Compression never quietly turns type into mush.</p>
-          <div class="chips"><span class="chip">Keep text</span><span class="chip">Rasterise</span></div>
-        </div>
-        <div class="tour-device"><figure class="device device--normal "><img src="../assets/screens/en/compress.webp" alt="Compress files settings to keep text or rasterise pages" width="960" height="1981" loading="lazy" decoding="async"></figure></div>
-      </article><article class="tour-card tour-card--sage reveal">
-        <div class="tour-copy">
-          <p class="tour-kicker"><span class="tour-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 10.5H15.5C16.6 10.5 17.5 11.4 17.5 12.5V17C17.5 18.1 16.6 19 15.5 19H8.5C7.4 19 6.5 18.1 6.5 17V12.5C6.5 11.4 7.4 10.5 8.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5V7.5C9 5.8 10.3 4.5 12 4.5C13.7 4.5 15 5.8 15 7.5V10.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 15.4V17.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 13.3a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2Z" fill="currentColor"/></svg></span>Password-protected PDFs</p>
-          <h3>Locked pages stay yours.</h3>
-          <p>Open PDFs that already have a password; or add an open password to a PDF you bind from photos, right in Page settings. Passwords are used on your phone only — never uploaded, saved, or written to queue drafts.</p>
-          <div class="chips"><span class="chip">Opens on this phone</span><span class="chip">Optional JPG → PDF password</span><span class="chip">Never kept in drafts</span></div>
-        </div>
-        <div class="tour-device"><figure class="device device--normal "><img src="../assets/screens/en/password.webp" alt="Page settings for JPG → PDF with the optional open password switched on" width="960" height="1981" loading="lazy" decoding="async"></figure></div>
+      <span id="tools" class="desk-anchor"></span>
+      <article class="beat" data-beat="1">
+        <h2>First, into<br>your phone.</h2>
+        <h3>It all happens on the device</h3>
+        <p>Converting, compressing and locking are all done on this phone. No sign-up, no ads, and your files are not sent anywhere else.</p>
+      </article>
+      <article class="beat" data-beat="2">
+        <h2>Take it apart,<br>page by page.</h2>
+        <h3>PDF to images</h3>
+        <p>Export each page at up to 300 DPI, always in order. If you only need a few pages, pick just those.</p>
+      </article>
+      <article class="beat" data-beat="3">
+        <h2>Bind them<br>into a book.</h2>
+        <h3>Images to PDF</h3>
+        <p>Put photos, receipts and scans in order and turn them into one PDF. You choose the paper size, orientation and margins.</p>
+      </article>
+      <article class="beat" data-beat="4" data-until="4.75">
+        <h2>Thinner,<br>and still sharp.</h2>
+        <h3>Compress files</h3>
+        <p>PDFs and images both get smaller. Keep the text as text or turn the pages into scans; the app explains the difference before you choose.</p>
+      </article>
+      <article class="beat" data-beat="5.75">
+        <h2>What matters,<br>under lock.</h2>
+        <h3>Open password</h3>
+        <p>Set an open password when you bind a PDF. Protected PDFs from other people work too, once you type their password. Passwords are never uploaded or saved.</p>
+      </article>
+      <article class="beat" data-beat="6.75">
+        <h2>All you made,<br>still here.</h2>
+        <h3>Works</h3>
+        <p>Everything you make is kept by date, ready to search and share. Deleted something by mistake? You have 30 days to bring it back, and your originals are never touched.</p>
       </article>
     </div>
-    <div class="steps reveal" aria-label="How it works">
-      <div class="steps-head"><p class="eyebrow eyebrow--quiet">How it works</p><h3>Three steps, and the pages are put away.</h3></div>
-      <ol class="steps-list"><li class="step"><span class="step-number">01</span><h3>Choose files</h3><p>Pick a PDF, photos or a document to compress with the system picker.</p></li><li class="step"><span class="step-number">02</span><h3>Decide how to handle it</h3><p>Page order, quality, paper, compression mode, how a book is set, the password for a protected PDF — or an open password on your new PDF; every choice is explicit.</p></li><li class="step"><span class="step-number">03</span><h3>Save to your phone</h3><p>Images go to the gallery, PDFs and EPUBs to Downloads; Works keeps them findable, shareable and restorable from Trash.</p></li></ol>
-    </div>
   </div>
 </section>
-<section id="ebooks" class="section bindery" aria-labelledby="ebooks-title" data-bindery data-bind-mode="bind">
-  <div class="bindery-atmosphere" aria-hidden="true">
-    <span class="bindery-ghost">Bindery</span>
-    <span class="bindery-orbit"></span>
-  </div>
-  <div class="wrap bindery-wrap">
-    <header class="bindery-head">
-      <div class="bindery-title-wrap reveal">
-        <p class="eyebrow bindery-eyebrow">The Bindery · EPUB ↔ PDF</p>
-        <h2 id="ebooks-title" class="bindery-title">One book.<br><em>Two bindings.</em></h2>
-        <svg class="bindery-stitch" viewBox="0 0 330 24" aria-hidden="true" focusable="false"><path d="M4 15 C 64 4, 124 23, 190 11 S 286 8, 326 14" pathLength="1"/></svg>
-      </div>
-      <p class="bindery-lead reveal">The same words can become a printed book with page numbers, bookmarks and running heads — or an e-book you can resize and search. Both bindings happen on your phone, and formulas come out as neat as in a textbook.</p>
-    </header>
 
-    <div class="bindery-workbench reveal">
-      <div class="bindery-controls">
-        <div class="bind-tabs" role="tablist" aria-label="Choose a binding">
-            <button class="bind-tab is-active" id="bind-tab-bind" type="button" role="tab" aria-selected="true" aria-controls="bind-detail-bind bind-scene-bind" tabindex="0" data-bind-tab="bind">
-              <span class="bind-tab-num" aria-hidden="true">01</span>
-              <span class="bind-tab-copy"><span class="bind-tab-kicker">EPUB → PDF</span><span class="bind-tab-title">Bound as a book</span></span>
-              <span class="bind-tab-glyph" aria-hidden="true"><svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-            </button>
-            <button class="bind-tab" id="bind-tab-reflow" type="button" role="tab" aria-selected="false" aria-controls="bind-detail-reflow bind-scene-reflow" tabindex="-1" data-bind-tab="reflow">
-              <span class="bind-tab-num" aria-hidden="true">02</span>
-              <span class="bind-tab-copy"><span class="bind-tab-kicker">PDF → EPUB</span><span class="bind-tab-title">Reflowed for reading</span></span>
-              <span class="bind-tab-glyph" aria-hidden="true"><svg class="glyph bind-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-            </button>
-        </div>
-        <div class="bind-detail-stack">
-          <div class="bind-detail is-active" id="bind-detail-bind" role="tabpanel" aria-labelledby="bind-tab-bind" data-bind-detail="bind" tabindex="0">
-            <p class="bind-detail-lead">Cover, contents, chapters, footnotes and formulas are bound into a real paper book. Contents become bookmarks, with running heads and page numbers on every page; formulas that are too wide wrap by themselves and are never split across pages.</p>
-            <ul class="bind-specs"><li>A5 · A4 · Letter</li><li>Contents → bookmarks</li><li>Running heads · page numbers · footnotes</li></ul>
-          </div>
-          <div class="bind-detail" id="bind-detail-reflow" role="tabpanel" aria-labelledby="bind-tab-reflow" data-bind-detail="reflow" tabindex="0" hidden>
-            <p class="bind-detail-lead">Text flows again, type resizes to your liking, and the whole book is searchable. Scans and complex layouts can keep their original pages; a protected PDF just asks for its password.</p>
-            <ul class="bind-specs"><li>Reflow · adjustable type</li><li>Search the whole book</li><li>Scans keep original pages (~150 DPI)</li></ul>
-          </div>
-        </div>
-        <p class="bind-sr" data-bind-announce aria-live="polite"></p>
-      </div>
+<section id="ebooks" class="books" aria-labelledby="ebooks-title">
+  <div class="wrap">
+    <header class="books-head"><h2 id="ebooks-title">One book,<br>two bindings.</h2><p>Bind an e-book into a PDF with numbered pages, or reflow a PDF into an e-book whose type you can enlarge. Both happen on your phone.</p></header>
+    <div class="books-row">
+      <figure class="bound">
+        <div class="spread"><img src="../assets/sheets/en/chapter.webp" alt="A bound page with running head, page number, chapter title and drop cap" width="1022" height="1446" loading="lazy" decoding="async"><img src="../assets/sheets/en/math.webp" alt="A bound page with numbered formulas and a footnote" width="1022" height="1446" loading="lazy" decoding="async"></div>
+        <figcaption><h3>EPUB bound as PDF</h3><ul><li>The contents become bookmarks, and every page gets a running head and a number</li><li>Formulas are set the way textbooks set them, and break at the equals sign when they run too wide</li><li>Footnotes stay at the foot of their page, and a tap on the number takes you there</li></ul></figcaption>
+      </figure>
+      <figure class="flow" data-reader>
+        <div class="slate"><div class="slate-page" lang="en-GB"><h4>A crease is a quiet line</h4><p>Where a <mark>page</mark> has been folded, it keeps a quiet line. A crease is not a wound. It is proof that the <mark>page</mark> agreed to be carried. A letter folds in three to fit its envelope; a map folds in eight to fit a pocket.</p><p>We lay a book flat and let the sentences line up again. Headers and <mark>page</mark> numbers keep watch at the edge of every <mark>page</mark>, and footnotes take their seats at the bottom.</p><p>Then there was less and less paper, and more and more <mark>page</mark>s. They scattered through photo albums, inboxes and chats, with no spine and no order. Someone thought there should be one table where they could be gathered again.</p></div>
+          <div class="slate-tools"><label for="type-size"><span class="a-small" aria-hidden="true">A</span><span class="sr">Type size</span></label><input id="type-size" type="range" min="13" max="30" step="1" value="17"><span class="a-big" aria-hidden="true">A</span><button type="button" id="find" aria-pressed="false">Find “page”</button></div></div>
+        <figcaption><h3>PDF reflowed as EPUB</h3><p>Drag the type size and the whole page sets itself again. Scans and complex layouts can also be kept exactly as they are.</p></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
 
-      <div class="bind-table" data-bind-table>
-        <span class="bind-stamp" aria-hidden="true"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <div class="bind-scene bind-scene--bind is-active" id="bind-scene-bind" data-bind-scene="bind" role="group" aria-labelledby="bind-tab-bind">
-          <div class="bind-canvas">
-            <div class="bind-book" aria-hidden="true">
-              <div class="bind-book-pages"></div>
-              <div class="bind-book-cover">
-                <span class="bind-book-mark"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.6C10.5 5.5 8.7 4.9 6.5 4.9H4.5V17.1H6.5C8.7 17.1 10.5 17.7 12 18.8C13.5 17.7 15.3 17.1 17.5 17.1H19.5V4.9H17.5C15.3 4.9 13.5 5.5 12 6.6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.6V18.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <strong class="bind-book-title">Between Pages</strong>
-                <span class="bind-book-rule"></span>
-                <span class="bind-book-pub">PAPERFOLD EDITIONS</span>
-              </div>
-              <div class="bind-book-spine"></div>
-            </div>
-            <article class="bind-sheet" aria-hidden="true">
-              <div class="bind-sheet-head"><span>CHAPTER ONE · FOLDS</span><span>12</span></div>
-              <div class="bind-sheet-ribbon">Contents</div>
-              <h3 class="bind-sheet-title">The quiet line of a fold</h3>
-              <div class="bind-sheet-columns"><p>Where a page has been folded, a quiet line stays behind. A fold is not a wound; it is proof the page was willing to travel. We open the book again and let each sentence find its place on the paper.</p><p>The contents are stitched into the spine as bookmarks; running heads and folios keep watch at the edge, and footnotes settle at the foot of the page. When the pages lie flat, the whole skeleton of the book stands up quietly.</p></div>
-              <div class="bind-sheet-foot"><span>1</span><span>A fold is not a wound; it is proof the page was willing to travel.</span></div>
-            </article>
-            <svg class="bind-thread" viewBox="0 0 600 446" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M72 352 C 152 420 262 432 352 360 S 502 252 592 288" pathLength="1"/></svg>
-          </div>
-          <button class="bind-replay" type="button" data-bind-replay><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 15a7.5 7.5 0 1 1-1.77-7.8L19.5 8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4v4h-4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/></svg>Bind it again</button>
-        </div>
+<section class="daynight" aria-label="Light and dark" data-daynight>
+  <div class="face face--day" >
+      <h2 class="dn-title"><span>Paper <br>by day,</span><span>ink <br>by night.</span></h2>
+      <div class="handset"><img src="../assets/screens/en/home-light.webp" alt="The Paperfold home screen in the light and dark themes" width="960" height="1981" loading="lazy" decoding="async"></div>
+      <p class="dn-note">Light and dark can follow your system. <br>Prefer stillness? Turn on Reduce motion.</p>
+    </div>
+  <div class="face face--night" aria-hidden="true">
+      <p class="dn-title"><span>Paper <br>by day,</span><span>ink <br>by night.</span></p>
+      <div class="handset"><img src="../assets/screens/en/home-dark.webp" alt="" width="960" height="1981" loading="lazy" decoding="async"></div>
+      <p class="dn-note">Light and dark can follow your system. <br>Prefer stillness? Turn on Reduce motion.</p>
+    </div>
+  <div class="dn-edge" aria-hidden="true"><i></i></div>
+  <label class="sr" for="dusk">Drag between day and night</label><input id="dusk" type="range" min="0" max="100" value="50">
+</section>
 
-        <div class="bind-scene bind-scene--reflow" id="bind-scene-reflow" data-bind-scene="reflow" role="group" aria-labelledby="bind-tab-reflow" hidden>
-          <div class="reader" data-reader data-layout="reflow" data-size="1" data-size-labels="S,M,L" data-size-prefix="Type size" data-status-sep=": " data-match-unit="matches">
-            <div class="reader-head">
-              <span class="reader-book">Between Pages</span>
-              <div class="reader-layout" role="group" aria-label="PDF → EPUB layout">
-                <button class="reader-layout-btn is-active" type="button" data-reader-layout="reflow" aria-pressed="true">Reflow</button>
-                <button class="reader-layout-btn" type="button" data-reader-layout="fixed" aria-pressed="false">Keep pages</button>
-              </div>
-            </div>
-            <div class="reader-body">
-              <div class="reader-reflow" data-reader-panel="reflow">
-                <h3>The quiet line of a fold</h3>
-                <p>Where a page has been <mark class="reader-hit">fold</mark>ed, a quiet line stays behind. A <mark class="reader-hit">fold</mark> is not a wound; it is proof the page was willing to travel.</p><p>Open the book again and let the sentences flow to the width of your screen. A <mark class="reader-hit">fold</mark>ed corner can unfold, the type can grow, and the word you stopped at can be found at once.</p><p>Some pages are better left exactly as they are: maps, scores, old photographs, and the white space that only works in a fixed layout. When you are done, <mark class="reader-hit">fold</mark> the corner back down.</p>
-              </div>
-              <div class="reader-fixed" data-reader-panel="fixed" hidden>
-                <div class="reader-scan" aria-hidden="true">
-                  <div class="scan-col">
-                    <span class="scan-kicker">CHAPTER ONE · FOLDS</span>
-                    <strong class="scan-title">The quiet line of a fold</strong>
-                    <p class="scan-text">Where a page has been folded, a quiet line stays behind. A fold is not a wound; it is proof the page was willing to travel.</p>
-                  </div>
-                  <div class="scan-figure"><svg viewBox="0 0 120 84" role="presentation" focusable="false"><rect x="8" y="10" width="104" height="64" rx="3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M42 10V74M78 10V74" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/><path d="M16 60 C 30 38 42 56 52 40 S 74 24 86 38 S 100 40 108 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="86" cy="38" r="3.6" fill="currentColor" opacity=".85"/><path d="M60 50l8 8M68 50l-8 8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></div>
-                </div>
-                <p class="reader-fixed-note">Original page kept · around 150 DPI</p>
-              </div>
-            </div>
-            <div class="reader-tools">
-              <div class="reader-font" role="group" aria-label="Type size">
-                <button type="button" data-reader-font="-1" aria-label="Decrease type size">A−</button>
-                <span class="reader-size" data-reader-size-label aria-hidden="true">M</span>
-                <button type="button" data-reader-font="1" aria-label="Increase type size">A+</button>
-              </div>
-              <button class="reader-search" type="button" data-reader-search aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.0"/><path d="M15.6 15.6L20.5 20.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/></svg><span>Find “fold”</span></button>
-              <span class="reader-status" data-reader-status aria-live="polite" aria-label="Reading demo status"></span>
-            </div>
-          </div>
-          <figure class="bind-proof">
-            <div class="bind-proof-phone"><img src="../assets/screens/en/ebook.webp" alt="PDF → EPUB: choose reflowed text or keep the original pages on your phone" width="960" height="2133" loading="lazy" decoding="async"></div>
-          </figure>
-        </div>
-      </div>
-    </div>
+<section id="pc" class="pc" data-transfer data-sheets="../assets/sheets/en" data-screens="../assets/screens/en" aria-labelledby="pc-title">
+  <div class="wrap"><header class="pc-head"><h2 id="pc-title">Phone and PC,<br>at one desk.</h2><p>On the same Wi-Fi, files go straight from one to the other without passing through a cloud. Pair them once and they are ready every time after that.</p></header></div>
+  <div class="pc-table"><canvas aria-hidden="true"></canvas><img class="pc-still" src="../assets/sheets/en/transfer.webp" width="1600" height="780" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <div class="pc-ways"><button type="button" data-send="out">Send to PC</button><button type="button" data-send="back">Save to phone</button><button type="button" class="pc-pause" data-pause aria-pressed="false" aria-label="Pause the animation"><i></i></button></div>
+    <ul class="pc-notes"><li><b>Waits in the taskbar</b>Paperfold PC is a Windows program of its own. It starts with the computer and needs nothing else installed.</li><li><b>Shares only the folders you pick</b>Your phone cannot see any others. Choose what to share and where files arrive on the status page.</li><li><b>Entirely optional</b>Converting, binding and compressing on the phone never depend on a computer.</li></ul>
+  </div>
+</section>
 
-    <p class="bindery-coda reveal"><span class="bindery-coda-line" aria-hidden="true"></span><span>Originals untouched.</span><em>Results in Downloads/Paperfold.</em></p>
-    <noscript><p class="bindery-noscript">The bindery demo needs JavaScript. EPUB → PDF binds cover, contents, chapters and footnotes into a paper book with bookmarks, running heads and page numbers. PDF → EPUB reflows the text into an e-book you can resize and search, with the option to keep original pages for scans. Both happen on your phone.</p></noscript>
+<section id="privacy" class="ledger" aria-labelledby="privacy-title">
+  <div class="wrap ledger-grid">
+    <header><h2 id="privacy-title">Your papers<br>stay on<br>your own desk.</h2></header>
+    <div><dl><div><dt>Accounts</dt><dd>None</dd></div><div><dt>Ads</dt><dd>None</dd></div><div><dt>Usage tracking</dt><dd>None</dd></div><div><dt>Files uploaded</dt><dd>None</dd></div><div><dt>Passwords saved</dt><dd>None</dd></div><div><dt>Going online</dt><dd>Only to check for updates, or to reach your own PC</dd></div></dl>
+    <p>Paperfold PC checks for updates when it starts. Diagnostic reports are made on the device, and sharing one is up to you.</p></div>
   </div>
 </section>
-<section id="craft" class="section craft" aria-labelledby="craft-title">
-  <div class="craft-glow" aria-hidden="true"></div>
-  <div class="wrap craft-grid">
-    <div class="craft-copy reveal">
-      <p class="eyebrow">Easy on the eyes</p>
-      <h2 id="craft-title">Paper by day,<br>ink by night.</h2>
-      <div class="craft-paragraphs"><p>Light and dark warm-paper themes that can follow your system. Open it late at night and it will not flash a white page at you.</p><p>Prefer less movement? Turn on Reduce motion and Paperfold goes quiet.</p></div>
-      <ul class="ticks"><li><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>Light / Dark / System</span></li><li><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>Reduce motion</span></li><li><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span>中文, English (UK), Español</span></li></ul>
-    </div>
-    <div class="craft-visual reveal reveal--from-right">
-      <div class="craft-phone"><figure class="device device--normal device--dark"><span class="craft-screen"><img src="../assets/screens/en/home-dark.webp" alt="Paperfold home in the dark theme" width="960" height="1981" loading="lazy" decoding="async"><img class="craft-shot--day" src="../assets/screens/en/home-light.webp" alt="" width="960" height="1981" loading="lazy" decoding="async"></span></figure></div>
-      <aside class="icon-panel" aria-label="Easy to recognise">
-        <div class="icon-panel-head">
-          <img src="../assets/icon.png" width="56" height="56" alt="">
-          <div><strong>Easy to recognise.</strong><p>Every feature has its own small icon — the same on your phone, your PC and this site.</p></div>
-        </div>
-        <div class="icon-panel-grid"><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H6.5C5.4 19.5 4.5 18.6 4.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17L9.3 13.2L12 15.9L14.2 13.7L18.5 17" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 8.2a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8Z" fill="currentColor"/></svg></span><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 10V13M10 11.5L12 13.5L14 11.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 18V15M10 16.5L12 14.5L14 16.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 10.5H15.5C16.6 10.5 17.5 11.4 17.5 12.5V17C17.5 18.1 16.6 19 15.5 19H8.5C7.4 19 6.5 18.1 6.5 17V12.5C6.5 11.4 7.4 10.5 8.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5V7.5C9 5.8 10.3 4.5 12 4.5C13.7 4.5 15 5.8 15 7.5V10.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 15.4V17.2" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M12 13.3a1.1 1.1 0 1 0 0 2.2a1.1 1.1 0 1 0 0-2.2Z" fill="currentColor"/></svg></span><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 4.5H13.5L17.5 8.5V19.5H7.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 4.5V8.5H17.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M10 12H15M10 15.5H15M4.5 7.5V17.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7H19.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M4.5 12H14.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M4.5 17H10" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M17.5 13.2a3 3 0 1 0 0 6a3 3 0 1 0 0-6Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M17.5 14.7V16.2L18.6 16.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5H15V14H3.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7 19H12.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.75 14V19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M18.5 9H21V19.5H18.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.75 17.5H19.75" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><span class="icon-tile"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L18.5 6.3V11.5C18.5 15.6 16 18.4 12 20.2C8 18.4 5.5 15.6 5.5 11.5V6.3Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 11.8L11.3 13.9L15 9.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></div>
-      </aside>
-    </div>
-  </div>
+
+<section id="faq" class="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid"><h2 id="faq-title">Before you<br>begin.</h2><div class="faq-list"><details class="faq-item"><summary><span>What is Paperfold?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Paperfold is a local-first PDF, photo and e-book toolkit: the Paperfold Android app and Paperfold PC for Windows, with PDF to JPG, JPG to PDF (with an optional open password), EPUB ↔ PDF, compressing files, password-protected PDFs, Works and optional Paperfold PC transfer.</p></div></details>
+<details class="faq-item"><summary><span>Will my PDFs, photos or e-books be uploaded?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>No. Conversion, compression, preview and export happen on the phone. The Android app contacts the update source only when you check for updates. Paperfold PC transfer is an optional same <span class="nowrap">Wi-Fi</span> local-network connection that you start and pair yourself.</p></div></details>
+<details class="faq-item"><summary><span>Does deleting a work delete my original file?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>No. Deleting only moves the PDF, EPUB or images generated by Paperfold from Downloads/gallery into Paperfold’s Trash; the PDF, EPUB or photos you picked are never touched. You can restore within 30 days and the files return to their original folder and file names; permanent delete or Empty trash removes the generated files from your phone.</p></div></details>
+<details class="faq-item"><summary><span>Is there an iPhone version?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Not currently. Paperfold is for Android 10 and above. There are no iOS or web-app plans right now.</p></div></details>
+<details class="faq-item"><summary><span>Will the layout survive an EPUB ↔ PDF conversion?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF keeps the cover, contents, chapters and footnotes; contents become bookmarks, with running heads and page numbers on every page, and A5, A4 or Letter with three margin choices. PDF → EPUB prefers reflowed, resizable, searchable text; scans and complex layouts can keep their original pages at around 150 DPI. Fixed layouts and Chinese typesetting are handled with care.</p></div></details>
+<details class="faq-item"><summary><span>How are formulas in an EPUB typeset?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF typesets TeX and MathML formulas offline: matrices, cases, aligned derivations, integrals, sums, equation numbers and \eqref references follow TeX rules, and a display formula never splits across pages. A reference to a formula in another chapter shows that formula’s number and takes you to its chapter; such books are numbered by chapter, so the formulas in Chapter 3 read (3.1), (3.2). A single-line formula far wider than the measure breaks automatically at top-level relations and operators (parentheses and matrices stay whole); formulas only slightly too wide still scale down, and author-written multi-line displays are left as written. Inline formulas wider than half a line are split at top-level operators so they wrap naturally, while short formulas, formulas with references/numbers and formulas containing environments stay whole. Body text and formulas take part in pagination, short lead-ins move with their formula, body text stays searchable and copyable, and every formula carries an invisible TeX-source layer. Inline pieces do not break inside parentheses, matrices or \text; fixed-layout books are left as they are.</p></div></details>
+<details class="faq-item"><summary><span>Can Paperfold add a password to my PDF?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Yes — in JPG → PDF. While binding photos, open Page settings, switch on “Open password (optional)” at the bottom, and enter and confirm a 4–32 character password. It only locks opening; once unlocked, printing, copying and editing stay allowed. Your photos are untouched, the PDF is saved to Downloads/Paperfold with “(locked)” in its name, and the password is used on your phone only — never uploaded or saved, and it cannot be recovered if forgotten.</p></div></details>
+<details class="faq-item"><summary><span>Can I convert DRM-protected EPUBs or password-protected PDFs?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>DRM-protected EPUBs explain why they can’t be converted; nothing is forced. A password-protected PDF asks for its password when you pick it in PDF → JPG, Compress or PDF → EPUB; it unlocks on your phone and the password is never uploaded, saved, or written into queue drafts. To add an open password to a new PDF, use the optional open password in JPG → PDF.</p></div></details>
+<details class="faq-item"><summary><span>How do I connect to Paperfold PC?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Install and open Paperfold PC on Windows 10 / 11 x64 (the status page opens after install; later, double-click the Paperfold PC icon in the bottom-right corner of the taskbar — it may be under ^ — or right-click it and choose “Open Paperfold PC status page”), then put your phone on the same <span class="nowrap">Wi-Fi</span>. Open Paperfold → PC tab and enter the 6-digit pairing code shown on the Paperfold PC status page. Pair once and the phone reconnects automatically. Every local PDF and photo feature works without Paperfold PC.</p></div></details>
+<details class="faq-item"><summary><span>Can I download it now?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Yes. The download page has the Paperfold Android app and Paperfold PC. After that, updates arrive inside the app, and your settings and Works are kept.</p></div></details>
+<details class="faq-item"><summary><span>Which languages are supported?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Chinese, English (UK) and Español. You can switch inside the app; the website is available in all three.</p></div></details>
+<details class="faq-item"><summary><span>Do you collect usage data?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Not automatically, and there are no analytics or crash-reporting tools. “Export diagnostics” in Settings creates a report on the device and you choose whether to share it; file names and paths are omitted unless you turn them on.</p></div></details></div></div>
 </section>
-<section id="privacy" class="section privacy" aria-labelledby="privacy-title">
-  <div class="wrap privacy-grid">
-    <div class="privacy-copy reveal">
-      <p class="eyebrow">Local-first</p>
-      <h2 id="privacy-title">Your paper stays on your desk.</h2>
-      <p class="section-lead">No account, no ads and no tracking. Files are handled on your phone; the Android app contacts the update source only when you ask, Paperfold PC checks for updates at launch and from the right-click menu, and a diagnostic report leaves only when you export it yourself.</p>
-    </div>
-    <div class="privacy-cards"><article class="privacy-card reveal"><span class="privacy-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L18.5 6.3V11.5C18.5 15.6 16 18.4 12 20.2C8 18.4 5.5 15.6 5.5 11.5V6.3Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 11.8L11.3 13.9L15 9.6" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>On-device</h3><p>PDFs, photos and passwords are handled on the device, not uploaded to a cloud.</p></article><article class="privacy-card reveal"><span class="privacy-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.8L15.3 5L18.2 7.2L18.8 10.5V13.5L17.2 16.7L14.2 19L12 20.2L9.8 19L6.8 16.7L5.2 13.5V10.5L5.8 7.2L8.7 5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M8.5 12.1L11 14.6L15.6 9.8" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>On your terms</h3><p>The network is used only for update checks or a Paperfold PC connection you start yourself.</p></article><article class="privacy-card reveal"><span class="privacy-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5H15V14H3.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7 19H12.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.75 14V19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M18.5 9H21V19.5H18.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.75 17.5H19.75" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><h3>Optional Paperfold PC</h3><p>The Paperfold PC connection is optional; every local PDF and photo tool works fully without installing it.</p></article></div>
-  </div>
-</section>
-<section id="pc" class="section pc-link" aria-labelledby="pc-title">
-  <div class="wrap pc-grid">
-    <div class="pc-copy reveal">
-      <p class="eyebrow">Paperfold PC transfer</p>
-      <h2 id="pc-title">Phone and PC,<br>at the same desk.</h2>
-      <p class="section-lead">On the same <span class="nowrap">Wi-Fi</span>, your phone and PC swap files directly — no cloud. Pair once and it reconnects on its own.</p>
-      <ul class="points pc-points"><li><span class="point-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 5.5H15V14H3.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M7 19H12.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.75 14V19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M18.5 9H21V19.5H18.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M19.75 17.5H19.75" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><div class="pc-point-head"><span class="pc-point-tag">Install</span><strong>Quietly at home in the corner of your taskbar</strong></div><span class="pc-point-body">Paperfold PC is a standalone Windows desktop app: it stays in the bottom-right corner of the taskbar and starts with Windows; nothing else to install.</span></div></li><li><span class="point-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7.5C3.5 6.4 4.4 5.5 5.5 5.5H9.8L11.8 8H18.5C19.6 8 20.5 8.9 20.5 10V17.5C20.5 18.6 19.6 19.5 18.5 19.5H5.5C4.4 19.5 3.5 18.6 3.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><div class="pc-point-head"><span class="pc-point-tag">Share</span><strong>Only what you choose to share</strong></div><span class="pc-point-body">Pair once on the same <span class="nowrap">Wi-Fi</span>; shared folders and the inbox are set on the Paperfold PC status page.</span></div></li><li><span class="point-icon"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5V19" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 7.5L8 5L10.5 7.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M16 19V5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 16.5L16 19L18.5 16.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span><div><div class="pc-point-head"><span class="pc-point-tag">Send</span><strong>Both directions, either way</strong></div><span class="pc-point-body">Send to PC drops phone files into the inbox; Save to phone brings a PC file across, leaving the original on the PC.</span></div></li></ul>
-    </div>
-    <div class="pc-visual reveal reveal--from-right" aria-hidden="true">
-      <div class="pc-stage">
-        <div class="pc-halo"></div>
-        <span class="pc-ring pc-ring--one"></span>
-        <span class="pc-ring pc-ring--two"></span>
-        <svg class="pc-threads pc-threads--wide" viewBox="0 0 610 500" preserveAspectRatio="none" focusable="false">
-          <defs>
-            <marker id="pc-arw-out" viewBox="0 0 10 10" refX="7.4" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M 2.4 1.8L 7.6 5L 2.4 8.2" fill="none" stroke="#e65b37" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="pc-arw-back" viewBox="0 0 10 10" refX="7.4" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M 2.4 1.8L 7.6 5L 2.4 8.2" fill="none" stroke="#6f7f68" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-          </defs>
-          <path class="pc-thread pc-thread--out" d="M 218 244C 252 104 320 104 357 272" marker-end="url(#pc-arw-out)"/>
-          <path class="pc-thread pc-thread--back" d="M 361 345C 320 480 252 480 228 303" marker-end="url(#pc-arw-back)"/>
-        </svg>
-        <svg class="pc-threads pc-threads--tall" viewBox="0 0 350 640" preserveAspectRatio="none" focusable="false">
-          <defs>
-            <marker id="pc-arw-out-t" viewBox="0 0 10 10" refX="7.4" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M 2.4 1.8L 7.6 5L 2.4 8.2" fill="none" stroke="#e65b37" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-            <marker id="pc-arw-back-t" viewBox="0 0 10 10" refX="7.4" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
-              <path d="M 2.4 1.8L 7.6 5L 2.4 8.2" fill="none" stroke="#6f7f68" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-            </marker>
-          </defs>
-          <path class="pc-thread pc-thread--out" d="M 258 224C 298 234 288 292 242 300" marker-end="url(#pc-arw-out-t)"/>
-          <path class="pc-thread pc-thread--back" d="M 90 304C 66 292 60 234 84 228" marker-end="url(#pc-arw-back-t)"/>
-        </svg>
-        <div class="pc-wifi-pill"><svg class="pc-wifi-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.4 9.1C8.1 4.7 15.9 4.7 20.6 9.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.4 12.6C9.7 9.6 14.3 9.6 17.6 12.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.4 16.1C11 14.7 13 14.7 14.6 16.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.2" fill="currentColor"/></svg><span>Same <span class="nowrap">Wi-Fi</span></span></div>
-        <div class="pc-slip pc-slip--phone">
-          <div class="pc-slip-head">
-            <img class="pc-mark" src="../assets/icon.png" width="28" height="28" alt="">
-            <div class="pc-slip-title"><span class="pc-slip-eyebrow">Phone</span><strong>Paperfold</strong></div>
-            <span class="pc-status"><i></i>Connected</span>
-          </div>
-          <div class="pc-rows">
-            <div class="pc-row pc-row--out">
-              <span class="pc-file-icon pc-file-icon--pdf"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span>
-              <span class="pc-row-text"><strong>Reading notes.pdf</strong><span class="pc-action">Send to PC<svg class="glyph pc-action-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></span>
-            </div>
-            <div class="pc-row pc-row--back">
-              <span class="pc-file-icon pc-file-icon--photo"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H6.5C5.4 19.5 4.5 18.6 4.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17L9.3 13.2L12 15.9L14.2 13.7L18.5 17" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 8.2a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8Z" fill="currentColor"/></svg></span>
-              <span class="pc-row-text"><strong>Scan 04.jpg</strong><span class="pc-action"><svg class="glyph pc-action-glyph pc-action-glyph--rev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>Save to phone</span></span>
-            </div>
-          </div>
-        </div>
-        <div class="pc-slip pc-slip--pc">
-          <span class="pc-seal"><svg class="glyph pc-seal-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>Paired</span>
-          <div class="pc-slip-head">
-            <img class="pc-mark" src="../assets/icon.png" width="28" height="28" alt="">
-            <div class="pc-slip-title"><span class="pc-slip-eyebrow">PAPERFOLD PC</span><strong>Status page</strong></div>
-          </div>
-          <div class="pc-pair">
-            <span class="pc-label">6-digit pairing code</span>
-            <div class="pc-digits"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>6</span></div>
-            <p class="pc-pair-hint">Enter this 6-digit pairing code in the PC tab; pair once.</p>
-          </div>
-          <div class="pc-block pc-block--inbox">
-            <span class="pc-label">Inbox</span>
-            <div class="pc-row pc-row--inbox">
-              <span class="pc-file-icon pc-file-icon--pdf"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span>
-              <span class="pc-row-text"><strong>Reading notes.pdf</strong><span class="pc-row-note">From phone</span></span>
-              <span class="pc-received"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.4L10 17.4L19 7.4" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-            </div>
-          </div>
-          <div class="pc-block pc-block--folders">
-            <span class="pc-label">Shared folders</span>
-            <div class="pc-folders"><span class="pc-folder"><svg class="glyph pc-folder-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7.5C3.5 6.4 4.4 5.5 5.5 5.5H9.8L11.8 8H18.5C19.6 8 20.5 8.9 20.5 10V17.5C20.5 18.6 19.6 19.5 18.5 19.5H5.5C4.4 19.5 3.5 18.6 3.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>Scans</span><span class="pc-folder"><svg class="glyph pc-folder-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 7.5C3.5 6.4 4.4 5.5 5.5 5.5H9.8L11.8 8H18.5C19.6 8 20.5 8.9 20.5 10V17.5C20.5 18.6 19.6 19.5 18.5 19.5H5.5C4.4 19.5 3.5 18.6 3.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>Documents</span></div>
-          </div>
-        </div>
-        <div class="pc-fly-layer">
-          <span class="pc-fly pc-fly--out"><span class="pc-fly-icon pc-fly-icon--pdf"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5H13.5L18 8V20.5H7Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 3.5V8H18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 10.5H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9 13H15.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M11 15L9.5 16.5L11 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13 15L14.5 16.5L13 18" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M15.5 17.2H17V18.7H15.5Z" fill="currentColor"/></svg></span><span class="pc-fly-name">Reading notes.pdf</span><svg class="glyph pc-fly-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span>
-          <span class="pc-fly pc-fly--back"><svg class="glyph pc-fly-arrow pc-fly-arrow--rev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span class="pc-fly-icon pc-fly-icon--photo"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 6.5C4.5 5.4 5.4 4.5 6.5 4.5H17.5C18.6 4.5 19.5 5.4 19.5 6.5V17.5C19.5 18.6 18.6 19.5 17.5 19.5H6.5C5.4 19.5 4.5 18.6 4.5 17.5Z" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17L9.3 13.2L12 15.9L14.2 13.7L18.5 17" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M9.2 8.2a1.4 1.4 0 1 0 0 2.8a1.4 1.4 0 1 0 0-2.8Z" fill="currentColor"/></svg></span><span class="pc-fly-name">Scan 04.jpg</span></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="faq" class="section faq" aria-labelledby="faq-title">
-  <div class="wrap faq-wrap">
-    <header class="section-head reveal">
-      <p class="eyebrow">FAQ</p>
-      <h2 id="faq-title">A few things you may be wondering.</h2>
-    </header>
-    <div class="faq-list reveal"><details class="faq-item"><summary><span>How are formulas in an EPUB typeset?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF typesets TeX and MathML formulas offline: matrices, cases, aligned derivations, integrals, sums, equation numbers and \eqref references follow TeX rules, and a display formula never splits across pages. A reference to a formula in another chapter shows that formula’s number and takes you to its chapter; such books are numbered by chapter, so the formulas in Chapter 3 read (3.1), (3.2). A single-line formula far wider than the measure breaks automatically at top-level relations and operators (parentheses and matrices stay whole); formulas only slightly too wide still scale down, and author-written multi-line displays are left as written. Inline formulas wider than half a line are split at top-level operators so they wrap naturally, while short formulas, formulas with references/numbers and formulas containing environments stay whole. Body text and formulas take part in pagination, short lead-ins move with their formula, body text stays searchable and copyable, and every formula carries an invisible TeX-source layer. Inline pieces do not break inside parentheses, matrices or \text; fixed-layout books are left as they are.</p></div></details><details class="faq-item"><summary><span>Does deleting a work delete my original file?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>No. Deleting only moves the PDF, EPUB or images generated by Paperfold from Downloads/gallery into Paperfold’s Trash; the PDF, EPUB or photos you picked are never touched. You can restore within 30 days and the files return to their original folder and file names; permanent delete or Empty trash removes the generated files from your phone.</p></div></details><details class="faq-item"><summary><span>Can Paperfold add a password to my PDF?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Yes — in JPG → PDF. While binding photos, open Page settings, switch on “Open password (optional)” at the bottom, and enter and confirm a 4–32 character password. It only locks opening; once unlocked, printing, copying and editing stay allowed. Your photos are untouched, the PDF is saved to Downloads/Paperfold with “(locked)” in its name, and the password is used on your phone only — never uploaded or saved, and it cannot be recovered if forgotten.</p></div></details><details class="faq-item"><summary><span>Will the layout survive an EPUB ↔ PDF conversion?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF keeps the cover, contents, chapters and footnotes; contents become bookmarks, with running heads and page numbers on every page, and A5, A4 or Letter with three margin choices. PDF → EPUB prefers reflowed, resizable, searchable text; scans and complex layouts can keep their original pages at around 150 DPI. Fixed layouts and Chinese typesetting are handled with care.</p></div></details><details class="faq-item"><summary><span>Can I convert DRM-protected EPUBs or password-protected PDFs?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>DRM-protected EPUBs explain why they can’t be converted; nothing is forced. A password-protected PDF asks for its password when you pick it in PDF → JPG, Compress or PDF → EPUB; it unlocks on your phone and the password is never uploaded, saved, or written into queue drafts. To add an open password to a new PDF, use the optional open password in JPG → PDF.</p></div></details><details class="faq-item"><summary><span>What is Paperfold?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Paperfold is a local-first PDF, photo and e-book toolkit: the Paperfold Android app and Paperfold PC for Windows, with PDF to JPG, JPG to PDF (with an optional open password), EPUB ↔ PDF, compressing files, password-protected PDFs, Works and optional Paperfold PC transfer.</p></div></details><details class="faq-item"><summary><span>Can I download it now?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Yes. The download page has the Paperfold Android app and Paperfold PC. After that, updates arrive inside the app, and your settings and Works are kept.</p></div></details><details class="faq-item"><summary><span>Will my PDFs, photos or e-books be uploaded?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>No. Conversion, compression, preview and export happen on the phone. The Android app contacts the update source only when you check for updates. Paperfold PC transfer is an optional same <span class="nowrap">Wi-Fi</span> local-network connection that you start and pair yourself.</p></div></details><details class="faq-item"><summary><span>Is there an iPhone version?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Not currently. Paperfold is for Android 10 and above. There are no iOS or web-app plans right now.</p></div></details><details class="faq-item"><summary><span>Which languages are supported?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Chinese, English (UK) and Español. You can switch inside the app; the website is available in all three.</p></div></details><details class="faq-item"><summary><span>How do I connect to Paperfold PC?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Install and open Paperfold PC on Windows 10 / 11 x64 (the status page opens after install; later, double-click the Paperfold PC icon in the bottom-right corner of the taskbar — it may be under ^ — or right-click it and choose “Open Paperfold PC status page”), then put your phone on the same <span class="nowrap">Wi-Fi</span>. Open Paperfold → PC tab and enter the 6-digit pairing code shown on the Paperfold PC status page. Pair once and the phone reconnects automatically. Every local PDF and photo feature works without Paperfold PC.</p></div></details><details class="faq-item"><summary><span>Do you collect usage data?</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>Not automatically, and there are no analytics or crash-reporting tools. “Export diagnostics” in Settings creates a report on the device and you choose whether to share it; file names and paths are omitted unless you turn them on.</p></div></details></div>
-  </div>
-</section>
-<section class="cta" aria-labelledby="cta-title">
-  <div class="cta-glow" aria-hidden="true"></div>
-  <div class="wrap cta-inner reveal">
-    <img class="cta-mark" src="../assets/icon.png" width="74" height="74" alt="">
-    <p class="eyebrow">Download</p>
-    <h2 id="cta-title">You can take it home now.</h2>
-    <p>Paperfold for Android and Paperfold PC are both on the download page. Start with one small task, and tell us if anything feels off.</p>
-    <a class="btn btn--primary btn--light" href="download/" target="_blank" rel="noopener">Open the official download page<span class="btn-icon"><svg class="glyph glyph--small" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12H20" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M13.5 5.5L20 12L13.5 18.5" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></span></a>
-  </div>
+
+<section class="close" aria-labelledby="cta-title">
+  <svg class="close-folds" viewBox="300 0 600 1018" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" fill="none" stroke="#1c1f19"><path d="M330 1018V560L900 246" stroke-width="7.00" opacity="0.90"/><path d="M364 1018V584L900 308" stroke-width="6.38" opacity="0.83"/><path d="M398 1018V608L900 373" stroke-width="5.76" opacity="0.76"/><path d="M432 1018V632L900 439" stroke-width="5.14" opacity="0.69"/><path d="M466 1018V656L900 507" stroke-width="4.52" opacity="0.62"/><path d="M500 1018V680L900 580" stroke-width="3.90" opacity="0.55"/><path d="M534 1018V704L900 659" stroke-width="3.28" opacity="0.48"/><path d="M568 1018V728L900 748" stroke-width="2.66" opacity="0.41"/><path d="M602 1018V752L900 856" stroke-width="2.04" opacity="0.34"/></svg>
+  <div class="wrap"><h2 id="cta-title">Ready to<br>take home.</h2>
+    <div class="close-get"><a href="download/#android" target="_blank" rel="noopener"><b>Android</b><span>Android 10 and later</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a><a href="download/#windows" target="_blank" rel="noopener"><b>Paperfold PC</b><span>Windows 10 / 11</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a></div></div>
 </section>
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-grid">
-    <div class="footer-brand">
-      <a class="brand brand--footer" href="../" aria-label="Paperfold">
-        <img class="brand-mark" src="../assets/icon.png" width="40" height="40" alt="">
-        <span class="brand-copy"><span class="brand-name">Paperfold</span><span class="brand-sub">BETWEEN PAGES</span></span>
-      </a>
-      <p>A local-first PDF, photo and e-book toolkit.</p>
-      <span class="status-pill status-pill--footer"><span class="status-dot" aria-hidden="true"></span>Paperfold · Early access · Android + Paperfold PC</span>
-    </div>
-    <div class="footer-col"><span class="footer-label">Explore</span><a href="#product">Features</a><a href="#ebooks">E-books</a><a href="#privacy">Local-first</a><a href="#pc">Paperfold PC</a><a href="#faq">FAQ</a></div>
-    <div class="footer-col"><span class="footer-label">Project</span>
-      <a href="https://github.com/Kiwi9487/paperfold">GitHub</a>
-      <a href="https://github.com/Kiwi9487/paperfold/issues">Issues</a>
-      <a href="download/" target="_blank" rel="noopener">Download</a>
-      <a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">License</a>
-    </div>
-    <div class="footer-col"><span class="footer-label">Language</span><a href="../" hreflang="zh-Hans" lang="zh-CN">中文</a><a href="./" hreflang="en-GB" lang="en-GB">English</a><a href="../es/" hreflang="es" lang="es">Español</a>
-      <a class="back-top" href="#top">Back to top <svg class="glyph glyph--small glyph--up" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 9L12 15.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></a>
-    </div>
-  </div>
-  <div class="wrap footer-bottom"><span>© 2026 Wenzhe Qiu. All rights reserved. Not open source.</span><span class="footer-made">Between pages, everything flows.</span></div>
+<footer class="foot">
+  <div class="wrap"><p class="foot-line">Between pages, everything flows.</p>
+    <nav aria-label="Footer"><a href="#tools">Tools</a><a href="#ebooks">E-books</a><a href="#pc">Phone and PC</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a><a href="download/" target="_blank" rel="noopener">Download</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">Report a problem</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">Licence</a></nav>
+    <p class="foot-legal"><span>© 2026 Wenzhe Qiu. All rights reserved. Not open source yet.</span><a href="#top">Back to top</a></p></div>
 </footer>
-<script src="../motion.js?v=20261222a" defer onerror="document.documentElement.classList.remove('has-motion')"></script>
+<script src="../paper-gl.js?v=1" defer></script>
+<script src="../paper-scene.js?v=1" defer></script>
+<script src="../pc-scene.js?v=1" defer></script>
+<script src="../home.js?v=1" defer></script>
 </body>
 </html>

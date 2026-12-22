@@ -21,7 +21,7 @@ Paperfold turns PDFs into JPGs, builds PDFs from photos, moves books between EPU
 ## A first look
 
 <p align="center">
-  <img src="docs/assets/overview-en.jpg" alt="Paperfold screens: Works, compressing files and password PDFs" width="92%">
+  <img src="docs/assets/overview-en.jpg" alt="Paperfold on a phone and Paperfold PC on a laptop, with three pages just sent across" width="92%">
 </p>
 
 ## Getting started
