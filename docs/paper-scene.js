@@ -10,7 +10,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), roomy = matchMedia("(min-width: 1001px) and (min-height: 560px) and (min-aspect-ratio: 1/1)"); // the same line as in home.css
   const desk = window.PaperGL && PaperGL.create(canvas);
   if (!desk) { document.documentElement.classList.remove("gl"); return; }
-  const { light, load, phone, book, halves, leaf, stack, model, clamp, lerp, ease, out, VIEW } = PaperGL, { texture, white } = desk;
+  const { light, load, phone, book, stack, model, clamp, lerp, soft, out, glide, VIEW } = PaperGL, { texture, white } = desk;
   const SUN = light([-.42, .62, 1.15]);
 
   /* ---------- sheets ---------- */
@@ -24,7 +24,7 @@
   const screens = ["home-light", "split", "bind", "compress", "password", "works"];
 
   // A pose: x y z, turn (rz), lean (rx), roll (ry), scale, bend, bend direction, opacity
-  const P = (x, y, z, rz = 0, o = {}) => ({ x, y, z, rz, rx: 0, ry: 0, s: 1, k: 0, ka: .6, c: 0, a: 1, leaf: 0, ...o });
+  const P = (x, y, z, rz = 0, o = {}) => ({ x, y, z, rz, rx: 0, ry: 0, s: 1, k: 0, ka: .6, c: 0, a: 1, ...o });
 
   // Hero positions are fractions of the half view, so they follow the window's shape.
   const WIDE = {
@@ -42,6 +42,7 @@
   // The pile from the table up; the hand of cards at the end is dealt from it in the same order.
   const PILE = [SCORE, SKY, MAP, FERN, CHAPTER, MATH, TOC, HILLS, SEA, ARCHES, RECEIPT, COVER];
   const CLOTH = [36, 55, 44].map(v => v / 255);
+  const THICK = .02 + 11 * .013 + .005; // a pile of twelve sheets, with the boards
   const GONE = P(0, -.1, .01, 0, { s: .62, a: 0 });
 
   // Every key: where the sheets, the phone and the camera are. `at` is in screens of scrolling.
@@ -88,15 +89,16 @@
           const n = pile(i), t = (5.5 - n) * .138, q = quarter(i), R = 1.5 + (i === SEA ? .34 : 0);
           return P(.58 - Math.sin(t) * R, -1.45 + Math.cos(t) * R, .03 + n * .022, t + q, { s: (i === RECEIPT ? 1 : .84), k: .1, ka: t });
         }) },
-      // the table turns to green cloth. The hand drops out of view but for one page, and that page goes into an open book
-      { at: 7.9, cam: cam(.3, 1.0, 0), phone: ph(-1.2, -4.4, .5, 1.1, .3), screen: 5, ground: CLOTH, spread: [0, 0, 1.3], pose: [] },
+      // the table turns to green cloth. The hand closes to one pile, the pile is bound, and the book opens
+      { at: 7.55, cam: { ...cam(.36, 1.04, .07), ox: 0, oy: tall ? .12 : 0 }, phone: ph(-.2, -4.4, .3, 1.1, .06), screen: 5, ground: CLOTH, bind: [0, 0, 1.3], pose: [] },
+      { at: 8.5, cam: cam(.3, 1.0, 0), phone: ph(-.2, -4.4, .3, 1.1, .06), screen: 5, ground: CLOTH, bind: [0, 0, 1.3], pose: [] },
     ];
     // On a phone the same scenes are packed closer together, seen from a little further away.
     if (tall) list.slice(2).forEach(b => {
       b.cam.zoom *= .86 * clamp(asp / .48, 1, 1.5); b.cam.oy = .25; b.phone.x = b.phone.x * .8; b.phone.s *= .86;
       b.pose = b.pose.map(p => ({ ...p, x: .04 + p.x * .75, y: p.y * .84, s: p.s * .78 }));
       if (b.band) b.band = .82;
-      if (b.spread) { b.cam.oy = .5; b.cam.zoom *= .94; b.spread = [.02, 0, 1.06]; } // more words below the open book
+      if (b.bind) { b.bind = [.02, 0, 1.06]; if (b.at > 8) { b.cam.oy = .5; b.cam.zoom *= .94; } } // more words below the open book
       if (b.at > 6 && b.at < 7) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
     });
     // On a computer every scene gets a composition of its own that fills the window; the words change sides with it.
@@ -127,15 +129,17 @@
         const t = (5.5 - pile(i)) * .142, R = 3.5 + (i === SEA ? .2 : 0);
         return P(-Math.sin(t) * R, -4.1 + Math.cos(t) * R, .03 + pile(i) * .022, t + quarter(i), { s: i === RECEIPT ? 1.12 : .98, k: .1, ka: t });
       }) });
-      set(7.9, { cam: view(.34, 1.06, .05, .37, .02), spread: [0, 0, 1.52] });
+      set(7.55, { cam: view(.4, 1.12, .1, 0, 0), bind: [0, 0, 1.52] });
+      set(8.5, { cam: view(.34, 1.06, .05, .37, .02), bind: [0, 0, 1.52] });
     }
     // Held upright, a screen is filled from edge to edge above the words; the hand of cards comes up from below them.
     if (tall) {
       const wide = clamp(asp / .46, .92, 1.6), all = canvas.clientHeight || 1, view = (tilt, zoom, turn, oy = 0) => ({ tilt, zoom: zoom * .5 * wide, turn, ox: 0, oy }), set = (at, o) => {
         // the words take the room they need, the scene is centred in what is left
-        const words = beats.find(el => at >= +el.dataset.beat && at <= +(el.dataset.until || el.dataset.beat)), free = words.offsetTop / all;
-        if (words.dataset.place === "middle") o.cam.oy -= 2 * Math.max(0, free + words.offsetHeight / all - .44);
-        else { o.cam.oy = 1 - free; o.cam.zoom = Math.min(o.cam.zoom * clamp(free / (at > 7 ? .55 : .69), .55, at > 7 ? 1 : 1.08), free); }
+        const words = beats.find(el => at >= +el.dataset.beat && at <= +(el.dataset.until || el.dataset.beat)), free = words && words.offsetTop / all;
+        // (the shut book lies alone, between two texts)
+        if (words && words.dataset.place === "middle") o.cam.oy -= 2 * Math.max(0, free + words.offsetHeight / all - .44);
+        else if (words) { o.cam.oy = 1 - free; o.cam.zoom = Math.min(o.cam.zoom * clamp(free / (at > 7 ? .55 : .69), .55, at > 7 ? 1 : 1.08), free); }
         Object.assign(list.find(b => b.at === at), o);
       };
       set(1, { cam: view(.16, 1.14, 0) });
@@ -158,12 +162,14 @@
         const t = (5.5 - pile(i)) * .115, R = 3.1 + (i === SEA ? .2 : 0);
         return P(-Math.sin(t) * R, -3.75 + Math.cos(t) * R, .03 + pile(i) * .022, t + quarter(i), { s: i === RECEIPT ? 1.1 : .98, k: .1, ka: t });
       }) });
-      set(7.9, { cam: view(.26, 1, .03), spread: [0, 0, 1.44] });
+      set(7.55, { cam: view(.36, 1.22, .08, 0), bind: [0, 0, 1.44] });
+      set(8.5, { cam: view(.26, 1, .03), bind: [0, 0, 1.44] });
     }
-    // the book comes in from the side the words leave free
-    const last = list[list.length - 1], hand = list[list.length - 2].pose, [x, y, s] = last.spread;
-    last.pose = hand.map((p, i) => i === MATH ? P(x + s * .5, y, .03, 0, { s, leaf: 1 }) : { ...p, y: p.y - (tall ? 8 : 3.8) });
-    list.forEach(b => { b.book = b === last ? { x, y, z: 0, rz: 0, s } : { x: tall ? x + .6 : x + 4.6, y: tall ? y + 5 : y + .7, z: 0, rz: -.5, s }; });
+    // Shut, the book lies with its middle where the pile lay; open, with its spine there. It is exactly as thick as the pile.
+    list.filter(b => b.bind).forEach((b, n) => {
+      const [x, y, s] = b.bind, rz = n ? 0 : -.05, c = Math.cos(rz), d = Math.sin(rz); b.book = { x: n ? x : x - s / 2 * c, y: n ? y : y - s / 2 * d, z: 0, rz, s, open: n, thin: THICK / 2 / s - .02 };
+      b.pose = list[list.length - 3].pose.map((p, i) => P(x, y, .02 + pile(i) * .013, rz + quarter(i), { s: s * .995 }));
+    });
     return list;
   }
 
@@ -178,11 +184,12 @@
   const tex = {}, edge = texture(PaperGL.cut()), lining = texture(PaperGL.lining()); // the cut side of the pages, the back of the cover
 
   /* ---------- frame ---------- */
-  let asp = 1, K = [], dpr = 1, cur = 0, want = 0, mx = 0, my = 0, tx = 0, ty = 0, born = 0, dirty = true, seen = true, last = 0, slow = 0;
+  let eye = null, asp = 1, K = [], dpr = 1, cur = 0, want = 0, mx = 0, my = 0, tx = 0, ty = 0, born = 0, dirty = true, seen = true, last = 0, slow = 0;
+  const pace = { at: 0, speed: 0 };
   const measure = () => {
     const r = canvas.getBoundingClientRect(); if (!r.width) return;
     dpr = Math.min(devicePixelRatio || 1, [2, 1.35, 1][slow]);
-    asp = desk.resize(dpr); K = keys(asp); forget(); scrolled(); dirty = true;
+    asp = desk.resize(dpr); K = keys(asp); curve(K, "cam"); curve(K, "phone"); forget(); scrolled(); dirty = true;
   };
   const scrolled = () => {
     const r = root.getBoundingClientRect(), vh = canvas.clientHeight || innerHeight;
@@ -193,21 +200,36 @@
   // Who lies on whom. The order changes only at beat 2, where every sheet has its own place and nothing overlaps.
   const HERO = [SKY, MATH, SCORE, MAP, FERN, HILLS, TOC, SEA, CHAPTER, COVER, ARCHES, RECEIPT];
 
+  // The camera and the phone pass through their places on a curve instead of stopping at each one. Between two places the curve
+  // never swings past either of them (Fritsch and Carlson), so every composition is still met exactly.
+  const curve = (list, key) => {
+    const names = Object.keys(list[0][key]), slope = {};
+    for (const k of names) {
+      const d = list.slice(1).map((b, i) => (b[key][k] - list[i][key][k]) / (b.at - list[i].at));
+      slope[k] = list.map((_, i) => i && i < d.length && d[i - 1] * d[i] > 0 ? 2 / (1 / d[i - 1] + 1 / d[i]) : 0);
+    }
+    list.forEach((b, i) => { b[key + "Slope"] = Object.fromEntries(names.map(k => [k, slope[k][i]])); });
+  };
+  const along = (A, B, key, t) => {
+    const o = {}, w = B.at - A.at, a = t * t * (2 * t - 3) + 1, b = t * (1 - t) * (1 - t) * w, c = t * t * (3 - 2 * t), d = t * t * (t - 1) * w;
+    for (const k in A[key]) o[k] = A[key][k] * a + A[key + "Slope"][k] * b + B[key][k] * c + B[key + "Slope"][k] * d; return o;
+  };
+
   // Where everything is at a point of the scroll. `now` adds the floating of the opening, `intro` its first seconds.
   function place(cur, now, intro = 9) {
     let i = 0; while (i < K.length - 2 && cur >= K[i + 1].at) i++;
-    const A = K[i], B = K[i + 1], still = calm.matches, raw = clamp((cur - A.at) / (B.at - A.at)), t = clamp((raw - .12) / .76);
-    const T = still ? (raw < .5 ? 0 : 1) : ease(t), live = still || now === undefined ? 0 : (A.live || 0) * (1 - T), n = sheets.length, pose = [];
-    // the paper band comes on after the pile has settled, and leaves before it moves
-    const own = B.band ? clamp(t / .7) : A.band ? clamp((t - .3) / .7) : t;
-    for (let j = 0; j < n; j++) {
-      const a = A.pose[j], b = B.pose[j], d = (j * 5 % n) / n * .3, q = still ? T : B.block ? T : B.press ? ease(clamp(own * 1.35 - PILE.indexOf(j) / n * .35)) : ease(clamp(own * 1.3 - d)), o = { size: sheets[j].size };
+    const A = K[i], B = K[i + 1], still = calm.matches, raw = clamp((cur - A.at) / (B.at - A.at)), snap = raw < .5 ? 0 : 1, t = still ? snap : raw;
+    const T = soft(t), live = still || now === undefined ? 0 : (A.live || 0) * (1 - T), n = sheets.length, pose = [], bound = A.bind;
+    // the paper band comes on after the pile has settled, and leaves before it moves; the pile lies still before it is bound
+    const own = B.band ? clamp(t / .76) : A.band ? clamp((t - .24) / .76) : B.bind ? clamp(t / .78) : t;
+    for (let j = 0; !bound && j < n; j++) {
+      const a = A.pose[j], b = B.pose[j], d = (j * 5 % n) / n * .22, q = still ? T : B.block ? T : B.press || B.bind ? soft(clamp(own * 1.24 - PILE.indexOf(j) / n * .24)) : soft(clamp(own * 1.2 - d)), o = { size: sheets[j].size };
       for (const k in a) o[k] = lerp(a[k], b[k], q);
-      const mid = B.block || B.press ? 0 : Math.sin(Math.PI * q), far = Math.hypot(a.x - b.x, a.y - b.y);
+      const mid = B.block || B.press ? 0 : Math.sin(Math.PI * q) ** 2, far = Math.hypot(a.x - b.x, a.y - b.y);
       const flight = mid * Math.min(1, far * .7);
       // in the air they bend and lean the same way, like a flock
       o.z += mid * .1; o.k += flight * .4; o.ka = lerp(o.ka, .7, flight); o.ry += flight * .08; o.rx += flight * .06;
-      if (b.a < 1) o.a = 1 - clamp((q - .8) / .2); else if (a.a < 1) o.a = clamp(q / .15);
+      if (b.a < 1) o.a = 1 - soft(clamp((q - .55) / .45)); else if (a.a < 1) o.a = soft(clamp(q / .35));
       if (live > 0) {
         const w = now / 1000, p = j * 1.7;
         o.z += Math.sin(w * .7 + p) * .07 * live; o.rx += Math.sin(w * .52 + p) * .055 * live; o.ry += Math.cos(w * .43 + p * 1.3) * .06 * live; o.rz += Math.sin(w * .31 + p) * .018 * live;
@@ -217,22 +239,22 @@
       }
       pose.push(o);
     }
-    const g = { size: [1, 2.105] }; for (const k in A.phone) g[k] = lerp(A.phone[k], B.phone[k], T);
-    g.z += Math.sin(Math.PI * T) * .12; g.y += Math.sin(Math.PI * T) * (B.around || 0);
-    const bk = {}, slide = still ? T : ease(clamp(t / .78)); for (const k in A.book) bk[k] = lerp(A.book[k], B.book[k], slide);
-    // the open book lies under everything and the phone goes on top
-    return { A, B, t, T, pose, g, bk, order: [...(B.spread && slide > 0 ? halves(bk) : []), ...(cur < 2 ? HERO : PILE).map(j => pose[j]), g] };
+    const g = { size: [1, 2.105], ...along(A, B, "phone", t) }; g.z += Math.sin(Math.PI * T) ** 2 * .12;
+    // The pile gets its boards, then the book opens in the middle and two leaves turn over.
+    let bk = null;
+    if (B.bind) { bk = {}; const o = bound ? soft(clamp(t / .7)) : 0; for (const k in B.book) bk[k] = bound ? lerp(A.book[k], B.book[k], T) : B.book[k]; bk.open = o; bk.alpha = bound || still ? 1 : soft(clamp((t - .8) / .08)); bk.rim = bound || still ? 1 : soft(clamp((t - .86) / .14)); bk.turns = bound ? [.2, .36].map(s => still ? T : clamp((t - s) / .64)) : [0, 0]; }
+    return { A, B, t, T, pose, g, bk, air: B.press || B.bind ? 1 - soft(clamp((own - .7) / .3)) : B.block ? 0 : A.block ? soft(clamp(own / .22)) : 1, busy: bound ? 0 : Math.min(1, 6 * own * (1 - own)), order: [...(bound ? [] : (cur < 2 ? HERO : PILE).map(j => pose[j])), g] };
   }
 
   // How far each sheet must rise to clear the others, looked up a little before and after the current point,
   // so that it starts to rise early and gently instead of jumping when two sheets meet.
   // Raising one sheet can push it into the next, so the same is done again for what is left over.
-  const STEP = 1 / 40, REACH = 5, ROUNDS = 4, rises = [], peaks = []; let ahead = 0;
+  const STEP = 1 / 60, REACH = 12, ROUNDS = 7, SPARE = .014, rises = [], peaks = []; let ahead = 0;
   const forget = () => { ahead = 0; for (let r = 0; r < ROUNDS; r++) { rises[r] = new Map(); peaks[r] = new Map(); } };
   const once = (map, i, make) => { if (!map.has(i)) map.set(i, make()); return map.get(i); };
   const rise = (r, i) => once(rises[r], i, () => {
-    const { pose, g, order } = place(i * STEP), all = [...pose, g]; eased(i * STEP, r).forEach((v, j) => { all[j].z += v; });
-    const z = all.map(o => o.z); stack(order); return all.map((o, j) => o.z - z[j]);
+    const { pose, g, busy, order } = place(i * STEP), all = [...(pose.length ? pose : sheets.map(() => ({ z: 0 }))), g]; eased(i * STEP, r).forEach((v, j) => { all[j].z += v; });
+    const z = all.map(o => o.z); stack(order, SPARE * busy); return all.map((o, j) => o.z - z[j]);
   });
   const peak = (r, i) => once(peaks[r], i, () => {
     const m = rise(r, i).slice(); for (let k = -REACH; k <= REACH; k++) rise(r, i + k).forEach((v, j) => { m[j] = Math.max(m[j], v); }); return m;
@@ -249,38 +271,45 @@
 
   // The rest of the way is worked out while the page has nothing else to do.
   const idle = window.requestIdleCallback || (f => setTimeout(() => f({ timeRemaining: () => 6 }), 60));
-  const prepare = left => { const end = K[K.length - 1].at; while (ahead <= end && left.timeRemaining() > 3) { eased(ahead); ahead += STEP; } if (ahead <= end) idle(prepare); };
+  const prepare = left => {
+    const all = Math.ceil(K[K.length - 1].at / STEP) + 1, from = Math.floor(cur / STEP); // what comes next first, then round to the beginning
+    while (ahead < all && left.timeRemaining() > 3) eased((from + ahead++) % all * STEP);
+    if (ahead < all) idle(prepare);
+  };
 
   function draw(now) {
-    const { A, B, t, T, pose, g, bk, order } = place(cur, now, (now - born) / 1000), still = calm.matches, n = sheets.length, cam = {}, list = [];
-    for (const k in A.cam) cam[k] = lerp(A.cam[k], B.cam[k], T);
-    const eyeAt = desk.camera(cam, mx, my);
-    if (!still) eased(cur).forEach((v, j) => { (pose[j] || g).z += v; });
+    const { A, B, t, T, pose, g, bk, air, order } = place(cur, now, (now - born) / 1000), still = calm.matches, n = pose.length, cam = along(A, B, "cam", t), list = [];
+    if (!still) cam.turn += Math.sin(Math.PI * cur) * .022; // while a scene is being read, the slightest scroll still moves the light and the edges
+    const eyeAt = eye = desk.camera(cam, mx, my);
+    if (!still) eased(cur).forEach((v, j) => { const o = j < sheets.length ? pose[j] : g; if (o) o.z += o === g ? v : v * air; }); // a pile at rest has no air left in it
     stack(order);
     for (let j = 0; j < n; j++) {
       const o = pose[j];
-      if (o.a > .02) list.push({ id: sheets[j].name, m: model(o.x, o.y, o.z, o.rx, o.ry, o.rz, o.s), size: sheets[j].size, bend: [o.k, o.ka, o.c, 0], a: sheets[j].tex || white, kind: 1, gloss: sheets[j].gloss, alpha: o.a, r: 0, back: j === COVER ? lining : undefined,
-        ...(o.leaf > .001 && { mesh: leaf(sheets[j].size, [o.k, o.ka], o.leaf), b: tex.right, mix: tex.right ? o.leaf : 0 }) });
+      if (o.a > .02) list.push({ id: sheets[j].name, m: model(o.x, o.y, o.z, o.rx, o.ry, o.rz, o.s), size: sheets[j].size, bend: [o.k, o.ka, o.c, 0], a: sheets[j].tex || white, kind: 1, gloss: sheets[j].gloss, alpha: o.a, r: 0, back: j === COVER ? lining : undefined });
     }
-    if (B.spread && t > 0) list.push(...book(bk, { left: tex.left, edge, white }));
+    if (bk && bk.alpha > .01) {
+      const [one, two] = bk.turns, of = j => sheets[j].tex;
+      list.push(...book(bk, { left: of(TOC), right: tex.right, cover: of(COVER), edge, white, leaves: [{ front: of(CHAPTER), back: of(MAP), turn: one }, { front: of(SCORE), back: tex.left, turn: two }] }));
+      if (bk.alpha >= 1) list.splice(0, n); // now the sheets are pages
+    }
     // paper band and seal of the password beat
-    const packed = A.band || B.band || 1, band = A.band ? 1 - clamp(t / .3) : B.band ? (still ? T : clamp((t - .72) / .28)) : 0;
+    const packed = A.band || B.band || 1, band = A.band ? 1 - clamp(t / .28) : B.band ? (still ? T : clamp((t - .7) / .3)) : 0;
     if (band > .01) {
-      const p = pose[COVER], z = p.z + .013, c = Math.cos(p.rz), s = Math.sin(p.rz), q = 1 - ease(band), bx = p.x + .4 * packed * s, by = p.y - .4 * packed * c;
+      const p = pose[COVER], z = p.z + .013, c = Math.cos(p.rz), s = Math.sin(p.rz), q = 1 - soft(band), bx = p.x + .4 * packed * s, by = p.y - .4 * packed * c;
       list.push({ id: "band", m: model(bx, by, z + q * 1.2, 0, 0, p.rz, packed), size: [1.674, .3], /* so that a fold falls on a line of the grid */ bend: [0, 0, 0, .685], a: white, kind: 0, color: [.9, .357, .216], gloss: .6, alpha: clamp(band * 3), r: 0 });
       list.push({ id: "seal", m: model(bx, by, z + .012 + q * 1.6, 0, 0, p.rz + q * .8, packed), size: [.46, .46], bend: [0, 0, 0, 0], a: seal, kind: 1, gloss: 1, alpha: clamp(band * 3), r: .23 });
     }
     if (g.y > -VIEW) {
-      const a = tex[screens[A.screen]], b = tex[screens[B.screen]]; list.push(...phone(g, a, b, A.screen === B.screen ? 0 : ease(clamp((T - .25) / .5)), white));
+      const a = tex[screens[A.screen]], b = tex[screens[B.screen]]; list.push(...phone(g, a, b, A.screen === B.screen ? 0 : soft(clamp((T - .2) / .6)), white));
     }
-    const dusk = ease(clamp((T - .1) / .6)), from = A.ground || PaperGL.BG, to = B.ground || PaperGL.BG;
+    const dusk = soft(clamp((T - .3) / .65)), from = A.ground || PaperGL.BG, to = B.ground || PaperGL.BG;
     desk.render(list, eyeAt, SUN, from.map((c, k) => lerp(c, to[k], dusk)));
 
     // words follow the same clock
     beats.forEach((el, k) => {
       const at = +el.dataset.beat, to = +(el.dataset.until || at), d = cur < at ? at - cur : cur > to ? cur - to : 0;
-      const v = calm.matches ? (d < .5 ? 1 : 0) : 1 - clamp((d - .16) / .2);
-      el.style.opacity = v.toFixed(3); el.style.translate = `0 ${((cur < at ? 1 : -1) * (1 - v) * 18).toFixed(1)}px`; el.classList.toggle("is-off", v < .02);
+      const v = calm.matches ? (d < .5 ? 1 : 0) : 1 - soft(clamp((d - .12) / .26));
+      el.style.opacity = v.toFixed(3); el.style.translate = `0 ${((cur < at ? 1 : -1) * (1 - v) * 26).toFixed(2)}px`; el.classList.toggle("is-off", v < .02);
     });
     root.dataset.at = cur.toFixed(2);
     return list;
@@ -290,11 +319,12 @@
     requestAnimationFrame(tick);
     if (!seen || !K.length || document.hidden) { last = now; return; }
     const dt = Math.min(.05, (now - last) / 1000 || .016);
-    if (last && now - last > 30 && now - last < 200) { if (slow < 2 && ++tick.bad > 30) { slow++; tick.bad = 0; measure(); } } else tick.bad = Math.max(0, tick.bad - 1);
+    if (last && now - last > 30 && now - last < 200) { if (slow < 2 && ++tick.bad > 30) { slow++; tick.bad = 0; dpr = Math.min(devicePixelRatio || 1, [2, 1.35, 1][slow]); desk.resize(dpr); dirty = true; } } else tick.bad = Math.max(0, tick.bad - 1);
     last = now;
-    const f = 1 - Math.exp(-dt * 10), g = 1 - Math.exp(-dt * 4);
-    const moving = Math.abs(want - cur) > .0004 || Math.abs(tx - mx) + Math.abs(ty - my) > .002 || (cur < .95 && !calm.matches);
-    cur = calm.matches || Math.abs(want - cur) < .0004 ? want : cur + (want - cur) * f; mx += (tx - mx) * g; my += (ty - my) * g;
+    const g = 1 - Math.exp(-dt * 4);
+    const going = !calm.matches && glide(pace, want, dt); if (calm.matches) pace.at = want; cur = pace.at;
+    const moving = going || Math.abs(tx - mx) + Math.abs(ty - my) > .002 || (cur < .95 && !calm.matches);
+    mx += (tx - mx) * g; my += (ty - my) * g;
     if (moving || dirty) { dirty = false; draw(now); }
   }
   tick.bad = 0;
@@ -304,11 +334,11 @@
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); document.documentElement.classList.remove("gl"); });
 
   const dir = root.dataset.sheets, shots = root.dataset.screens;
-  measure(); cur = want;
+  measure(); cur = pace.at = want;
   Promise.all(sheets.map(s => load(`${dir}/${s.name}.webp`).then(im => { s.tex = texture(im); }))).then(() => {
     born = performance.now(); root.classList.add("is-ready"); dirty = true; requestAnimationFrame(tick); if (!calm.matches) idle(prepare);
     for (const side of ["left", "right"]) load(`${dir}/${side}.webp`).then(im => { tex[side] = texture(im); dirty = true; });
     screens.forEach(s => load(`${shots}/${s}.webp`).then(im => { tex[s] = texture(im); dirty = true; }));
   }).catch(() => document.documentElement.classList.remove("gl"));
-  window.__desk = { still(at, sec = 9, since = 99) { want = cur = at; born = (sec - since) * 1000; return draw(sec * 1000); }, ready: () => root.classList.contains("is-ready") && Object.keys(tex).length === screens.length + 2 };
+  window.__desk = { get eye() { return eye; }, still(at, sec = 9, since = 99) { want = cur = pace.at = at; pace.speed = 0; born = (sec - since) * 1000; return draw(sec * 1000); }, ready: () => root.classList.contains("is-ready") && Object.keys(tex).length === screens.length + 2 };
 })();

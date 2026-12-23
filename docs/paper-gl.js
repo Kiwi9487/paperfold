@@ -9,6 +9,15 @@
   };
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out = t => 1 - Math.pow(1 - t, 4);
+  // For everything that follows the scroll: half the rush of `ease`, so a slow scroll gives a slow, even movement.
+  const soft = t => t * t * (3 - 2 * t);
+  // Following the scroll without steps: a spring that never overshoots. A mouse wheel comes in notches and gets a longer, softer
+  // answer than a finger, which is already smooth. `s` holds { at, speed }.
+  const FINGER = matchMedia("(pointer: coarse)").matches;
+  const glide = (s, want, dt) => {
+    const w = FINGER ? 20 : 9.5, d = s.at - want, k = Math.exp(-w * dt), c = s.speed + w * d; s.at = want + (d + c * dt) * k; s.speed = (s.speed - w * c * dt) * k;
+    if (Math.abs(s.at - want) < 2e-4 && Math.abs(s.speed) < 2e-3) { s.at = want; s.speed = 0; return false; } return true;
+  };
   const BG = [247 / 255, 241 / 255, 231 / 255], VIEW = 3.6, FOV = 28 * Math.PI / 180, DIST = VIEW / 2 / Math.tan(FOV / 2);
 
   // A light from direction v, with its orthographic view for the shadow map.
@@ -59,52 +68,55 @@
     return { list, lid };
   };
 
-  // An open book. The pages swing up out of the spine and then fall away gently towards the fore edge;
-  // `rest` is that line, in page widths, u being the distance from the spine.
+  // A book. Shut, it is a flat block between two boards; open, the pages swing up out of the spine and then fall away
+  // gently towards the fore edge: `rest` is that line, in page widths, u being the distance from the spine.
   const PAGE = [1, 1.414], BOARD = .02, rest = u => .03 + .124 * (1 - Math.exp(-u / .062)) - .05 * u * u;
   // Rows of points become triangles that carry their own normals: `at(i, j)` gives [place on the sheet, position].
   const net = (nx, ny, at) => {
-    const p = [], out = [], sub = (a, b) => [a[2] - b[2], a[3] - b[3], a[4] - b[4]];
+    const p = [], out = new Float32Array(nx * ny * 48), sub = (a, b) => [a[2] - b[2], a[3] - b[3], a[4] - b[4]]; let n = 0;
     for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) p.push(at(i / nx, j / ny));
     const q = (i, j) => p[clamp(j, 0, ny) * (nx + 1) + clamp(i, 0, nx)];
-    const corner = (i, j) => { const e = sub(q(i + 1, j), q(i - 1, j)), f = sub(q(i, j + 1), q(i, j - 1)), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1; out.push(...q(i, j), n[0] / l, n[1] / l, n[2] / l); };
+    const normals = p.map((_, k) => { const i = k % (nx + 1), j = (k - i) / (nx + 1), e = sub(q(i + 1, j), q(i - 1, j)), f = sub(q(i, j + 1), q(i, j - 1)), v = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...v) || 1; return v.map(c => c / l); });
+    const corner = (i, j) => { const k = j * (nx + 1) + i; out.set(p[k], n); out.set(normals[k], n + 5); n += 8; };
     for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 0], [1, 1], [0, 1]]) corner(i + a, j + b);
-    return new Float32Array(out);
+    return out;
   };
-  // A sheet on its way into the book: as bent as it was in the air, and more and more shaped like the page it lands on.
-  const leaf = ([w, h], [k, dir], amount) => net(24, 6, (u, v) => {
-    const px = (u - .5) * w, py = (v - .5) * h, dx = Math.cos(dir), dy = Math.sin(dir), s = px * dx + py * dy, q = Math.abs(k) > .001 ? Math.sin(k * s) / k - s : 0, z = Math.abs(k) > .001 ? (1 - Math.cos(k * s)) / k : 0;
-    return [u, v, px + dx * q, py + dy * q, z + rest(u) * amount];
-  });
-  const bookParts = (() => {
-    const [w, h] = PAGE, fan = .035; let made = null; // the fore edge leans out, page by page
-    return () => made ||= [-1, 1].map(side => ({
-      side,
-      page: net(26, 1, (u, v) => { const t = side > 0 ? u : 1 - u; return [u, v, side * t * w, (v - .5) * h, rest(t)]; }),
-      edges: [
-        net(26, 1, (u, v) => { const t = side > 0 ? u : 1 - u; return [.02 + .03 * t, v, side * t * (w + fan * (1 - v)), -h / 2, v * rest(t)]; }),
-        net(26, 1, (u, v) => { const t = side > 0 ? 1 - u : u; return [.02 + .03 * t, v, side * t * (w + fan * (1 - v)), h / 2, v * rest(t)]; }),
-        net(1, 1, (u, v) => [.05 + u * .9, v, side * (w + fan * (1 - v)), side * (u - .5) * h, v * rest(1)]),
-      ],
-    }));
-  })();
-  const ribbon = net(4, 44, (u, v) => { // lies on the left page beside the spine, hangs over the foot of the book and ends on the cloth
-    const y = .69 - v * 1.72, hang = clamp((-y - .7) / .05), far = clamp((-y - .72) / .3), x = -.042 + u * .034;
-    return [u, 1 - v, x + Math.sin(far * 2.4) * .05, y - (v === 1 ? Math.abs(u - .5) * -.05 : 0), lerp(rest(-x) + .006, .006 - BOARD, hang * hang * (3 - 2 * hang))];
-  });
-  const book = (o, { left, right, edge, white }, color = [.86, .33, .2]) => {
-    const list = [], id = "book", s = o.s, m = (x, y, z) => mul(model(o.x, o.y, o.z, 0, 0, o.rz || 0, s), model(x, y, z, 0, 0, 0, 1)), flat = { id, bend: [0, 0, 0, 0], a: white, kind: 0, gloss: .3, alpha: 1, r: 0 };
-    for (const side of [-1, 1]) for (let i = 0; i < 4; i++) list.push({ ...flat, m: m(side * .562, 0, BOARD * i / 3), size: [1.05, 1.5], color: color.map(c => c * (i < 3 ? .72 : 1)), r: .022 });
-    list.push({ ...flat, m: m(0, 0, BOARD * .5), size: [.16, 1.49], color: color.map(c => c * .8) });
-    for (const { side, page, edges } of bookParts()) {
-      for (const mesh of edges) list.push({ ...flat, m: m(0, 0, BOARD), size: PAGE, mesh, a: edge, kind: 1, gloss: 0, glow: .55 });
-      list.push({ ...flat, m: m(0, 0, BOARD), size: PAGE, mesh: page, a: (side < 0 ? left : right) || white, kind: 1, gloss: .3 });
+  // `o` is its place { x, y, z, rz, s } with the middle of the spine at x, y; `open` runs from 0, shut, to 1, lying flat; `thin` is how thick
+  // each half is while it is shut; `rim` how far the boards have grown out over the pages. `leaves` turn one after another: { front, back, turn }.
+  const book = (o, { left, right, cover, edge, white, leaves = [] }, color = [.86, .33, .2]) => {
+    const { s, open = 1, thin = .035, rim = 1, alpha = 1 } = o, [w, h] = PAGE, fan = .035, list = [], turn = Math.PI * (1 - open), swell = soft(clamp((Math.PI - turn - .35) / 2.1)), high = u => lerp(thin, rest(u), swell);
+    const whole = model(o.x, o.y, o.z, 0, 0, o.rz || 0, s), hinge = BOARD + thin, half = mul(whole, mul(model(0, 0, hinge, 0, turn, 0, 1), model(0, 0, -hinge, 0, 0, 0, 1)));
+    const put = (side, m, more) => list.push({ id: "book", m: mul(side < 0 ? half : whole, m), bend: [0, 0, 0, 0], a: white, kind: 0, gloss: .3, alpha, r: 0, ...more }), at = (x, y, z, ry = 0) => model(x, y, z, 0, ry, 0, 1);
+    const board = [lerp(1, 1.05, rim), lerp(1.414, 1.5, rim)], mid = lerp(.5, .562, rim);
+    if (open < .9) put(-1, at(-mid, 0, -.0012, Math.PI), { size: board, a: cover || white, kind: 1, gloss: .5, r: .022 * rim }); // the front, printed
+    for (const side of [-1, 1]) for (let i = 0; i < 4; i++) put(side, at(side * mid, 0, BOARD * i / 3), { size: board, color: color.map(c => c * (i < 3 ? .72 : 1)), r: .022 * rim });
+    // the spine bends from one board to the other
+    const inner = mid - board[0] / 2, cos = Math.cos(turn), sin = Math.sin(turn), from = [inner, 0], to = [-inner * cos - hinge * sin, hinge + inner * sin - hinge * cos], pull = .03 + .05 * (1 - open);
+    put(1, at(0, 0, 0), { size: [.16, 1.49], color: color.map(c => c * .9), mesh: net(12, 1, (u, v) => {
+      const a = (1 - u) ** 3, b = 3 * u * (1 - u) ** 2, c = 3 * u * u * (1 - u), d = u ** 3; return [1 - u, v, a * from[0] + b * (from[0] - pull) + c * (to[0] + pull * cos) + d * to[0], (.5 - v) * board[1], Math.max(.001, a * from[1] + b * from[1] + c * (to[1] - pull * sin) + d * to[1])];
+    }) });
+    for (const side of [-1, 1]) {
+      const near = side > 0 ? u => u : u => 1 - u, block = (nx, f) => put(side, at(0, 0, BOARD), { size: PAGE, mesh: net(nx, 1, f), a: edge, kind: 1, gloss: 0, glow: .55 });
+      block(26, (u, v) => { const t = near(u); return [.02 + .03 * t, v, side * t * (w + fan * swell * (1 - v)), -h / 2, v * high(t)]; });
+      block(26, (u, v) => { const t = 1 - near(u); return [.02 + .03 * t, v, side * t * (w + fan * swell * (1 - v)), h / 2, v * high(t)]; });
+      block(1, (u, v) => [.05 + u * .9, v, side * (w + fan * swell * (1 - v)), side * (u - .5) * h, v * high(1)]);
+      put(side, at(0, 0, BOARD), { size: PAGE, mesh: net(26, 1, (u, v) => { const t = near(u); return [u, v, side * t * w, (v - .5) * h, high(t)]; }), a: (side < 0 ? left : right) || white, kind: 1 });
     }
-    list.push({ ...flat, m: m(0, 0, BOARD), size: PAGE, mesh: ribbon, color: [.93, .74, .5], gloss: .8 });
+    // The ribbon lies in the fold, hangs over the foot of the book and ends on the cloth.
+    if (alpha >= 1) put(1, at(0, 0, BOARD), { size: PAGE, color: [.93, .74, .5], gloss: .8, mesh: net(4, 44, (u, v) => {
+      const y = .69 - v * lerp(1.4, 1.72, rim), hang = clamp((-y - .7) / .05), far = clamp((-y - .72) / .3), x = .012 + u * .034;
+      return [u, 1 - v, x + Math.sin(far * 2.4) * .05, y - (v === 1 ? Math.abs(u - .5) * -.05 : 0), lerp(high(x) + .005 * swell, .006 - BOARD, hang * hang * (3 - 2 * hang))];
+    }) });
+    // Every point of a turning leaf goes round the spine at its own distance, the fore edge a little behind, so no leaf can touch the next.
+    leaves.forEach((l, i) => {
+      if (open < .04) return; const up = .010 + .004 * (leaves.length - i), base = BOARD + high(0) + up;
+      put(1, at(0, 0, 0), { size: PAGE, a: l.front || white, back: l.back || white, kind: 1, mesh: net(26, 1, (t, v) => {
+        const z = high(t) - high(0), r = Math.hypot(t * w * .998, z), a = Math.atan2(z, t || 1e-6), k = soft(clamp(l.turn * 1.28 - .28 * t * t)), b = lerp(a, Math.PI - a, k);
+        return [t, v, Math.cos(b) * r, (v - .5) * h, base + .008 * i * k + Math.sin(b) * r];
+      }) });
+    });
     return list;
   };
-  // What a sheet has to clear when it comes down on the book: its two halves.
-  const halves = o => [-1, 1].map(side => ({ x: o.x + side * .5 * o.s * Math.cos(o.rz || 0), y: o.y + side * .5 * o.s * Math.sin(o.rz || 0), z: o.z + BOARD * o.s, rz: o.rz || 0, s: o.s, size: PAGE, leaf: 1, side }));
 
   // Drawn once: the cut edges of a block of pages, and the lining printed on the back of the cover.
   const drawn = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d")); return c; };
@@ -120,13 +132,12 @@
   const GAP = .013, SLOPE = 1.6, SX = 9, SY = 12;
   const surface = o => {
     let lifted = 0;
-    const m = model(o.x, o.y, o.z, o.rx || 0, o.ry || 0, o.rz || 0, o.s), k = o.k || 0, c = o.c > .01 ? o.c : 0, leafy = o.leaf || 0, into = o.side || 1, dx = Math.cos(o.ka || 0), dy = Math.sin(o.ka || 0), hw = o.size[0] / 2, hh = o.size[1] / 2;
+    const m = model(o.x, o.y, o.z, o.rx || 0, o.ry || 0, o.rz || 0, o.s), k = o.k || 0, c = o.c > .01 ? o.c : 0, dx = Math.cos(o.ka || 0), dy = Math.sin(o.ka || 0), hw = o.size[0] / 2, hh = o.size[1] / 2;
     const det = m[0] * m[5] - m[4] * m[1], s0 = -hw + .1 * o.size[0], flat = Math.abs(k) < .001;
     const at = (px, py) => { // a point of the sheet, in the world
       let a = px, b = py, h = 0;
       if (!flat) { const s = px * dx + py * dy, q = Math.sin(k * s) / k - s; a += dx * q; b += dy * q; h = (1 - Math.cos(k * s)) / k; }
       if (c > 0) { const t = Math.max(px - s0, 0); a = Math.min(px, s0) + Math.sin(c * t) / c; b = py; h = (1 - Math.cos(c * t)) / c; }
-      if (leafy > 0) h += leafy * rest(clamp(into > 0 ? px / o.size[0] + .5 : .5 - px / o.size[0]));
       return [m[0] * a + m[4] * b + m[8] * h + m[12], m[1] * a + m[5] * b + m[9] * h + m[13], m[2] * a + m[6] * b + m[10] * h + m[14]];
     };
     const height = (x, y, side) => { // of the sheet at x, y; beside the sheet it falls away (side -1) or climbs (side 1)
@@ -142,15 +153,15 @@
       const qx = clamp(px, -hw, hw), qy = clamp(py, -hh, hh);
       return at(qx, qy)[2] + lifted + side * SLOPE * Math.hypot(px - qx, py - qy) * o.s;
     };
-    const pts = []; for (let i = 0; i < SX; i++) for (let j = 0; j < SY; j++) pts.push(at((leafy > 0 ? 2 * (into > 0 ? (i / (SX - 1)) ** 2 : 1 - (1 - i / (SX - 1)) ** 2) - 1 : i / (SX - 1) * 2 - 1) * hw, (j / (SY - 1) * 2 - 1) * hh));
+    const pts = []; for (let i = 0; i < SX; i++) for (let j = 0; j < SY; j++) pts.push(at((i / (SX - 1) * 2 - 1) * hw, (j / (SY - 1) * 2 - 1) * hh));
     return { pts, k, tilt: Math.abs(o.rx || 0) + Math.abs(o.ry || 0), height, raise: d => { lifted += d; pts.forEach(p => { p[2] += d; }); }, x: o.x, y: o.y, rad: Math.hypot(hw, hh) * o.s + Math.abs(c) * .2, top: Math.max(...pts.map(p => p[2])), low: Math.min(...pts.map(p => p[2])) };
   };
-  const stack = items => {
+  const stack = (items, spare = 0) => { // `spare`: how much more room than needed
     const done = [];
     for (const o of items) {
-      const me = surface(o); let lift = Math.max(0, .004 - me.low);
+      const me = surface(o); let lift = Math.max(0, .004 + spare - me.low);
       for (const un of done) {
-        const gap = GAP + Math.min(.02, (me.k + un.k) * .03 + Math.abs(me.tilt - un.tilt) * .05); // curved sheets are only sampled, so give them more air
+        const gap = GAP + spare + Math.min(.02, (me.k + un.k) * .03 + Math.abs(me.tilt - un.tilt) * .05); // curved sheets are only sampled, so give them more air
         const reach = un.top + gap - me.low; if (reach <= lift || Math.hypot(un.x - me.x, un.y - me.y) > un.rad + me.rad + (reach - lift) / SLOPE) continue;
         for (const p of me.pts) if (un.top + gap - p[2] > lift) lift = Math.max(lift, un.height(p[0], p[1], -1) + gap - p[2]);
         for (const p of un.pts) if (p[2] + gap - me.low > lift) lift = Math.max(lift, p[2] + gap - me.height(p[0], p[1], 1));
@@ -300,5 +311,5 @@
   const resize = dpr => { const r = canvas.getBoundingClientRect(); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } return r.width / r.height; };
   return { texture, white, camera, render, resize };
   };
-  window.PaperGL = { create, BG, LEAN, stack, book, halves, leaf, cut, lining, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, out, VIEW };
+  window.PaperGL = { create, BG, LEAN, stack, book, cut, lining, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, soft, out, glide, VIEW };
 })();
