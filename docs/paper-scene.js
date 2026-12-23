@@ -227,7 +227,7 @@
   // How far each sheet must rise to clear the others, looked up a little before and after the current point,
   // so that it starts to rise early and gently instead of jumping when two sheets meet.
   // Raising one sheet can push it into the next, so the same is done again for what is left over.
-  const STEP = 1 / 80, REACH = 8, ROUNDS = 3, rises = [], peaks = []; let ahead = 0;
+  const STEP = 1 / 40, REACH = 5, ROUNDS = 4, rises = [], peaks = []; let ahead = 0;
   const forget = () => { ahead = 0; for (let r = 0; r < ROUNDS; r++) { rises[r] = new Map(); peaks[r] = new Map(); } };
   const once = (map, i, make) => { if (!map.has(i)) map.set(i, make()); return map.get(i); };
   const rise = (r, i) => once(rises[r], i, () => {
