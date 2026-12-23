@@ -20,7 +20,8 @@ export const tex = (s, display = true) => ad.innerHTML(doc.convert(s, { display 
 // d3-contour gives GeoJSON in grid units; a flat path writer is all we need.
 const geoPath = () => g => g.coordinates.map(p => p.map(r => 'M' + r.map(q => q.map(v => v.toFixed(2)).join(' ')).join('L') + 'Z').join('')).join('');
 
-const lang = process.argv[2] || 'zh', T = (await import(`./text.${lang}.mjs`)).default, C = A.C, zh = lang === 'zh';
+// node build.mjs zh left,right  renders only those
+const some = process.argv[3]?.split(','), lang = process.argv[2] || 'zh', T = (await import(`./text.${lang}.mjs`)).default, C = A.C, zh = lang === 'zh';
 const icon = 'data:image/png;base64,' + readFileSync(path.join(here, '../../docs/assets/icon.png')).toString('base64');
 const W = 720, H = 1018;
 const eq = (s, n) => `<div class="eq"><i>${tex(s)}</i>${n ? `<b>(${n})</b>` : ''}</div>`;
@@ -46,7 +47,11 @@ const sheets = {
   receipt: [380, 760, `<div style="padding:44px 34px;font:400 21px/1.5 'Noto Sans SC';color:${C.ink}"><div style="font:600 40px 'Noto Serif SC';text-align:center;margin-bottom:26px">${T.receipt.shop}</div><div class="cut"></div>${T.receipt.rows.map(r => `<div class="rr"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}<div class="cut"></div><div class="rr" style="font-weight:700;font-size:28px"><span>${T.receipt.total[0]}</span><span>${T.receipt.total[1]}</span></div>
     <svg viewBox="0 0 312 90" style="margin:46px 0 10px">${(() => { const r = A.rng(3); let x = 0, s = ''; while (x < 308) { const w = 1.5 + r() * 5; s += `<rect x="${x}" width="${w}" height="90"/>`; x += w + 1.5 + r() * 5; } return s; })()}</svg><div style="text-align:center">${T.receipt.thanks}</div></div>`],
 };
-const css = `html:not([lang=zh-CN]) .tx p{font-size:23px;line-height:1.62;hyphens:auto}html:not([lang=zh-CN]) h1{font-size:48px;margin-bottom:34px}html:not([lang=zh-CN]) .tx p{text-indent:1.4em}html:not([lang=zh-CN]) .drop p:first-child{text-indent:0}*{box-sizing:border-box}body{margin:0}.s{position:relative;overflow:hidden;background:${C.paper};color:${C.ink};font-family:"Noto Serif SC",serif}svg{display:block;width:100%}
+// The open book: the page with the formulas and the one opposite, a little darker towards the spine.
+sheets.right = [W, H, sheets.math[2] + '<div class="gutter"></div>'];
+const rings = () => { let s = ''; for (const [x, c] of [[178, C.ink], [382, C.orange]]) for (let i = 1; i < 19; i++) s += `<circle cx="${x}" cy="120" r="${i * 17}" fill="none" stroke="${c}" stroke-width="${(2.3 - i * .085).toFixed(2)}" stroke-opacity="${(1 - i * .042).toFixed(2)}"/>`; return `<svg viewBox="0 0 560 240" style="margin:30px 0 14px">${s}<circle cx="178" cy="120" r="5"/><circle cx="382" cy="120" r="5" fill="${C.orange}"/></svg>`; };
+sheets.left = [W, H, `<div class="pg"><div class="hd"><span>${T.left.page}</span><span>${T.left.head}</span></div><div class="tx" style="margin-top:46px"><p>${T.left.p1}</p></div>${rings()}<p class="fg"><b>${T.left.fig[0]}</b>${T.left.fig[1]}</p><div class="tx"><p>${T.left.p2}</p><p>${T.left.p3}</p></div></div><div class="gutter" style="scale:-1 1"></div>`];
+const css = `.gutter{position:absolute;inset:0;background:linear-gradient(90deg,rgba(74,56,34,.62),rgba(84,64,40,.3) 2.6%,rgba(96,76,50,.13) 7%,rgba(110,90,60,.045) 15%,transparent 27%);mix-blend-mode:multiply}.fg{font:400 18px/1.5 "Noto Serif SC";margin:0 0 30px;text-align:center}.fg b{font-weight:600;margin-right:12px;color:${C.deep}}html:not([lang=zh-CN]) .tx p{font-size:23px;line-height:1.62;hyphens:auto}html:not([lang=zh-CN]) h1{font-size:48px;margin-bottom:34px}html:not([lang=zh-CN]) .tx p{text-indent:1.4em}html:not([lang=zh-CN]) .drop p:first-child{text-indent:0}*{box-sizing:border-box}body{margin:0}.s{position:relative;overflow:hidden;background:${C.paper};color:${C.ink};font-family:"Noto Serif SC",serif}svg{display:block;width:100%}
 .pg{padding:52px 76px}.hd{display:flex;justify-content:space-between;font:400 17px 'Noto Serif SC';color:${C.soft};border-bottom:1.5px solid ${C.ink};padding-bottom:10px}
 .no{font:400 25px 'Noto Serif SC';color:${C.deep};margin:74px 0 12px}h1{font:600 54px/1.24 "Noto Serif SC";margin:0 0 46px;letter-spacing:-.01em}
 .tx p{font:400 24px/1.86 "Noto Serif SC";margin:0 0 6px;text-align:justify;text-indent:2em}.drop p:first-child{text-indent:0}.drop p:first-child::first-letter{font:600 101px/.98 "Noto Serif SC";float:left;color:${C.orange};margin:4px 14px 0 0}
@@ -59,6 +64,7 @@ const b = await chromium.launch(), tmp = process.env.SHEET_TMP || '/tmp/sheets';
 const out = path.join(here, '../../docs/assets/sheets', lang); mkdirSync(out, { recursive: true });
 const p = await b.newPage({ viewport: { width: 1000, height: 1100 }, deviceScaleFactor: 1.42 });
 for (const [n, [w, h, html]] of Object.entries(sheets)) {
+  if (some && !some.includes(n)) continue;
   await p.setContent(`<html lang="${T.lang}"><style>${css}</style><div class="s" style="width:${w}px;height:${h}px">${html}</div>`);
   await p.evaluate(() => document.fonts.ready);
   await p.locator('.s').screenshot({ path: `${tmp}/${n}.png` });

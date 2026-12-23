@@ -27,9 +27,7 @@
     const tall = asp < 1.15, t = clock % LOOP, list = [];
     const cam = tall ? { tilt: .72, zoom: .685 * clamp(asp / .66, .9, 1.4), turn: 0, ox: 0, oy: -.1 } : { tilt: .82, zoom: .82 * clamp(asp / 1.6, .72, 1), turn: 0, ox: 0, oy: -.185 };
     const lap = tall ? { x: .02, y: .74, rz: -.05 } : { x: 1.12, y: -.46, rz: -.1 }, ph = tall ? { x: -.78, y: -1.42, z: .02, rz: .12, s: 1.0 } : { x: -1.86, y: -.94, z: .02, rz: .13, s: 1.02 };
-    // the screen dims a little behind the pages it is holding
-    const held = Math.max(0, ...pages.map(p => p.back ? clamp((t - p.from + .5) / .4) * clamp((p.from + .5 - t) / .5) : clamp((t - p.from - TRIP * .6) / .5) * clamp((p.from + TRIP + 2.4 - t) / .5))) * veil;
-    const { list: machine, lid } = laptop(lap, keys, tex.pc, null, 0, held * .86, white); list.push(...machine);
+    const { list: machine, lid } = laptop(lap, keys, tex.pc, null, 0, white); list.push(...machine);
     // phone
     list.push(...phone(ph, tex.phone, null, 0, white));
     const onPhone = { x: ph.x, y: ph.y, z: ph.z + .13, rx: 0, ry: 0, rz: ph.rz, s: .62 };

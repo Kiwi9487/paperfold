@@ -48,7 +48,7 @@
     g.fillStyle = "#c9c2b5"; box(385, 492, 390, 248, 18); g.fill(); g.strokeStyle = "#aea698"; g.lineWidth = 2.5; g.stroke();
     return c;
   };
-  const laptop = (at, keys, screen, next, mix, veil, white) => {
+  const laptop = (at, keys, screen, next, mix, white) => {
     const list = [], id = "laptop", plain = (m, size, r, color, more) => list.push({ id, m, size, bend: [0, 0, 0, 0], a: white, kind: 0, color, gloss: 0, alpha: 1, r, ...more });
     const slab = (m, size, r, thick, n, col) => { for (let i = 0; i < n; i++) { const e = i === 0 || i === n - 1 ? .86 : 1; plain(mul(m, model(0, 0, -thick + thick * i / (n - 1), 0, 0, 0, 1)), size, r, col.map(c => c * e)); } };
     const base = mul(model(at.x, at.y, 0, 0, 0, at.rz, 1), model(0, 0, .1, 0, 0, 0, 1)), lid = mul(base, mul(model(0, .99, .02, LEAN, 0, 0, 1), model(0, .97, 0, 0, 0, 0, 1)));
@@ -56,9 +56,63 @@
     plain(mul(base, model(0, 0, .004, 0, 0, 0, 1)), [2.93, 1.95], .09, undefined, { a: keys, kind: 1, gloss: .2 });
     slab(lid, [2.96, 1.92], .1, .05, 4, [.15, .155, .14]);
     plain(mul(lid, model(0, .015, .006, 0, 0, 0, 1)), [2.82, 1.7625], .035, undefined, { a: screen || white, b: next || white, mix, kind: 2, fit: [1, 1], gloss: .15 });
-    if (veil > .01) plain(mul(lid, model(0, .015, .01, 0, 0, 0, 1)), [2.82, 1.7625], .035, [.11, .17, .13], { glow: 1, alpha: veil });
     return { list, lid };
   };
+
+  // An open book. The pages swing up out of the spine and then fall away gently towards the fore edge;
+  // `rest` is that line, in page widths, u being the distance from the spine.
+  const PAGE = [1, 1.414], BOARD = .02, rest = u => .03 + .124 * (1 - Math.exp(-u / .062)) - .05 * u * u;
+  // Rows of points become triangles that carry their own normals: `at(i, j)` gives [place on the sheet, position].
+  const net = (nx, ny, at) => {
+    const p = [], out = [], sub = (a, b) => [a[2] - b[2], a[3] - b[3], a[4] - b[4]];
+    for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) p.push(at(i / nx, j / ny));
+    const q = (i, j) => p[clamp(j, 0, ny) * (nx + 1) + clamp(i, 0, nx)];
+    const corner = (i, j) => { const e = sub(q(i + 1, j), q(i - 1, j)), f = sub(q(i, j + 1), q(i, j - 1)), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1; out.push(...q(i, j), n[0] / l, n[1] / l, n[2] / l); };
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 0], [1, 1], [0, 1]]) corner(i + a, j + b);
+    return new Float32Array(out);
+  };
+  // A sheet on its way into the book: as bent as it was in the air, and more and more shaped like the page it lands on.
+  const leaf = ([w, h], [k, dir], amount) => net(24, 6, (u, v) => {
+    const px = (u - .5) * w, py = (v - .5) * h, dx = Math.cos(dir), dy = Math.sin(dir), s = px * dx + py * dy, q = Math.abs(k) > .001 ? Math.sin(k * s) / k - s : 0, z = Math.abs(k) > .001 ? (1 - Math.cos(k * s)) / k : 0;
+    return [u, v, px + dx * q, py + dy * q, z + rest(u) * amount];
+  });
+  const bookParts = (() => {
+    const [w, h] = PAGE, fan = .035; let made = null; // the fore edge leans out, page by page
+    return () => made ||= [-1, 1].map(side => ({
+      side,
+      page: net(26, 1, (u, v) => { const t = side > 0 ? u : 1 - u; return [u, v, side * t * w, (v - .5) * h, rest(t)]; }),
+      edges: [
+        net(26, 1, (u, v) => { const t = side > 0 ? u : 1 - u; return [.02 + .03 * t, v, side * t * (w + fan * (1 - v)), -h / 2, v * rest(t)]; }),
+        net(26, 1, (u, v) => { const t = side > 0 ? 1 - u : u; return [.02 + .03 * t, v, side * t * (w + fan * (1 - v)), h / 2, v * rest(t)]; }),
+        net(1, 1, (u, v) => [.05 + u * .9, v, side * (w + fan * (1 - v)), side * (u - .5) * h, v * rest(1)]),
+      ],
+    }));
+  })();
+  const ribbon = net(4, 44, (u, v) => { // lies on the left page beside the spine, hangs over the foot of the book and ends on the cloth
+    const y = .69 - v * 1.72, hang = clamp((-y - .7) / .05), far = clamp((-y - .72) / .3), x = -.042 + u * .034;
+    return [u, 1 - v, x + Math.sin(far * 2.4) * .05, y - (v === 1 ? Math.abs(u - .5) * -.05 : 0), lerp(rest(-x) + .006, .006 - BOARD, hang * hang * (3 - 2 * hang))];
+  });
+  const book = (o, { left, right, edge, white }, color = [.86, .33, .2]) => {
+    const list = [], id = "book", s = o.s, m = (x, y, z) => mul(model(o.x, o.y, o.z, 0, 0, o.rz || 0, s), model(x, y, z, 0, 0, 0, 1)), flat = { id, bend: [0, 0, 0, 0], a: white, kind: 0, gloss: .3, alpha: 1, r: 0 };
+    for (const side of [-1, 1]) for (let i = 0; i < 4; i++) list.push({ ...flat, m: m(side * .562, 0, BOARD * i / 3), size: [1.05, 1.5], color: color.map(c => c * (i < 3 ? .72 : 1)), r: .022 });
+    list.push({ ...flat, m: m(0, 0, BOARD * .5), size: [.16, 1.49], color: color.map(c => c * .8) });
+    for (const { side, page, edges } of bookParts()) {
+      for (const mesh of edges) list.push({ ...flat, m: m(0, 0, BOARD), size: PAGE, mesh, a: edge, kind: 1, gloss: 0, glow: .55 });
+      list.push({ ...flat, m: m(0, 0, BOARD), size: PAGE, mesh: page, a: (side < 0 ? left : right) || white, kind: 1, gloss: .3 });
+    }
+    list.push({ ...flat, m: m(0, 0, BOARD), size: PAGE, mesh: ribbon, color: [.93, .74, .5], gloss: .8 });
+    return list;
+  };
+  // What a sheet has to clear when it comes down on the book: its two halves.
+  const halves = o => [-1, 1].map(side => ({ x: o.x + side * .5 * o.s * Math.cos(o.rz || 0), y: o.y + side * .5 * o.s * Math.sin(o.rz || 0), z: o.z + BOARD * o.s, rz: o.rz || 0, s: o.s, size: PAGE, leaf: 1, side }));
+
+  // Drawn once: the cut edges of a block of pages, and the lining printed on the back of the cover.
+  const drawn = (w, h, f) => { const c = document.createElement("canvas"); c.width = w; c.height = h; f(c.getContext("2d")); return c; };
+  const cut = () => drawn(512, 128, g => { g.fillStyle = "#e9dfcd"; g.fillRect(0, 0, 512, 128); for (let y = 0; y < 128; y += 4) { g.fillStyle = `rgba(96,74,46,${.16 + .22 * Math.abs(Math.sin(y * 12.9))})`; g.fillRect(0, y, 512, 1.6); } });
+  const lining = () => drawn(720, 1018, g => {
+    const f = g.createLinearGradient(0, 0, 720, 1018); f.addColorStop(0, "#2f4a3b"); f.addColorStop(1, "#24382d"); g.fillStyle = f; g.fillRect(0, 0, 720, 1018);
+    g.fillStyle = "#e8c9a8"; for (let i = -23; i <= 23; i++) { g.globalAlpha = i % 4 ? .28 : .8; g.fillRect(360 + i * 15.2 - (i % 4 ? .7 : 1.1), 0, i % 4 ? 1.4 : 2.2, 1018); }
+  });
 
   // Paper cannot pass through paper. `items` are ordered from the table up; each one is lifted just enough to clear
   // everything below it. The clearance fades out beside a sheet instead of stopping at its edge, so lifts stay smooth.
@@ -66,12 +120,13 @@
   const GAP = .013, SLOPE = 1.6, SX = 9, SY = 12;
   const surface = o => {
     let lifted = 0;
-    const m = model(o.x, o.y, o.z, o.rx || 0, o.ry || 0, o.rz || 0, o.s), k = o.k || 0, c = o.c > .01 ? o.c : 0, dx = Math.cos(o.ka || 0), dy = Math.sin(o.ka || 0), hw = o.size[0] / 2, hh = o.size[1] / 2;
+    const m = model(o.x, o.y, o.z, o.rx || 0, o.ry || 0, o.rz || 0, o.s), k = o.k || 0, c = o.c > .01 ? o.c : 0, leafy = o.leaf || 0, into = o.side || 1, dx = Math.cos(o.ka || 0), dy = Math.sin(o.ka || 0), hw = o.size[0] / 2, hh = o.size[1] / 2;
     const det = m[0] * m[5] - m[4] * m[1], s0 = -hw + .1 * o.size[0], flat = Math.abs(k) < .001;
     const at = (px, py) => { // a point of the sheet, in the world
       let a = px, b = py, h = 0;
       if (!flat) { const s = px * dx + py * dy, q = Math.sin(k * s) / k - s; a += dx * q; b += dy * q; h = (1 - Math.cos(k * s)) / k; }
       if (c > 0) { const t = Math.max(px - s0, 0); a = Math.min(px, s0) + Math.sin(c * t) / c; b = py; h = (1 - Math.cos(c * t)) / c; }
+      if (leafy > 0) h += leafy * rest(clamp(into > 0 ? px / o.size[0] + .5 : .5 - px / o.size[0]));
       return [m[0] * a + m[4] * b + m[8] * h + m[12], m[1] * a + m[5] * b + m[9] * h + m[13], m[2] * a + m[6] * b + m[10] * h + m[14]];
     };
     const height = (x, y, side) => { // of the sheet at x, y; beside the sheet it falls away (side -1) or climbs (side 1)
@@ -87,7 +142,7 @@
       const qx = clamp(px, -hw, hw), qy = clamp(py, -hh, hh);
       return at(qx, qy)[2] + lifted + side * SLOPE * Math.hypot(px - qx, py - qy) * o.s;
     };
-    const pts = []; for (let i = 0; i < SX; i++) for (let j = 0; j < SY; j++) pts.push(at((i / (SX - 1) * 2 - 1) * hw, (j / (SY - 1) * 2 - 1) * hh));
+    const pts = []; for (let i = 0; i < SX; i++) for (let j = 0; j < SY; j++) pts.push(at((leafy > 0 ? 2 * (into > 0 ? (i / (SX - 1)) ** 2 : 1 - (1 - i / (SX - 1)) ** 2) - 1 : i / (SX - 1) * 2 - 1) * hw, (j / (SY - 1) * 2 - 1) * hh));
     return { pts, k, tilt: Math.abs(o.rx || 0) + Math.abs(o.ry || 0), height, raise: d => { lifted += d; pts.forEach(p => { p[2] += d; }); }, x: o.x, y: o.y, rad: Math.hypot(hw, hh) * o.s + Math.abs(c) * .2, top: Math.max(...pts.map(p => p[2])), low: Math.min(...pts.map(p => p[2])) };
   };
   const stack = items => {
@@ -140,16 +195,19 @@
     void main(){ vQ=aQ; vec3 a=bent(aQ); vec4 w=uM*vec4(a,1.); vW=w.xyz;
       vec3 dx=bent(aQ+vec2(.01,0.))-a, dy=bent(aQ+vec2(0.,.01))-a; vN=mat3(uM)*(uMesh>.5?aN:cross(dx,dy)); gl_Position=uVP*w; }`,
     `in vec2 vQ; in vec3 vN,vW; out vec4 o;
-    uniform sampler2D uA,uB,uShadow; uniform mat4 uLVP; uniform vec3 uL,uEye,uColor; uniform vec2 uSize,uFit; uniform float uMix,uKind,uR,uGloss,uAlpha,uGlow; ${RECT}
-    const vec2 D[16]=vec2[16](vec2(-.94,-.4),vec2(.95,-.77),vec2(-.09,-.93),vec2(.34,.29),vec2(-.92,.46),vec2(-.82,-.88),vec2(-.38,.28),vec2(.97,.76),vec2(.44,-.98),vec2(.54,-.47),vec2(-.26,-.42),vec2(.79,.19),vec2(-.24,1.),vec2(-.81,.91),vec2(.2,.79),vec2(.14,-.14));
+    uniform sampler2D uA,uB,uShadow; uniform mat4 uLVP; uniform vec3 uL,uEye,uColor; uniform vec2 uSize,uFit; uniform float uMix,uKind,uR,uGloss,uAlpha,uGlow,uBack,uGrain,uWorn; ${RECT}
+    float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f*=f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y); }
+    const float FOLDS[7]=float[7](.1309,.41888,.70686,.80285,.89884,1.18682,1.4748); // the creases of the dart, as angles at its nose
+    vec2 disk(float i,float n,float a){ float r=sqrt((i+.5)/n), t=i*2.399963+a; return r*vec2(cos(t),sin(t)); }
     float light(vec3 n){
       vec3 s=(uLVP*vec4(vW+n*.006,1.)).xyz*.5+.5; if(s.x<0.||s.x>1.||s.y<0.||s.y>1.) return 1.;
-      float a=6.283*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))); mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));
+      float a=6.283*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))); 
       vec3 q=mat3(uLVP)*n; vec2 G=clamp(-.5951*q.xy/q.z,-3.,3.); // how the depth of a leaning sheet changes across the samples
-      float e=.0012+.001*(1.-abs(dot(n,uL))), b=0.,c=0.; for(int i=0;i<16;i+=2){ vec2 k=R*D[i]*.022; float d=texture(uShadow,s.xy+k).r; if(d<s.z+dot(G,k)-e){b+=d;c+=1.;} }
+      float e=.0012+.001*(1.-abs(dot(n,uL))), b=0.,c=0.; for(float i=0.;i<9.;i++){ vec2 k=disk(i,9.,a)*.026; float d=texture(uShadow,s.xy+k).r; if(d<s.z+dot(G,k)-e){b+=d;c+=1.;} }
       if(c<.5) return 1.;
-      float far=s.z-b/c, r=clamp(far*.34,.0011,.024), v=0.; for(int i=0;i<16;i++){ vec2 k=R*D[i]*r; v+=step(s.z+dot(G,k)-e,texture(uShadow,s.xy+k).r); }
-      return mix(v/16.,1.,.62*smoothstep(.008,.1,far)); // the higher a sheet floats, the fainter its shadow
+      float far=s.z-b/c, r=clamp(far*.34,.0011,.024), v=0.; for(float i=0.;i<24.;i++){ vec2 k=disk(i,24.,a)*r*1.25; v+=step(s.z+dot(G,k)-e,texture(uShadow,s.xy+k).r); }
+      return mix(v/24.,1.,.62*smoothstep(.008,.1,far)); // the higher a sheet floats, the fainter its shadow
     }
     void main(){
       vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float al=uAlpha;
@@ -160,7 +218,12 @@
         if(uKind>1.5&&uMix>0.){ float x=q.x-1.+uMix; // screens push each other aside, as in the app
           vec3 l=textureGrad(uA,vec2(q.x+uMix*.3,q.y),dFdx(q),dFdy(q)).rgb*(1.-.35*uMix), r=textureGrad(uB,vec2(x,q.y),dFdx(q),dFdy(q)).rgb; t=mix(l*(1.-.25*exp(min(x,0.)*30.)),r,smoothstep(-.002,.002,x)); }
         else t=mix(texture(uA,q).rgb,texture(uB,q).rgb,uMix);
-        c=gl_FrontFacing?t:mix(vec3(.975,.95,.91),texture(uA,q,3.).rgb,.07); }
+        c=gl_FrontFacing?t:uBack>.5?texture(uB,vec2(1.-q.x,q.y)).rgb:mix(vec3(.975,.95,.91),texture(uA,q,3.).rgb,.05); }
+      if(uWorn>0.){ // where the sheet is creased, the print cracks and the paper shows
+        vec2 p=vec2(abs(vQ.x-.5)*uSize.x,(1.-vQ.y)*uSize.y); float a=atan(p.x,p.y), l=length(p), d=9.; for(int i=0;i<7;i++) d=min(d,abs(sin(a-FOLDS[i]))*l);
+        float w=max(.0016,fwidth(l)*.6), k=(1.-smoothstep(w*.4,w,d))*(.35+.65*noise(p*90.)); vec2 e=min(vQ,1.-vQ)*uSize; float rim=1.-smoothstep(w*.5,w*1.1,min(e.x,e.y));
+        c=mix(c,vec3(1.,.965,.92),max(k*.55,rim*.8)*uWorn); }
+      if(uGrain>0.){ vec2 g=vQ*uSize; float z=fwidth(g.x)+fwidth(g.y), f=1.-smoothstep(.002,.012,z); c*=1.+uGrain*smoothstep(.0012,.0026,z)*((noise(g*vec2(150.,190.))-.5)*.035*f+(noise(g*vec2(9.,34.)+4.)-.5)*.012); }
       float v=light(n), lit=dot(n,uL)/uL.z;
       if(uKind<1.5) c*=mix(clamp(.64+.36*lit,.5,1.04),1.,uGlow);
       vec3 e=normalize(uEye-vW), h=normalize(e+normalize(uL+vec3(.25,.1,0.)));
@@ -226,8 +289,8 @@
     gl.uniform1i(u.uA, 0); gl.uniform1i(u.uB, 1); gl.uniform1i(u.uShadow, 2); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
     const put = o => {
       gl.uniformMatrix4fv(u.uM, false, o.m); gl.uniform2fv(u.uSize, o.size); gl.uniform4fv(u.uBend, o.bend); gl.uniform2fv(u.uFit, o.fit || [1, 1]);
-      gl.uniform1f(u.uMix, o.mix || 0); gl.uniform1f(u.uKind, o.kind); gl.uniform1f(u.uR, o.r); gl.uniform1f(u.uGloss, o.gloss); gl.uniform1f(u.uGlow, o.glow || 0); gl.uniform1f(u.uAlpha, o.alpha); gl.uniform3fv(u.uColor, o.color || [1, 1, 1]);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.b || o.a);
+      gl.uniform1f(u.uMix, o.mix || 0); gl.uniform1f(u.uKind, o.kind); gl.uniform1f(u.uR, o.r); gl.uniform1f(u.uGloss, o.gloss); gl.uniform1f(u.uGlow, o.glow || 0); gl.uniform1f(u.uBack, o.back ? 1 : 0); gl.uniform1f(u.uGrain, o.r || o.kind > 1 || o.size[0] > 9 ? 0 : 1); gl.uniform1f(u.uWorn, o.worn || 0); gl.uniform1f(u.uAlpha, o.alpha); gl.uniform3fv(u.uColor, o.color || [1, 1, 1]);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.back || o.b || o.a);
       shape(o, u);
     };
     put({ m: model(0, 0, 0, 0, 0, 0, 1), size: [40, 40], bend: [0, 0, 0, 0], a: white, kind: 0, color: ground, gloss: 0, alpha: 1, r: 0 });
@@ -237,5 +300,5 @@
   const resize = dpr => { const r = canvas.getBoundingClientRect(); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } return r.width / r.height; };
   return { texture, white, camera, render, resize };
   };
-  window.PaperGL = { create, BG, LEAN, stack, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, out, VIEW };
+  window.PaperGL = { create, BG, LEAN, stack, book, halves, leaf, cut, lining, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, out, VIEW };
 })();

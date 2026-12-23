@@ -17,7 +17,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=5">
+  <link rel="stylesheet" href="home.css?v=6">
   <script>
     // The pinned desk needs WebGL2; without it the page reads as plain sections.
     try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
@@ -67,13 +67,13 @@
       </article>
       <article class="beat" data-beat="2" data-place="top">
         <h2>拆开，<br>一页是一页。</h2>
-        <h3>PDF 转图片</h3>
-        <p>按页导出，最高 300 DPI，页序不会乱。只想要其中几页，就只选那几页。</p>
+        <h3>PDF 转图片，页面也能整理</h3>
+        <p>按页导出，最高 300 DPI，也可以只选其中几页。还能把几份 PDF 合成一份，调换页序，转正或删掉某一页。</p>
       </article>
       <article class="beat" data-beat="3" data-place="right">
         <h2>订起来，<br>就是一本。</h2>
-        <h3>图片转 PDF</h3>
-        <p>照片、票据、扫描件排好顺序，合成一份 PDF。纸张、方向和页边距都能调。</p>
+        <h3>图片转 PDF，拍照也能成册</h3>
+        <p>照片、票据、扫描件排好顺序，合成一份 PDF。手边只有纸，就用相机拍下来，纸边自动找齐、拉正，阴影也会去掉。</p>
       </article>
       <article class="beat" data-beat="4" data-until="4.75">
         <h2>压薄一点，<br>字还清楚。</h2>
@@ -92,7 +92,7 @@
       </article>
       <article class="beat beat--cloth" data-beat="7.9">
         <h2 id="ebooks-title">一本书，<br>两种装帧。</h2>
-        <p>电子书可以装订成带页码的 PDF，PDF 也可以重排成能放大字号的电子书。两个方向都在手机里完成。</p>
+        <p>电子书可以装订成带页码的 PDF，PDF 也可以重排成能放大字号的电子书。两种都在手机里完成。</p>
         <h3>EPUB 装订成 PDF</h3>
         <ul><li>目录变成书签，页眉和页码落在每一页</li><li>公式按教科书的规矩排，太宽就在等号处折行</li><li>脚注留在本页页脚，编号点一下就能跳过去</li></ul>
       </article>
@@ -138,9 +138,8 @@
 
 <section id="privacy" class="ledger" aria-labelledby="privacy-title">
   <div class="wrap ledger-grid">
-    <header><h2 id="privacy-title">你的纸，<br>只留在<br>你自己的桌上。</h2><div class="stamp" aria-hidden="true"><b>纸间</b><span>只在本机</span></div></header>
-    <div><dl><div><dt>账号</dt><dd>没有</dd></div><div><dt>广告</dt><dd>没有</dd></div><div><dt>使用统计</dt><dd>没有</dd></div><div><dt>上传文件</dt><dd>没有</dd></div><div><dt>保存密码</dt><dd>没有</dd></div><div><dt>联网</dt><dd class="small">只在检查更新，或连接你自己的电脑时</dd></div></dl>
-    <p>Paperfold PC 会在启动时检查更新。诊断报告只在本机生成，由你决定要不要分享。</p></div>
+    <header><h2 id="privacy-title">你的纸，<br>只留在<br>你自己的桌上。</h2><p>Paperfold PC 会在启动时检查更新。诊断报告只在本机生成，由你决定要不要分享。</p></header>
+    <div><dl><div><dt>账号</dt><dd>没有</dd></div><div><dt>广告</dt><dd>没有</dd></div><div><dt>使用统计</dt><dd>没有</dd></div><div><dt>上传文件</dt><dd>没有</dd></div><div><dt>保存密码</dt><dd>没有</dd></div><div><dt>联网</dt><dd class="small">只在检查更新，或连接你自己的电脑时</dd></div></dl></div>
   </div>
 </section>
 
@@ -161,11 +160,11 @@
     <nav aria-label="页脚"><a href="#tools">功能</a><a href="#ebooks">电子书</a><a href="#pc">电脑互传</a><a href="#privacy">隐私</a><a href="#faq">常见问题</a><a href="download/" target="_blank" rel="noopener">下载</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">问题反馈</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">许可证</a></nav>
     <p class="foot-legal"><span>© 2026 Wenzhe Qiu。保留所有权利。尚未开源。</span><a href="#top">回到顶部</a></p></div>
 </footer>
-<script src="paper-gl.js?v=5" defer></script>
-<script src="paper-plane.js?v=5" defer></script>
-<script src="paper-scene.js?v=5" defer></script>
-<script src="pc-scene.js?v=5" defer></script>
-<script src="takeoff-scene.js?v=5" defer></script>
-<script src="home.js?v=5" defer></script>
+<script src="paper-gl.js?v=6" defer></script>
+<script src="paper-plane.js?v=6" defer></script>
+<script src="paper-scene.js?v=6" defer></script>
+<script src="pc-scene.js?v=6" defer></script>
+<script src="takeoff-scene.js?v=6" defer></script>
+<script src="home.js?v=6" defer></script>
 </body>
 </html>

@@ -76,15 +76,30 @@
     if (!calm.matches) new IntersectionObserver((e, eye) => { if (!e[0].isIntersecting) return; eye.disconnect(); setTimeout(() => { if (touched) return; size.value = +size.value + 7; setType(); }, 700); }, { threshold: .75 }).observe(page);
   });
 
-  guard(() => { // the seal on the privacy sheet
-    const seal = $(".stamp"); if (!seal || calm.matches) return; seal.classList.add("is-up");
-    new IntersectionObserver((e, eye) => { if (!e[0].isIntersecting) return; eye.disconnect(); setTimeout(() => { seal.classList.remove("is-up"); seal.classList.add("is-down"); }, 250); }, { threshold: .8 }).observe(seal);
+  guard(() => { // the ledger is ruled and filled in line by line, once, when the sheet is in view
+    const list = $(".ledger dl"); if (!list || calm.matches) return; list.classList.add("is-blank");
+    new IntersectionObserver((e, eye) => { if (!e[0].isIntersecting) return; eye.disconnect(); list.classList.add("is-ruled"); }, { threshold: .35 }).observe(list);
   });
 
   guard(() => { // day and night
     const box = $("[data-daynight]"), dusk = $("#dusk"); if (!box) return; let held = false, touched = false;
+    const film = matchMedia("(hover: none), (pointer: coarse), (max-width: 760px)").matches && !calm.matches; // on a phone nobody drags it: the day breaks by itself
     // the leaning line has to go a little past both edges
     const set = v => { v = clamp(v, 0, 100); dusk.value = v; box.style.setProperty("--x", (v * 1.14 - 7).toFixed(2) + "%"); };
+    if (film) {
+      box.classList.add("is-film"); dusk.remove(); set(0);
+      let run = 0, t = 0, last = 0, day = false;
+      const step = now => { // night to day in two seconds, and it stays day until the sheet has left the screen
+        t += last ? Math.min(.05, (now - last) / 1000) : 0; last = now; const p = clamp((t - .35) / 2.1, 0, 1); set((p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2) * 100);
+        run = p < 1 ? requestAnimationFrame(step) : 0;
+      };
+      const look = () => {
+        const r = box.parentNode.getBoundingClientRect();
+        if (r.top > innerHeight * .98 || r.bottom < 0) { if (day) { cancelAnimationFrame(run); run = t = last = 0; day = false; set(r.bottom < 0 ? 100 : 0); } }
+        else if (!day && (r.top < innerHeight * .12 && r.bottom > innerHeight * .9)) { day = true; if (+box.style.getPropertyValue("--x").slice(0, -1) < 100) run = requestAnimationFrame(step); }
+      };
+      addEventListener("scroll", look, { passive: true }); look(); return;
+    }
     const at = e => { const r = box.getBoundingClientRect(); set(((e.clientX - r.left) / r.width * 100 + 7) / 1.14); };
     dusk.addEventListener("input", () => { touched = true; set(+dusk.value); });
     box.addEventListener("pointerdown", e => { if (e.target === dusk) return; held = touched = true; box.setPointerCapture(e.pointerId); at(e); });
