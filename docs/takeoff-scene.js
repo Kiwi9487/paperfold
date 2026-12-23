@@ -13,8 +13,9 @@
 
   function draw(now) {
     const tall = asp < 1, p = calm.matches ? 1 : cur, sec = now / 1000, small = ease(span(p, .02, .42)), lift = ease(span(p, .5, .95)), gone = span(sec - left, 0, 1.5);
-    const close = Math.max(6.6, 4.9 * asp), at = tall ? { x: .05, y: .72, s: 1.02 } : { x: Math.min(1.78, .98 * asp), y: .02, s: 1.5 }, s = Math.exp(lerp(Math.log(close), Math.log(at.s), small));
-    const wait = calm.matches ? 0 : lift, o = { x: lerp(tall ? .29 * close : .08 * close, at.x, small), y: lerp(.3 * close, at.y, small) - (tall ? .3 * lift : 0), z: lerp(.02, .95, lift), rx: lift * .22, ry: lift * -.12, rz: lerp(-.1 * small, -.72, lift), s: s * lerp(1, tall ? .82 : .9, lift) };
+    const close = Math.max(6.6, 4.9 * asp), at = tall ? { x: .05, y: .72, s: 1.02 } : { x: Math.min(1.78, .98 * asp), y: .02, s: 1.66 }, s = Math.exp(lerp(Math.log(close), Math.log(at.s), small));
+    const wait = calm.matches ? 0 : lift, way = Math.sin(Math.PI * small), // it swings out to the right, so that the mark on the cover does not pass behind the buttons
+      o = { x: lerp(tall ? .29 * close : .08 * close, at.x, small) + (tall ? 0 : way * .62 * asp), y: lerp(.3 * close, at.y, small) - (tall ? .3 * lift : way * .3), z: lerp(.02, .95, lift), rx: lift * .22, ry: lift * -.12, rz: lerp(-.1 * small, -.72, lift), s: s * lerp(1, tall ? .82 : .9, lift) };
     o.x += Math.sin(sec * .7) * .04 * wait; o.y += Math.cos(sec * .55) * .035 * wait; o.z += Math.sin(sec * 1.1) * .04 * wait; o.ry += Math.sin(sec * .8) * .13 * wait; o.rx += Math.cos(sec * .7) * .05 * wait;
     if (gone > 0 && gone < 1) { const back = Math.sin(Math.min(1, gone * 4) * Math.PI / 2) * .18, go = Math.pow(span(gone, .2, 1), 2) * 6 - back; o.x += go * .75; o.y += go * .7; o.z += Math.max(0, go) * .22; }
     const away = gone >= 1 && sec - left < 4.5, list = [];

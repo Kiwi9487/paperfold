@@ -7,7 +7,7 @@
   if (!root) return;
   const canvas = root.querySelector("canvas");
   const beats = [...root.querySelectorAll("[data-beat]")];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), roomy = matchMedia("(min-width: 1001px) and (min-height: 560px) and (min-aspect-ratio: 1/1)"); // the same line as in home.css
   const desk = window.PaperGL && PaperGL.create(canvas);
   if (!desk) { document.documentElement.classList.remove("gl"); return; }
   const { light, load, phone, stack, model, clamp, lerp, ease, out, VIEW } = PaperGL, { texture, white } = desk;
@@ -68,19 +68,19 @@
           const n = fan.indexOf(i);
           if (n < 0) return P(-1.3, .1, .06, .05, { s: .6 });
           const c = n % 4, r = n >> 2;
-          return P(-.27 + c * .66, r ? -.53 : .53, .05 + n * .03, (n % 3 - 1) * .03 - .01, { s: .6, k: .22, ka: .3 + n * .4 });
+          return P(-.3 + c * .63, r ? -.5 : .5, .05 + n * .03, (n % 3 - 1) * .03 - .01, { s: .575, k: .22, ka: .3 + n * .4 });
         }) },
       { at: 3, cam: cam(.42, .98, -.1), phone: ph(-1.28, .02, .08, 1.05, .1), screen: 2,
         pose: each(i => {
           const n = photos.indexOf(i);
           if (i === COVER) return P(.42, 0, .24, .03, { s: 1.3, c: 1.75 });
-          if (n >= 0) return P([.42, .47, 1.62, 1.6][n], [.36, -.4, .74, -.42][n], [.19, .2, .3, .5][n], [.03, .0, -.2, .3][n], { s: [1.02, .8, .8, .95][n], k: n > 1 ? .4 : 0 });
+          if (n >= 0) return P([.42, .47, 1.54, 1.54][n], [.36, -.4, .74, -.42][n], [.19, .2, .3, .5][n], [.03, .0, -.2, .3][n], { s: [1.02, .8, .8, .95][n], k: n > 1 ? .4 : 0 });
           return P(.42, 0, .02 + pile(i) * .013, .03 + quarter(i), { s: 1.3 });
         }) },
-      { at: 4, cam: cam(.92, .98, -.34), phone: ph(-1.25, -.1, .1, 1.0, .06), screen: 3,
-        pose: each(i => P(.62, -.45, .05 + pile(i) * .118, quarter(i), { s: 1.12, k: .06 })) },
-      { at: 4.75, cam: cam(.92, .98, -.34), phone: ph(-1.25, -.1, .1, 1.0, .06), screen: 3,
-        pose: each(i => P(.62, -.02, .02 + pile(i) * .013, quarter(i), { s: 1.18 })) },
+      { at: 4, cam: cam(.92, .98, -.34), phone: ph(-1.12, -.06, .1, 1.0, .06), screen: 3,
+        pose: each(i => P(.68, -.45, .05 + pile(i) * .118, quarter(i), { s: 1.12, k: .06 })) },
+      { at: 4.75, cam: cam(.92, .98, -.34), phone: ph(-1.12, -.06, .1, 1.0, .06), screen: 3,
+        pose: each(i => P(.68, -.02, .02 + pile(i) * .013, quarter(i), { s: 1.18 })) },
       { at: 5.75, cam: cam(.5, 1.05, .14), phone: ph(-1.18, 0, -.05, 1.05, .08), screen: 4, band: 1,
         pose: each(i => P(.62, 0, .02 + pile(i) * .013, -.06 + quarter(i), { s: 1.36 })) },
       { at: 6.75, cam: cam(.34, .96, 0), phone: ph(-1.3, 0, .05, 1.1, .06), screen: 5,
@@ -105,6 +105,69 @@
       if (b.ground) { b.cam.oy = .5; b.cam.zoom *= .94; } // more words below the open book
       if (b.at > 6 && b.at < 7) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
     });
+    // On a computer every scene gets a composition of its own that fills the window; the words change sides with it.
+    if (roomy.matches) {
+      const view = (tilt, zoom, turn, ox, oy = 0) => ({ tilt, zoom: zoom * .9 * Math.min(1, asp / 1.55), turn, ox, oy }), set = (at, o) => Object.assign(list.find(b => b.at === at), o);
+      set(1, { cam: view(.16, 1.06, 0, .39), phone: ph(-.1, -.02, -.07, 1.62, .3), pose: each(i => {
+        const under = { [MAP]: [-1.0, .66, .05, .2], [SEA]: [1.02, .92, .12, -.16], [SKY]: [1.5, -.1, .02, -.34], [CHAPTER]: [-1.0, -.62, .13, -.13], [COVER]: [1.0, -.86, .2, .13] }[i];
+        return under ? P(under[0], under[1], under[2], under[3], { s: 1.28 }) : GONE;
+      }) });
+      // every page of the file in one long row, under the words
+      set(2, { cam: view(.16, .96, 0, 0), phone: ph(2.05, 1.06, .06, 1.24, .1), pose: each(i => {
+        const n = [COVER, CHAPTER, MATH, TOC, MAP, FERN, SKY, SCORE].indexOf(i);
+        return n < 0 ? P(2.05, 1.1, .06, .05, { s: .6 }) : P((n - 3.5) * .755, -1.03 + (n % 2 ? -.03 : .03), .05 + n * .012, (n % 3 - 1) * .03, { s: .7, k: .2, ka: .3 + n * .4 });
+      }) });
+      // loose prints on the left go into the book; the words are on the right
+      set(3, { cam: view(.4, 1.08, .08, -.24), phone: ph(.8, -.04, -.06, .9, .1), pose: each(i => {
+        const n = photos.indexOf(i);
+        if (i === COVER) return P(-.6, 0, .24, .03, { s: 1.36, c: 1.6 });
+        if (n >= 0) return P([-.6, -.55, -1.92, -1.8][n], [.4, -.42, .72, -.62][n], [.19, .2, .3, .5][n], [.03, 0, .2, -.26][n], { s: [1.1, .88, .95, 1.05][n], k: n > 1 ? .4 : 0 });
+        return P(-.6, 0, .02 + pile(i) * .013, .03 + quarter(i), { s: 1.36 });
+      }) });
+      const thin = { cam: view(.92, 1.16, -.34, .35), phone: ph(-.82, -.02, .1, .86, .06) };
+      set(4, { ...thin, pose: each(i => P(.74, -.62, .05 + pile(i) * .128, quarter(i), { s: 1.2, k: .06 })) });
+      set(4.75, { ...thin, pose: each(i => P(.74, -.05, .02 + pile(i) * .013, quarter(i), { s: 1.26 })) });
+      set(5.75, { cam: view(.46, 1.08, -.12, -.2), phone: ph(-1.72, -.04, .06, 1.12, .08), band: 1.18, pose: each(i => P(.14, 0, .022 + pile(i) * .0148, .06 + quarter(i), { s: 1.6 })) });
+      // everything made so far, held like a hand of cards along the bottom edge
+      set(6.75, { cam: view(.26, 1, 0, 0), phone: ph(0, -1.52, 0, 1.36, .06), pose: each(i => {
+        const t = (5.5 - pile(i)) * .142, R = 3.5 + (i === SEA ? .2 : 0);
+        return P(-Math.sin(t) * R, -4.1 + Math.cos(t) * R, .03 + pile(i) * .022, t + quarter(i), { s: i === RECEIPT ? 1.12 : .98, k: .1, ka: t });
+      }) });
+      const book = list.find(b => b.ground); book.cam = view(.3, 1.02, 0, .37);
+      book.pose = book.pose.map(o => Math.abs(o.x) < .8 ? { ...o, x: o.x * 1.17, s: o.s * 1.17 } : { ...o, x: o.x * 1.3, y: o.y * 1.1 });
+    }
+    // Held upright, a screen is filled from edge to edge above the words; the hand of cards comes up from below them.
+    if (tall) {
+      const wide = clamp(asp / .46, .92, 1.6), all = canvas.clientHeight || 1, view = (tilt, zoom, turn, oy = 0) => ({ tilt, zoom: zoom * .5 * wide, turn, ox: 0, oy }), set = (at, o) => {
+        // the words take the room they need, the scene is centred in what is left
+        const words = beats.find(el => at >= +el.dataset.beat && at <= +(el.dataset.until || el.dataset.beat)), free = words.offsetTop / all;
+        if (words.dataset.place === "middle") o.cam.oy -= 2 * Math.max(0, free + words.offsetHeight / all - .44);
+        else { o.cam.oy = 1 - free; o.cam.zoom = Math.min(o.cam.zoom * clamp(free / (at > 7 ? .55 : .69), .55, at > 7 ? 1 : 1.08), free); }
+        Object.assign(list.find(b => b.at === at), o);
+      };
+      set(1, { cam: view(.16, 1.14, 0) });
+      list[0].cam.oy += Math.max(0, .6 - beats[0].offsetTop / all) * .9;
+      set(2, { cam: view(.16, 1, 0), phone: ph(.55, 1.86, .05, 1.12, .1), pose: each(i => {
+        const n = [COVER, CHAPTER, MATH, TOC, MAP, FERN, SKY, SCORE].indexOf(i);
+        return n < 0 ? P(.55, 1.9, .06, .05, { s: .6 }) : P((n % 4 - 1.5) * .79, n < 4 ? .02 : -1.08, .05 + n * .012, (n % 3 - 1) * .03, { s: .72, k: .2, ka: .3 + n * .4 });
+      }) });
+      set(3, { cam: view(.34, 1, .06), phone: ph(1.0, .1, -.06, .98, .1), pose: each(i => {
+        const n = photos.indexOf(i);
+        if (i === COVER) return P(-.5, .02, .24, .03, { s: 1.44, c: 1.6 });
+        if (n >= 0) return P([-.5, -.45, -.75, .75][n], [.42, -.4, 1.8, 1.72][n], [.19, .2, .3, .5][n], [.03, 0, .14, -.2][n], { s: [1.1, .88, 1.0, 1.0][n], k: n > 1 ? .4 : 0 });
+        return P(-.5, .02, .02 + pile(i) * .013, .03 + quarter(i), { s: 1.44 });
+      }) });
+      const thin = () => ({ cam: view(.92, 1.04, -.34), phone: ph(-1.0, .5, .1, .88, .06) });
+      set(4, { ...thin(), pose: each(i => P(.42, -.85, .05 + pile(i) * .135, quarter(i), { s: 1.36, k: .06 })) });
+      set(4.75, { ...thin(), pose: each(i => P(.42, -.1, .02 + pile(i) * .013, quarter(i), { s: 1.44 })) });
+      set(5.75, { cam: view(.4, 1, -.1), phone: ph(-1.22, .5, .06, 1.1, .08), band: 1.12, pose: each(i => P(.42, -.05, .022 + pile(i) * .0148, .06 + quarter(i), { s: 1.52 })) });
+      set(6.75, { cam: view(.24, 1, 0, 0), phone: ph(0, -2.25, 0, 1.5, .06), pose: each(i => {
+        const t = (5.5 - pile(i)) * .115, R = 3.1 + (i === SEA ? .2 : 0);
+        return P(-Math.sin(t) * R, -3.75 + Math.cos(t) * R, .03 + pile(i) * .022, t + quarter(i), { s: i === RECEIPT ? 1.1 : .98, k: .1, ka: t });
+      }) });
+      const book = list.find(b => b.ground);
+      set(book.at, { cam: view(.24, 1, 0), pose: book.pose.map(o => Math.abs(o.x) < 1 && o.y < 3 ? { ...o, x: o.x * 1.45, s: o.s * 1.45, y: 0 } : o) });
+    }
     return list;
   }
 
@@ -202,7 +265,7 @@
     const packed = A.band || B.band || 1, band = A.band ? 1 - clamp(t / .3) : B.band ? (still ? T : clamp((t - .72) / .28)) : 0;
     if (band > .01) {
       const p = pose[COVER], z = p.z + .013, c = Math.cos(p.rz), s = Math.sin(p.rz), q = 1 - ease(band), bx = p.x + .4 * packed * s, by = p.y - .4 * packed * c;
-      list.push({ id: "band", m: model(bx, by, z + q * 1.2, 0, 0, p.rz, packed), size: [1.7, .3], bend: [0, 0, 0, .685], a: white, kind: 0, color: [.9, .357, .216], gloss: .6, alpha: clamp(band * 3), r: 0 });
+      list.push({ id: "band", m: model(bx, by, z + q * 1.2, 0, 0, p.rz, packed), size: [1.674, .3], /* so that a fold falls on a line of the grid */ bend: [0, 0, 0, .685], a: white, kind: 0, color: [.9, .357, .216], gloss: .6, alpha: clamp(band * 3), r: 0 });
       list.push({ id: "seal", m: model(bx, by, z + .012 + q * 1.6, 0, 0, p.rz + q * .8, packed), size: [.46, .46], bend: [0, 0, 0, 0], a: seal, kind: 1, gloss: 1, alpha: clamp(band * 3), r: .23 });
     }
     if (g.y > -VIEW) {
@@ -214,7 +277,7 @@
     // words follow the same clock
     beats.forEach((el, k) => {
       const at = +el.dataset.beat, to = +(el.dataset.until || at), d = cur < at ? at - cur : cur > to ? cur - to : 0;
-      const v = calm.matches ? (d < .5 ? 1 : 0) : 1 - clamp((d - .2) / .22);
+      const v = calm.matches ? (d < .5 ? 1 : 0) : 1 - clamp((d - .16) / .2);
       el.style.opacity = v.toFixed(3); el.style.translate = `0 ${((cur < at ? 1 : -1) * (1 - v) * 18).toFixed(1)}px`; el.classList.toggle("is-off", v < .02);
     });
     root.dataset.at = cur.toFixed(2);
@@ -235,7 +298,7 @@
   }
   tick.bad = 0;
   addEventListener("scroll", () => { scrolled(); }, { passive: true });
-  addEventListener("resize", measure); new ResizeObserver(measure).observe(canvas);
+  addEventListener("resize", measure); new ResizeObserver(measure).observe(canvas); if (document.fonts) document.fonts.ready.then(measure);
   if (matchMedia("(hover: hover) and (pointer: fine)").matches && !calm.matches) root.addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; });
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); document.documentElement.classList.remove("gl"); });
 

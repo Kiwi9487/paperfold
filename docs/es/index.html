@@ -17,7 +17,7 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" href="../assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../home.css?v=3">
+  <link rel="stylesheet" href="../home.css?v=4">
   <script>
     // The pinned desk needs WebGL2; without it the page reads as plain sections.
     try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
@@ -65,12 +65,12 @@
         <h3>Todo ocurre en el dispositivo</h3>
         <p>Convertir, comprimir y proteger se hace en este móvil. Sin registro, sin anuncios y sin enviar tus archivos a ningún otro sitio.</p>
       </article>
-      <article class="beat" data-beat="2">
+      <article class="beat" data-beat="2" data-place="top">
         <h2>Sepárala,<br>hoja a hoja.</h2>
         <h3>PDF a imágenes</h3>
         <p>Exporta cada página a un máximo de 300 DPI, siempre en orden. Si solo necesitas unas pocas, elige solo esas.</p>
       </article>
-      <article class="beat" data-beat="3">
+      <article class="beat" data-beat="3" data-place="right">
         <h2>Únelas,<br>y ya es un libro.</h2>
         <h3>Imágenes a PDF</h3>
         <p>Ordena fotos, recibos y escaneos y conviértelos en un solo PDF. Tú eliges el tamaño del papel, la orientación y los márgenes.</p>
@@ -80,13 +80,13 @@
         <h3>Comprimir archivos</h3>
         <p>Reduce tanto PDF como imágenes. Puedes conservar el texto o convertir las páginas en imagen; la app te explica la diferencia antes de elegir.</p>
       </article>
-      <article class="beat" data-beat="5.75">
+      <article class="beat" data-beat="5.75" data-place="right">
         <h2>Lo importante,<br>bajo llave.</h2>
         <h3>Contraseña de apertura</h3>
         <p>Pon una contraseña al crear un PDF. Los PDF protegidos que te envíen también funcionan si escribes la suya. Las contraseñas no se suben ni se guardan.</p>
       </article>
-      <article class="beat" data-beat="6.75">
-        <h2>Lo que hiciste<br>sigue aquí.</h2>
+      <article class="beat" data-beat="6.75" data-place="middle">
+        <h2>Lo que hiciste <br>sigue aquí.</h2>
         <h3>Trabajos</h3>
         <p>Todo lo que creas queda ordenado por fecha, listo para buscar y compartir. Si borras algo por error, tienes 30 días para recuperarlo. Los originales nunca se tocan.</p>
       </article>
@@ -105,13 +105,14 @@
   <div class="wrap books-row">
     <header><h2 id="reflow-title">De PDF a EPUB</h2><p>Mueve el tamaño de letra y toda la página se recompone. Los escaneos y las maquetas complejas también se pueden conservar tal cual.</p></header>
     <div class="flow" data-reader>
-        <div class="slate"><div class="slate-page" lang="es"><h4>Un pliegue es una línea tranquila</h4><p>Donde una <mark>página</mark> se ha doblado queda una línea tranquila. El pliegue no es una herida: es la prueba de que la <mark>página</mark> aceptó viajar. Una carta se dobla en tres para entrar en el sobre; un mapa, en ocho para caber en el bolsillo.</p><p>Abrimos el libro y dejamos que las frases vuelvan a ponerse en fila. El encabezado y el número vigilan el borde de cada <mark>página</mark>, y las notas ocupan su sitio al pie.</p><p>Después hubo cada vez menos papel y cada vez más <mark>página</mark>s, repartidas entre álbumes, correos y chats, sin lomo y sin orden. Alguien pensó que debía existir una mesa donde volver a reunirlas.</p></div>
-          <div class="slate-tools"><label for="type-size"><span class="a-small" aria-hidden="true">A</span><span class="sr">Tamaño de letra</span></label><input id="type-size" type="range" min="13" max="30" step="1" value="17"><span class="a-big" aria-hidden="true">A</span><button type="button" id="find" aria-pressed="false">Buscar «página»</button></div></div>
+        <div class="slate"><div class="slate-page" lang="es"><div class="slate-flow"><h4>Un pliegue es una línea tranquila</h4><p>Donde una <mark>página</mark> se ha doblado queda una línea tranquila. El pliegue no es una herida: es la prueba de que la <mark>página</mark> aceptó viajar. Una carta se dobla en tres para entrar en el sobre; un mapa, en ocho para caber en el bolsillo.</p><p>Abrimos el libro y dejamos que las frases vuelvan a ponerse en fila. El encabezado y el número vigilan el borde de cada <mark>página</mark>, y las notas ocupan su sitio al pie.</p><p>Después hubo cada vez menos papel y cada vez más <mark>página</mark>s, repartidas entre álbumes, correos y chats, sin lomo y sin orden. Alguien pensó que debía existir una mesa donde volver a reunirlas.</p><p>En esa mesa cabía todo: el tique de la tienda de la esquina, los apuntes que pasó un amigo, la novela a medio leer. Cada cosa volvió a su sitio, con los bordes rectos.</p><p>La letra puede ser más grande o más pequeña. Habrá más <mark>página</mark>s o menos, pero no se pierde ni una palabra. Cuando se cansen los ojos, cierra el libro: el papel recuerda el pliegue.</p></div><canvas aria-hidden="true"></canvas></div>
+          <div class="slate-foot"><button type="button" data-turn="-1" aria-label="Página anterior"></button><span data-page aria-live="polite">1</span><button type="button" data-turn="1" aria-label="Página siguiente"></button></div>
+          <div class="slate-tools"><label for="type-size"><span class="a-small" aria-hidden="true">A</span><span class="sr">Tamaño de letra</span></label><input id="type-size" type="range" min="14" max="34" step="1" value="20"><span class="a-big" aria-hidden="true">A</span><button type="button" id="find" aria-pressed="false">Buscar «página»</button></div></div>
       </div>
   </div>
 </section>
 
-<section class="daynight" aria-label="Claro y oscuro" data-daynight>
+<section class="daynight" aria-label="Claro y oscuro"><div class="dn-pin" data-daynight>
   <div class="face face--day" >
       <h2 class="dn-title"><span>Papel <br>de día,</span><span>tinta <br>de noche.</span></h2>
       <div class="handset"><img src="../assets/screens/es/home-light.webp" alt="La pantalla de inicio de Paperfold en los temas claro y oscuro" width="960" height="1981" loading="lazy" decoding="async"></div>
@@ -124,7 +125,7 @@
     </div>
   <div class="dn-edge" aria-hidden="true"><i></i></div>
   <label class="sr" for="dusk">Arrastra entre el día y la noche</label><input id="dusk" type="range" min="0" max="100" value="50">
-</section>
+</div></section>
 
 <section id="pc" class="pc" data-transfer data-sheets="../assets/sheets/es" data-screens="../assets/screens/es" aria-labelledby="pc-title">
   <div class="wrap"><header class="pc-head"><h2 id="pc-title">Móvil y PC,<br>en una misma mesa.</h2><p>En la misma red Wi-Fi, los archivos pasan directamente de uno a otro, sin nube. Los emparejas una vez y quedan listos para siempre.</p></header></div>
@@ -137,8 +138,8 @@
 
 <section id="privacy" class="ledger" aria-labelledby="privacy-title">
   <div class="wrap ledger-grid">
-    <header><h2 id="privacy-title">Tus papeles<br>se quedan<br>en tu mesa.</h2></header>
-    <div><dl><div><dt>Cuentas</dt><dd>Ninguna</dd></div><div><dt>Anuncios</dt><dd>Ninguno</dd></div><div><dt>Seguimiento de uso</dt><dd>Ninguno</dd></div><div><dt>Archivos subidos</dt><dd>Ninguno</dd></div><div><dt>Contraseñas guardadas</dt><dd>Ninguna</dd></div><div><dt>Conexión</dt><dd>Solo para buscar actualizaciones o conectar con tu propio PC</dd></div></dl>
+    <header><h2 id="privacy-title">Tus papeles<br>se quedan<br>en tu mesa.</h2><div class="stamp" aria-hidden="true"><b>Paperfold</b><span>En este móvil</span></div></header>
+    <div><dl><div><dt>Cuentas</dt><dd>Ninguna</dd></div><div><dt>Anuncios</dt><dd>Ninguno</dd></div><div><dt>Seguimiento de uso</dt><dd>Ninguno</dd></div><div><dt>Archivos subidos</dt><dd>Ninguno</dd></div><div><dt>Contraseñas guardadas</dt><dd>Ninguna</dd></div><div><dt>Conexión</dt><dd class="small">Solo para buscar actualizaciones o conectar con tu propio PC</dd></div></dl>
     <p>Paperfold PC busca actualizaciones al arrancar. Los informes de diagnóstico se crean en el dispositivo y tú decides si compartirlos.</p></div>
   </div>
 </section>
@@ -171,11 +172,11 @@
     <nav aria-label="Pie de página"><a href="#tools">Herramientas</a><a href="#ebooks">Libros</a><a href="#pc">Móvil y PC</a><a href="#privacy">Privacidad</a><a href="#faq">Preguntas</a><a href="download/" target="_blank" rel="noopener">Descargar</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">Informar de un problema</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">Licencia</a></nav>
     <p class="foot-legal"><span>© 2026 Wenzhe Qiu. Todos los derechos reservados. Aún no es de código abierto.</span><a href="#top">Volver arriba</a></p></div>
 </footer>
-<script src="../paper-gl.js?v=3" defer></script>
-<script src="../paper-plane.js?v=3" defer></script>
-<script src="../paper-scene.js?v=3" defer></script>
-<script src="../pc-scene.js?v=3" defer></script>
-<script src="../takeoff-scene.js?v=3" defer></script>
-<script src="../home.js?v=3" defer></script>
+<script src="../paper-gl.js?v=4" defer></script>
+<script src="../paper-plane.js?v=4" defer></script>
+<script src="../paper-scene.js?v=4" defer></script>
+<script src="../pc-scene.js?v=4" defer></script>
+<script src="../takeoff-scene.js?v=4" defer></script>
+<script src="../home.js?v=4" defer></script>
 </body>
 </html>

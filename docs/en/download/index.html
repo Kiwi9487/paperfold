@@ -16,8 +16,8 @@
   <link rel="manifest" href="../../site.webmanifest">
   <link rel="preload" href="../../assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../home.css?v=3">
-  <link rel="stylesheet" href="../../download.css?v=3">
+  <link rel="stylesheet" href="../../home.css?v=4">
+  <link rel="stylesheet" href="../../download.css?v=4">
   <script>
     // The pinned desk needs WebGL2; without it the page reads as plain sections.
     try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
@@ -83,7 +83,7 @@
 <section class="guide" aria-labelledby="guide-title">
   <div class="wrap">
     <h2 id="guide-title">Install, connect,<br>start.</h2>
-    <ol><li><h3>Install both ends</h3><p>Install the APK on your phone and run the Paperfold PC installer on your computer. If you only want the phone app you are ready now, and can skip the rest.</p></li><li><h3>Let it through the firewall</h3><p>If Windows Firewall asks on first start, allow Paperfold PC on private networks (it may appear as Node.js JavaScript Runtime). If you chose Cancel, you can still allow it in Windows Security → Firewall &amp; network protection → Allow an app through firewall.</p></li><li><h3>Find the pairing code</h3><p>Double-click the Paperfold PC icon at the bottom right of the taskbar (it may be under ^). The status page shows a 6-digit code, visible only on this computer.</p></li><li><h3>Type it once on your phone</h3><p>Open the PC tab in Paperfold and enter the 6 digits. Phone and computer need to be on the same <span class="nowrap">Wi-Fi</span>. From then on files go both ways, and the two reconnect by themselves.</p></li></ol>
+    <ol><li><h3>Install both ends</h3><p>Install the APK on your phone and run the Paperfold PC installer on your computer. If you only want the phone app you are ready now, and can skip the rest.</p></li><li><h3>Let it through the firewall</h3><p>If Windows Firewall asks on first start, allow Paperfold PC on private networks (it may appear as Node.js JavaScript Runtime). If you chose Cancel, you can still allow it in Windows Security → Firewall &amp; network protection → Allow an app through firewall.</p></li><li><h3>Find the pairing code</h3><p>Double-click the Paperfold PC icon at the bottom right of the taskbar (it may be under ^). The status page shows a 6-digit code, visible only on this computer.</p><img src="../../assets/screens/en/pair-code.webp" width="620" height="276" alt="The 6-digit pairing code on the Paperfold PC status page" loading="lazy" decoding="async"></li><li><h3>Type it once on your phone</h3><p>Open the PC tab in Paperfold and enter the 6 digits. Phone and computer need to be on the same <span class="nowrap">Wi-Fi</span>. From then on files go both ways, and the two reconnect by themselves.</p><img src="../../assets/screens/en/pair-phone.webp" width="850" height="376" alt="The PC tab in Paperfold, connected to the computer" loading="lazy" decoding="async"></li></ol>
     <div class="guide-more">
       <div><h3>Check the installer</h3><p>After downloading, work out the <span class="nowrap">SHA-256</span> in PowerShell and install only if it matches the one shown above.</p><code>Get-FileHash -Algorithm SHA256 .\Paperfold*</code></div>
       <div><h3>How updates arrive</h3><p>On the phone, look in Settings → Update Paperfold. Each update has its <span class="nowrap">SHA-256</span>, package name and signature checked first. Paperfold PC checks when it starts, and “Download update” appears in its right-click menu when there is a new version.</p></div>
@@ -100,10 +100,10 @@
     <nav aria-label="Footer"><a href="../#tools">Tools</a><a href="../#ebooks">E-books</a><a href="../#pc">Phone and PC</a><a href="../#privacy">Privacy</a><a href="../#faq">Questions</a><a href="./" aria-current="page">Download</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">Report a problem</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">Licence</a></nav>
     <p class="foot-legal"><span>© 2026 Wenzhe Qiu. All rights reserved. Not open source yet.</span><a href="#top">Back to top</a></p></div>
 </footer>
-<script src="../../paper-gl.js?v=3" defer></script>
-<script src="../../paper-plane.js?v=3" defer></script>
-<script src="../../flight-scene.js?v=3" defer></script>
-<script src="../../home.js?v=3" defer></script>
-<script src="../../download.js?v=3" defer></script>
+<script src="../../paper-gl.js?v=4" defer></script>
+<script src="../../paper-plane.js?v=4" defer></script>
+<script src="../../flight-scene.js?v=4" defer></script>
+<script src="../../home.js?v=4" defer></script>
+<script src="../../download.js?v=4" defer></script>
 </body>
 </html>

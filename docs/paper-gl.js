@@ -17,7 +17,17 @@
     const u = [f[1] * r[2] - f[2] * r[1], f[2] * r[0] - f[0] * r[2], f[0] * r[1] - f[1] * r[0]], S = 1 / 5.4, Z = 1 / 7;
     return { dir: f, vp: new Float32Array([r[0] * S, u[0] * S, -f[0] * Z, 0, r[1] * S, u[1] * S, -f[1] * Z, 0, r[2] * S, u[2] * S, -f[2] * Z, 0, 0, 0, 0, 1]) };
   };
-  const load = url => new Promise((ok, no) => { const im = new Image(); im.decoding = "async"; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(() => ok(im), () => ok(im)); im.onerror = no; im.src = url; });
+  // Pictures are decoded away from the page and handed over one per frame, so that a scene can get ready
+  // while someone is scrolling. Browsers that cannot turn a bitmap over get an ordinary image instead.
+  const LAID = { imageOrientation: "flipY", premultiplyAlpha: "none", colorSpaceConversion: "none" };
+  const turns = window.createImageBitmap ? createImageBitmap(new ImageData(new Uint8ClampedArray([0, 0, 0, 255, 255, 255, 255, 255]), 1, 2), LAID).then(b => {
+    const g = Object.assign(document.createElement("canvas"), { width: 1, height: 2 }).getContext("2d"); g.drawImage(b, 0, 0); return g.getImageData(0, 0, 1, 1).data[0] > 128;
+  }).catch(() => false) : Promise.resolve(false);
+  const picture = url => new Promise((ok, no) => { const im = new Image(); im.decoding = "async"; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(() => ok(im), () => ok(im)); im.onerror = no; im.src = url; });
+  const bitmap = async url => { const r = await fetch(url); if (!r.ok) throw new Error(url); return createImageBitmap(await r.blob(), LAID); };
+  const pause = () => new Promise(ok => { requestAnimationFrame(ok); setTimeout(ok, 50); });
+  let line = Promise.resolve();
+  const load = async url => { const im = await (await turns ? bitmap(url).catch(() => picture(url)) : picture(url)); await (line = line.then(pause)); return im; };
 
   // Phone: a rounded slab in thin layers, then the screen.
   const phone = (g, a, b, mix, white) => {
@@ -138,8 +148,8 @@
       vec3 q=mat3(uLVP)*n; vec2 G=clamp(-.5951*q.xy/q.z,-3.,3.); // how the depth of a leaning sheet changes across the samples
       float e=.0012+.001*(1.-abs(dot(n,uL))), b=0.,c=0.; for(int i=0;i<16;i+=2){ vec2 k=R*D[i]*.022; float d=texture(uShadow,s.xy+k).r; if(d<s.z+dot(G,k)-e){b+=d;c+=1.;} }
       if(c<.5) return 1.;
-      float r=clamp((s.z-b/c)*.34,.0011,.02), v=0.; for(int i=0;i<16;i++){ vec2 k=R*D[i]*r; v+=step(s.z+dot(G,k)-e,texture(uShadow,s.xy+k).r); }
-      return v/16.;
+      float far=s.z-b/c, r=clamp(far*.34,.0011,.024), v=0.; for(int i=0;i<16;i++){ vec2 k=R*D[i]*r; v+=step(s.z+dot(G,k)-e,texture(uShadow,s.xy+k).r); }
+      return mix(v/16.,1.,.62*smoothstep(.008,.1,far)); // the higher a sheet floats, the fainter its shadow
     }
     void main(){
       vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float al=uAlpha;
@@ -184,7 +194,10 @@
   const texture = (src, blank) => {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(blank || [255, 251, 244, 255]));
-    if (src) gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true), gl.bindTexture(gl.TEXTURE_2D, t), gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    if (src) {
+      const laid = window.ImageBitmap && src instanceof ImageBitmap; // already turned over
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, !laid); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src); if (laid) src.close();
+    }
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
