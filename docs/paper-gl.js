@@ -76,7 +76,7 @@
     };
     const height = (x, y, side) => { // of the sheet at x, y; beside the sheet it falls away (side -1) or climbs (side 1)
       let h = 0, a = 0, b = 0;
-      for (let i = 0; i < 3; i++) {
+      for (let i = flat && !c ? 2 : 0; i < 3; i++) { // only a curved sheet needs a closer look
         const u = x - m[12] - m[8] * h, v = y - m[13] - m[9] * h; a = (u * m[5] - v * m[4]) / det; b = (v * m[0] - u * m[1]) / det;
         if (c > 0) { const t = clamp(c * (a - s0), 0, 1); h = (1 - Math.sqrt(1 - t * t)) / c; }
         else if (!flat) { const t = clamp(k * (a * dx + b * dy), -1, 1); h = (1 - Math.sqrt(1 - t * t)) / k; }
@@ -97,8 +97,8 @@
       for (const un of done) {
         const gap = GAP + Math.min(.02, (me.k + un.k) * .03 + Math.abs(me.tilt - un.tilt) * .05); // curved sheets are only sampled, so give them more air
         const reach = un.top + gap - me.low; if (reach <= lift || Math.hypot(un.x - me.x, un.y - me.y) > un.rad + me.rad + (reach - lift) / SLOPE) continue;
-        for (const p of me.pts) lift = Math.max(lift, un.height(p[0], p[1], -1) + gap - p[2]);
-        for (const p of un.pts) lift = Math.max(lift, p[2] + gap - me.height(p[0], p[1], 1));
+        for (const p of me.pts) if (un.top + gap - p[2] > lift) lift = Math.max(lift, un.height(p[0], p[1], -1) + gap - p[2]);
+        for (const p of un.pts) if (p[2] + gap - me.low > lift) lift = Math.max(lift, p[2] + gap - me.height(p[0], p[1], 1));
       }
       if (lift > 0) { o.z += lift; me.raise(lift); me.top += lift; }
       done.push(me);
