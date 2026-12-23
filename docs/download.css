@@ -2,7 +2,7 @@
 .deliver { --ground: #f7dbcf; position: relative; background: var(--ground); }
 .deliver-stage { position: relative; }
 .deliver-stage canvas { display: none; }
-.deliver-stage img { width: 100%; height: min(70vw, 560px); object-fit: cover; }
+.deliver-stage img { width: 100%; height: auto; }
 .gl .deliver-stage { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .gl .deliver-stage img { display: none; }
 .gl .deliver-stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; }
@@ -66,8 +66,14 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 
 :lang(en) .leg--hero h1, :lang(es) .leg--hero h1 { font-size: clamp(2.6rem, min(5.1vw, 10vh), 5.9rem); }
 
+@media (max-height: 479px) {
+  .leg { padding-block: 84px 40px; }
+  .leg--hero { width: 37%; }
+  .leg--hero p { margin: 14px 0 18px; font-size: 15px; line-height: 1.6; }
+  .leg--hero .get { gap: 10px 20px; }
+}
 /* Narrow or upright: the scene is a window at the top and the words slide away underneath it. */
-@media (max-width: 1000px), (max-aspect-ratio: 1) {
+@media (max-width: 1000px) and (min-height: 480px), (max-aspect-ratio: 1) {
   .gl .deliver-stage { height: 43vh; height: 43svh; z-index: 2; background: var(--ground); }
   .gl .deliver-stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: 28px; background: linear-gradient(var(--ground), transparent); }
   .gl .deliver-words { margin-top: 0; }

@@ -98,6 +98,7 @@ html:not(.gl) .desk { background: var(--still) right top / auto min(860px, 50vw)
 html:not(.gl) .desk-anchor--books { top: auto; bottom: 60vh; }
 .beat ul { margin-top: 10px; max-width: 27em; }
 .beat li { padding: 9px 0; border-top: 1px solid rgba(247, 241, 231, .25); }
+.beat--cloth h2 { margin-bottom: 18px; }
 .beat--cloth, .beat--cloth p { color: #f7f1e7; }
 html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 
@@ -126,8 +127,8 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 
 /* Day and night share one sheet; the edge can be dragged. */
 .daynight { --x: 50%; position: relative; height: clamp(640px, 100svh, 1100px); overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
-.face { position: absolute; inset: 0; background: #fbf6ec; }
-.face--night { background: #151814; color: #f5ecdc; clip-path: polygon(calc(var(--x) + 5vw) 0, 100% 0, 100% 100%, calc(var(--x) - 5vw) 100%); }
+.face { position: absolute; inset: 0; background: var(--paper); }
+.face--night { background: linear-gradient(var(--cloth), #151814 46%); color: #f5ecdc; clip-path: polygon(calc(var(--x) + 5vw) 0, 100% 0, 100% 100%, calc(var(--x) - 5vw) 100%); }
 .dn-title { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--side); font: 600 clamp(2.5rem, 6.2vw, 6.6rem)/1 var(--serif); letter-spacing: -.03em; }
 .handset { position: absolute; left: 50%; top: 50%; height: min(80%, 860px); aspect-ratio: 990 / 2030; translate: -50% -50%; padding: clamp(6px, .7vw, 10px); border-radius: clamp(34px, 3.6vw, 52px); background: #20231e; box-shadow: 0 60px 100px -40px rgba(40, 30, 20, .65), inset 0 0 0 1.5px #4a4d45; }
 .handset img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: clamp(28px, 3vw, 43px); pointer-events: none; }
@@ -157,9 +158,9 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 .pc-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 64px); margin-top: clamp(40px, 5vw, 72px); color: var(--ink-2); }
 .pc-notes b { display: block; margin-bottom: 6px; font-size: 1.2rem; line-height: 1.4; color: var(--ink); }
 
-/* Privacy as a ledger */
-.ledger { padding-block: clamp(90px, 11vw, 170px); background: var(--accent-wash); }
-.ledger-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px 6vw; }
+/* Privacy as a ledger: one more sheet, lying on the same table */
+.ledger { padding: clamp(20px, 3vw, 60px) var(--side) clamp(30px, 4vw, 70px); }
+.ledger-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px 6vw; padding: clamp(44px, 6.5vw, 110px) clamp(24px, 5.5vw, 96px); background: var(--accent-wash); box-shadow: 0 1px 2px rgba(90, 58, 30, .16), 14px 26px 44px -20px rgba(90, 58, 30, .34), 40px 80px 110px -50px rgba(90, 58, 30, .4); }
 .ledger h2 { font-size: clamp(2.4rem, 4.6vw, 4.8rem); }
 .ledger dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 28px; padding: 17px 0; border-top: 1.5px solid var(--ink); }
 .ledger dl > div:last-child { border-bottom: 1.5px solid var(--ink); }
@@ -226,7 +227,22 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
   .books-row { grid-template-columns: minmax(0, 1fr); }
   .flow { max-width: 620px; }
 }
-@media (max-width: 1000px), (max-aspect-ratio: 1) {
+/* a phone on its side */
+@media (max-height: 479px) {
+  .gl .beat { top: 54%; }
+  .beat p, .beat li { font-size: 14.5px; line-height: 1.5; }
+  .beat h3 { margin-top: 10px; }
+  .beat h2, :lang(en) .beat h2, :lang(es) .beat h2 { font-size: 2.1rem; }
+  .beat--cloth { top: 50% !important; }
+  .beat--cloth > p { display: none; }
+  .beat li { padding: 4px 0; }
+  .beat--hero p { margin: 12px 0 16px; }
+  .beat--hero .fine { margin-top: 12px; }
+  .close h2 { font-size: 2.6rem; }
+  .close-get { margin-top: 24px; gap: 10px; }
+  .close-get a { min-width: 190px; padding: 12px 18px; }
+}
+@media (max-width: 1000px) and (min-height: 480px), (max-aspect-ratio: 1) {
   html:not(.gl) .desk { background-position: center top; background-size: 100% auto; }
   :root { --still: url("assets/sheets/zh/desk-tall.webp"); }
   :lang(en) { --still: url("assets/sheets/en/desk-tall.webp"); }
@@ -236,7 +252,8 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
   .gl .beat p { max-width: 32em; }
   .gl .beat { padding-right: var(--side); }
   .is-live .close-pin { justify-content: flex-end; padding-block: 90px clamp(24px, 6svh, 70px); }
-  .beat li { padding: 5px 0; font-size: 15px; }
+  .beat li { padding: 5px 0; font-size: 15px; line-height: 1.5; }
+  .beat--cloth h2 { margin-bottom: 10px; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 1) {
   .dn-title { flex-direction: column; align-items: flex-start; justify-content: space-between; padding-block: 8svh 0; font-size: min(14vw, 10svh); }

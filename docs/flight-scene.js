@@ -41,7 +41,7 @@
   };
 
   const place = () => {
-    const tall = asp < 1.25, k = clamp(asp / 1.7, .5, 1.12);
+    const tall = canvas.clientHeight < innerHeight * .8 || asp < 1, k = clamp(asp / 1.7, .5, 1.12);
     const ph = { x: -1.3, y: -.42, z: .02, rz: .1, s: 1 }, lap = { x: 1.3, y: -.12, rz: -.09 };
     const cams = tall
       ? [{ tilt: .74, zoom: .6 * clamp(asp, .8, 1.2), ox: 0, oy: -.22, x: .55, y: .1 }, { tilt: .55, zoom: .98 * clamp(asp, .8, 1.1), ox: 0, oy: .0, x: -1.0, y: -.3 }, { tilt: .86, zoom: .92 * clamp(asp, .75, 1.1), ox: 0, oy: -.12, x: 1.3, y: .1 }]
@@ -54,7 +54,7 @@
     const cam = { turn: 0 }; for (const k in cams[0]) cam[k] = lerp(cams[leg][k], cams[leg + 1][k], T);
     const ground = GROUND[leg].map((c, i) => lerp(c, GROUND[leg + 1][i], T)), sec = now / 1000, age = still ? 9 : (now - born) / 1000, list = [], extra = [];
     const u = leg ? 1 : t, v = leg ? t : 0;
-    const leave = ease(span(v, .2, .74)); ph.x += .5 * leave; ph.y -= 3.6 * leave; // the phone makes room once its sheet has left
+    const leave = ease(span(v, .2, .74)); ph.x += .95 * leave; ph.y -= 3.6 * leave; // the phone makes room once its sheet has left
     const paper = (id, a, o, fold, more) => ({ id, m: model(o.x, o.y, o.z, o.rx, o.ry, o.rz, o.s), size: A4, bend: [0, 0, 0, 0], mesh: plane(A4, fold), a: a || white, kind: 1, gloss: .5, alpha: 1, r: 0, ...more });
 
     // devices; their screens change once the sheet has been taken in

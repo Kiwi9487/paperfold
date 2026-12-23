@@ -68,7 +68,7 @@
 
   const pause = root.querySelector("[data-pause]");
   const play = on => { playing = on; pause.setAttribute("aria-pressed", String(!on)); };
-  root.querySelectorAll("[data-send]").forEach(b => b.addEventListener("click", () => { const back = b.dataset.send === "back"; if (calm.matches) { clock = back ? 9 : 4.5; dirty = true; } else { const busy = pages.some(p => { const t = clock % LOOP; return t > p.from - .6 && t < p.from + TRIP + (p.back ? .4 : 2.6); }); jump = back ? 6.45 : .9; if (!busy) veil = 0; play(true); } }));
+  root.querySelectorAll("[data-send]").forEach(b => b.addEventListener("click", () => { const back = b.dataset.send === "back"; if (calm.matches) { clock = back ? 9 : 4.5; dirty = true; } else { root.dataset.way = b.dataset.send; const busy = pages.some(p => { const t = clock % LOOP; return t > p.from - .6 && t < p.from + TRIP + (p.back ? .4 : 2.6); }); jump = back ? 6.45 : .9; if (!busy) veil = 0; play(true); } }));
   pause.addEventListener("click", () => play(!playing)); if (calm.matches) { pause.hidden = true; clock = 4.5; }
 
   // Textures are only fetched when the section is getting close.

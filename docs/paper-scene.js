@@ -94,7 +94,7 @@
           const left = [SCORE, MAP, CHAPTER].indexOf(i), right = [SKY, FERN, MATH].indexOf(i), n = Math.max(left, right), side = left < 0 ? 1 : -1;
           if (n >= 0) return P(-.02 + side * (.655 + .012 * (2 - n)), 0, .02 + n * .016, 0, { s: 1.3, k: n === 2 ? .1 : 0, ka: 0 });
           const away = { [TOC]: [2.6, 2.9, .5], [HILLS]: [1.2, 3.2, -.4], [SEA]: [3.4, 1.4, .6], [ARCHES]: [3.6, -1.2, -.5], [RECEIPT]: [2.9, -2.8, .4], [COVER]: [.9, -3.6, -.3] }[i];
-          return P(away[0], away[1], .4, away[2], { s: 1 });
+          return tall ? P(away[0] * 1.25, 3.4 + Math.abs(away[1]) * .5, .4, away[2], { s: 1 }) : P(away[0], away[1], .4, away[2], { s: 1 }); // upright, the words are below
         }) },
     ];
     // On a phone the same scenes are packed closer together, seen from a little further away.
@@ -102,6 +102,7 @@
       b.cam.zoom *= .86 * clamp(asp / .48, 1, 1.5); b.cam.oy = .25; b.phone.x = b.phone.x * .8; b.phone.s *= .86;
       b.pose = b.pose.map(p => ({ ...p, x: .04 + p.x * .75, y: p.y * .84, s: p.s * .78 }));
       if (b.band) b.band = .82;
+      if (b.ground) { b.cam.oy = .5; b.cam.zoom *= .94; } // more words below the open book
       if (b.at > 6 && b.at < 7) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
     });
     return list;

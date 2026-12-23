@@ -36,8 +36,6 @@
  "做好的文件按时间收在一起，随时搜索、分享。误删的 30 天内可以找回，原始文件始终不动。": "Everything you make is kept by date, ready to search and share. Deleted something by mistake? You have 30 days to bring it back, and your originals are never touched.",
  "一本书，<br>两种装帧。": "One book,<br>two bindings.",
  "电子书可以装订成带页码的 PDF，PDF 也可以重排成能放大字号的电子书。两个方向都在手机里完成。": "Bind an e-book into a PDF with numbered pages, or reflow a PDF into an e-book whose type you can enlarge. Both happen on your phone.",
- "装订好的一页：页眉、页码、章节标题与首字下沉": "A bound page with running head, page number, chapter title and drop cap",
- "装订好的一页：带编号的数学公式与脚注": "A bound page with numbered formulas and a footnote",
  "EPUB 装订成 PDF": "EPUB bound as PDF",
  "目录变成书签，页眉和页码落在每一页": "The contents become bookmarks, and every page gets a running head and a number",
  "公式按教科书的规矩排，太宽就在等号处折行": "Formulas are set the way textbooks set them, and break at the equals sign when they run too wide",
