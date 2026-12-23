@@ -84,7 +84,7 @@ La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de e
 
 - Sin cuentas, sin anuncios, sin analíticas automáticas y sin SDK de analíticas ni de informes de fallos.
 - La conversión, la vista previa y la exportación ocurren en el móvil.
-- La app de Android solo consulta la fuente de actualización cuando lo pides. Paperfold PC revisa su manifiesto de actualización al arrancar y desde el menú del botón derecho.
+- La app de Android solo se conecta para buscar y descargar actualizaciones. Al abrirla, mira como máximo una vez al día si hay una versión nueva, y puedes desactivarlo en Ajustes. Paperfold PC revisa su manifiesto de actualización al arrancar y desde el menú del botón derecho.
 - El móvil y Paperfold PC solo se comunican por tu red local Wi-Fi. Úsalo solo en tu casa o en una Wi-Fi de confianza; no reenvíes el puerto 8787 a Internet.
 - Los informes de diagnóstico se generan en el dispositivo y solo salen cuando los exportas y compartes tú.
 
