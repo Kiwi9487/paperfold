@@ -10,7 +10,7 @@
   if (!desk) { document.documentElement.classList.remove("gl"); return; }
   const { LEAN, light, load, phone, laptop, keyboard, plane, mul, model, clamp, lerp, ease, out } = PaperGL, { texture, white } = desk, keys = texture(keyboard());
   const SUN = light([-.5, .1, 1.15]), A4 = [1, 1.414], span = (v, a, b) => clamp((v - a) / (b - a)), soft = v => v * v * (3 - 2 * v);
-  const GROUND = [[247, 219, 207], [247, 241, 231], [231, 236, 223]].map(c => c.map(v => v / 255)); // blush, paper, sage
+  const GROUND = [[243, 195, 170], [247, 241, 231], [231, 236, 223]].map(c => c.map(v => v / 255)); // blush, paper, sage
 
   // An empty screen: a quiet sheet with the fold lines of the cover.
   const blank = (w, h, a, b, line) => {
@@ -19,7 +19,7 @@
     for (let i = 0; i < 9; i++) { g.lineWidth = Math.max(1, 5 - i * .5) * h / 1000; g.globalAlpha = 1 - i * .08; g.beginPath(); const x = w - h * (.42 - i * .034); g.moveTo(x, h); g.lineTo(x, h * (.6 + i * .022)); g.lineTo(w, h * (.38 + i * .062)); g.stroke(); }
     return texture(c);
   };
-  const tex = { phone0: blank(470, 1022, "#fbe9e0", "#f3b9a3", "rgba(198,70,37,.55)"), pc0: blank(1410, 881, "#2f4638", "#1d2d24", "rgba(231,236,223,.5)") };
+  const lining = texture(PaperGL.lining()), tex = { phone0: blank(470, 1022, "#fbe9e0", "#f3b9a3", "rgba(198,70,37,.55)"), pc0: blank(1410, 881, "#2f4638", "#1d2d24", "rgba(231,236,223,.5)") };
 
   let asp = 2, dpr = 1, cur = 0, want = 0, mx = 0, my = 0, tx = 0, ty = 0, born = 0, dirty = true, seen = true, last = 0, slow = 0, bad = 0, marks = [0, 1, 2], sent = [];
 
@@ -59,7 +59,7 @@
 
     // devices; their screens change once the sheet has been taken in
     const gotPhone = ease(span(u, .91, 1)), gotPc = ease(span(v, .91, 1));
-    const { list: machine, lid } = laptop(lap, keys, tex.pc0, tex.pc, gotPc, 0, white);
+    const { list: machine, lid } = laptop(lap, keys, tex.pc0, tex.pc, gotPc, white);
     list.push(...machine, ...phone(ph, tex.phone0, tex.phone, gotPhone, white));
     const front = [lid[8], lid[9], lid[10]], onLid = (d, s) => { const m = mul(lid, model(0, 0, d, 0, 0, 0, 1)); return { x: m[12], y: m[13], z: m[14], rx: LEAN, ry: 0, rz: lap.rz, s }; };
     const onPhone = { x: home.x, y: home.y, z: ph.z + .125, rx: 0, ry: 0, rz: ph.rz, s: .6 };
@@ -75,7 +75,7 @@
       const flat = ease(span(u, .44, .8)); o = blend(o, { ...onPhone, x: o.x, y: o.y, z: o.z }, flat);
       const down = soft(span(u, .72, .87)); o.x = lerp(o.x, onPhone.x, down); o.y = lerp(o.y, onPhone.y, down); o.z = lerp(o.z, onPhone.z, down);
       const taken = span(u, .87, .93); o.s *= 1 - .3 * taken;
-      if (taken < 1) extra.push(paper("cover", tex.cover, o, 1 - span(u, .4, .8), { alpha: 1 - taken }));
+      if (taken < 1) extra.push(paper("cover", tex.cover, o, 1 - span(u, .4, .8), { alpha: 1 - taken, back: lining, worn: 1 }));
     }
     // 2. a sheet from the phone: folds, crosses to the laptop and opens against its screen
     if (v > 0 && v < 1) {
@@ -95,7 +95,7 @@
       const way = curve([[from.x, from.y, from.z], up, [up[0] + .12, up[1] + .1, up[2] + .25], [up[0] + 1.1, up[1] + .75, up[2] + .7], [up[0] + 3.8, up[1] + 2.2, up[2] + 1.8]]);
       const e = q < .5 ? .5 * soft(q * 2) : .5 + .5 * Math.pow((q - .5) * 2, 1.6);
       let o = { ...along(way, e), s: lerp(.6, .84, soft(span(q, 0, .4))) }; o = blend(o, { ...from, x: o.x, y: o.y, z: o.z, s: o.s }, 1 - ease(span(q, .2, .52)));
-      extra.push(paper("sent", p.pc ? tex.map : tex.cover, o, span(q, .14, .5), { alpha: span(q, 0, .06), glow: p.pc ? 1 - span(q, .1, .4) : 0 }));
+      extra.push(paper("sent", p.pc ? tex.map : tex.cover, o, span(q, .14, .5), { worn: 1, ...(!p.pc && { back: lining }), alpha: span(q, 0, .06), glow: p.pc ? 1 - span(q, .1, .4) : 0 }));
     }
     list.push(...extra);
     desk.render(list, desk.camera(cam, mx, my), SUN, ground);

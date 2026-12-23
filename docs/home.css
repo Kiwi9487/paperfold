@@ -26,9 +26,16 @@ ul { list-style: none; }
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 a { color: inherit; }
-h1, h2 { font: 600 var(--h2)/1.1 var(--serif); letter-spacing: -.03em; }
+h1, h2 { font: 600 var(--h2)/1.16 var(--serif); letter-spacing: -.025em; }
 h1 { font-size: var(--h1); }
-h3 { font: 600 1.3rem/1.35 var(--sans); }
+h3 { font: 600 1.35rem/1.35 var(--serif); letter-spacing: -.005em; }
+/* Setting the text: no single character left on the last line, no comma at the start of one, and punctuation that
+   does not leave holes. Latin letters are taller for their line, so their lines stand a little closer. */
+p, li, dd { text-wrap: pretty; line-break: strict; hanging-punctuation: allow-end; }
+:lang(zh) { text-spacing-trim: trim-start; text-autospace: normal; }
+:lang(en) :is(p, li), :lang(es) :is(p, li) { line-height: 1.6; }
+:lang(en) :is(h1, h2), :lang(es) :is(h1, h2) { line-height: 1.08; }
+:lang(en), :lang(es) { font-feature-settings: "kern", "liga", "calt"; }
 ::selection { background: var(--accent); color: #fff; }
 :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .wrap { width: min(2560px, 100%); margin-inline: auto; padding-inline: var(--side); }
@@ -77,8 +84,8 @@ h3 { font: 600 1.3rem/1.35 var(--sans); }
 .desk { position: relative; }
 .beat { padding: 8vh var(--side); max-width: 900px; }
 .beat h2 { font-size: clamp(2.6rem, min(5.3vw, 10.5vh), 6rem); }
-.beat h3 { margin-top: 28px; }
-.beat p { margin-top: 8px; max-width: 25em; color: var(--ink-2); }
+.beat h3 { margin-top: 30px; }
+.beat p { margin-top: 12px; max-width: 25em; color: var(--ink-2); }
 .beat--hero { padding-top: 20vh; }
 html:not(.gl) .desk { background: var(--still) right top / auto min(860px, 50vw) no-repeat; }
 :root { --still: url("assets/sheets/zh/desk-wide.webp"); }
@@ -107,6 +114,7 @@ html:not(.gl) .desk { background: var(--still) right top / auto min(860px, 50vw)
   .gl .beat[data-place=right]:not(.beat--hero) { left: 63%; width: 37%; padding-left: 0; padding-right: var(--side); }
   .gl .beat[data-place=middle]:not(.beat--hero) { left: 0; top: clamp(56px, 9vh, 120px); width: 100%; padding-right: var(--side); transform: none; text-align: center; }
   .gl [data-place=middle] h2 br { display: none; }
+  .gl [data-place=middle] h2:lang(zh) { padding-left: .5em; } /* the full stop ends in white space, so the line is centred by eye */
   .gl [data-place=middle] p { max-width: 34em; margin-inline: auto; text-wrap: balance; }
   .gl .beat--cloth li { font-size: clamp(1.02rem, 1.2vw, 1.4rem); }
 }
@@ -114,7 +122,7 @@ html:not(.gl) .desk { background: var(--still) right top / auto min(860px, 50vw)
 .desk-anchor--books { top: 790vh; top: 790svh; }
 html:not(.gl) .desk-anchor--books { top: auto; bottom: 60vh; }
 .beat ul { margin-top: 10px; max-width: 27em; }
-.beat li { padding: 9px 0; border-top: 1px solid rgba(247, 241, 231, .25); }
+.beat li { padding: 10px 0; border-top: 1px solid rgba(247, 241, 231, .25); }
 .beat--cloth h2 { margin-bottom: 18px; }
 .beat--cloth, .beat--cloth p { color: #f7f1e7; }
 html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
@@ -128,7 +136,7 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 .pc-head p { max-width: 27em; padding-bottom: .5em; font-size: clamp(1.05rem, 1.25vw, 1.2rem); }
 .slate { display: flex; flex-direction: column; height: clamp(540px, 82svh, 980px); border-radius: 26px; background: #0f1512; padding: 11px 11px 0; box-shadow: 0 60px 90px -30px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(255, 255, 255, .1); }
 .slate-page { position: relative; flex: 1 1 0; overflow: hidden; padding: clamp(24px, 2.6vw, 48px); border-radius: 16px 16px 0 0; background: #f3ead9; color: var(--ink); font: 400 var(--type, 20px)/1.8 "PaperText", "Noto Serif SC", "Songti SC", serif; }
-.slate-page h4 { margin-bottom: .7em; font: 600 1.42em/1.3 var(--serif); }
+.slate-page h4 { text-wrap: balance; margin-bottom: .7em; font: 600 1.42em/1.3 var(--serif); }
 .slate-page p { text-indent: 2em; orphans: 1; widows: 1; }
 .slate-page:lang(en) p, .slate-page:lang(es) p { text-indent: 1.4em; hyphens: auto; }
 .slate-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; visibility: hidden; }
@@ -158,11 +166,13 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 .daynight { position: relative; height: 190vh; height: 190svh; }
 .dn-pin { --x: 50%; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--cloth); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
 .face { position: absolute; inset: 0; background: var(--paper); }
-.face--day { top: 1px; } /* or a hair of light shows along the green */
+.face--day { clip-path: inset(1px 0 0); } /* or a hair of light shows along the green */
 .face--night { background: linear-gradient(var(--cloth), #151814 46%); color: #f5ecdc; clip-path: polygon(calc(var(--x) + 5vw) 0, 100% 0, 100% 100%, calc(var(--x) - 5vw) 100%); }
 .dn-title { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--side); font: 600 clamp(2.5rem, 6.2vw, 6.6rem)/1 var(--serif); letter-spacing: -.03em; }
 .handset { position: absolute; left: 50%; top: 50%; height: min(80%, 860px); aspect-ratio: 990 / 2030; translate: -50% -50%; padding: clamp(6px, .7vw, 10px); border-radius: clamp(34px, 3.6vw, 52px); background: #20231e; box-shadow: 0 44px 60px -34px rgba(40, 30, 20, .55), inset 0 0 0 1.5px #4a4d45; }
 .handset img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: clamp(28px, 3vw, 43px); pointer-events: none; }
+/* Day is a heading and night a paragraph: both must set exactly alike, or the words jump at the edge. */
+.daynight .face .dn-title { line-height: 1.1; letter-spacing: -.03em; word-spacing: normal; text-wrap: nowrap; hanging-punctuation: none; }
 .dn-note { position: absolute; left: var(--side); bottom: clamp(28px, 6vh, 64px); font-size: 1rem; color: var(--muted); }
 .face--night .dn-note { color: #c6bdac; }
 .dn-edge { position: absolute; left: var(--x); top: 0; bottom: 0; width: 0; pointer-events: none; }
@@ -170,6 +180,12 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 .dn-edge i::before { content: ""; position: absolute; inset: 0; background: conic-gradient(from 0deg, #fff 0 0); mask: no-repeat center / 28px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18'/%3E%3C/svg%3E"); }
 #dusk { position: absolute; inset: auto auto 4px 50%; width: 200px; opacity: 0; pointer-events: none; }
 .dn-pin:has(#dusk:focus-visible) .dn-edge i { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* on a phone it plays by itself: no handle, nothing to drag, a short stop */
+.daynight:has(.is-film) { height: 124vh; height: 124svh; }
+.is-film { cursor: default; touch-action: auto; }
+.is-film .dn-edge i { display: none; }
+.is-film .face--day::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(94deg, transparent calc(var(--x) - 42vw), rgba(240, 140, 90, .2) calc(var(--x) - 4vw), rgba(240, 140, 90, .32) var(--x)); }
 
 /* Phone and PC */
 .pc { padding-block: clamp(90px, 12vw, 190px) clamp(80px, 9vw, 140px); overflow: hidden; }
@@ -187,27 +203,27 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 .pc-pause i { width: 12px; height: 14px; border: solid currentColor; border-width: 0 4px; }
 .pc-pause[aria-pressed=true] i { border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; height: 0; box-sizing: content-box; width: 0; }
 .pc-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px clamp(28px, 4vw, 64px); margin-top: clamp(40px, 5vw, 72px); color: var(--ink-2); }
-.pc-notes b { display: block; margin-bottom: 8px; font: 600 clamp(1.3rem, 1.75vw, 1.9rem)/1.35 var(--serif); line-height: 1.4; color: var(--ink); }
+.pc-notes b { display: block; margin-bottom: 12px; font: 600 clamp(1.3rem, 1.75vw, 1.9rem)/1.35 var(--serif); text-wrap: balance; color: var(--ink); }
 
 /* Privacy as a ledger: one more sheet, lying on the same table */
 .ledger { overflow-x: clip; padding: clamp(20px, 3vw, 60px) var(--side) clamp(30px, 4vw, 70px); }
 .ledger-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px 6vw; padding: clamp(44px, 6.5vw, 110px) clamp(24px, 5.5vw, 96px); background: var(--accent-wash); box-shadow: 0 1px 2px rgba(90, 58, 30, .16), 14px 26px 44px -20px rgba(90, 58, 30, .34), 40px 80px 110px -50px rgba(90, 58, 30, .4); }
-.ledger h2 { font-size: clamp(2.4rem, 4.6vw, 4.8rem); }
+.ledger h2 { font-size: clamp(2.4rem, 4.9vw, 5.6rem); }
 .ledger header { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; }
-/* the seal comes down once, when the sheet is in view */
-.stamp { display: grid; place-content: center; gap: .25em; width: clamp(130px, 13vw, 230px); aspect-ratio: 1; margin-left: clamp(0px, 3vw, 60px); border: 3px solid var(--accent-deep); border-radius: 50%; outline: 1.5px dashed var(--accent-deep); outline-offset: -14px; color: var(--accent-deep); text-align: center; rotate: -9deg; mix-blend-mode: multiply; opacity: .86; }
-.stamp b { font: 600 clamp(1.7rem, 2.7vw, 3rem)/1.1 var(--serif); }
-.stamp span { font: 600 clamp(.8rem, .95vw, 1.1rem)/1.2 var(--sans); }
-:lang(en) .stamp b, :lang(es) .stamp b { font-size: clamp(1.25rem, 1.95vw, 2.2rem); letter-spacing: -.02em; }
-.stamp.is-up { opacity: 0; scale: 1.7; }
-.stamp.is-down { animation: stamp .42s cubic-bezier(.5, 0, .9, .4) both; }
-@keyframes stamp { from { opacity: 0; scale: 1.7; } 70% { opacity: .95; scale: .95; } to { opacity: .86; scale: 1; } }
-.ledger dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 28px; padding: 17px 0; border-top: 1.5px solid var(--ink); }
-.ledger dl > div:last-child { border-bottom: 1.5px solid var(--ink); }
+/* the sheet has been folded in three, like a letter: two soft creases run across it */
+.ledger-grid { --shade: rgba(150, 78, 44, .13), rgba(150, 78, 44, .03) 26px, transparent 120px; --light: rgba(255, 250, 244, .5), transparent 90px;
+  background: linear-gradient(to top, var(--shade)) 0 0 / 100% 33.34% no-repeat, linear-gradient(to bottom, var(--light)) 0 50% / 100% 33.34% no-repeat, linear-gradient(to top, var(--shade)) 0 50% / 100% 33.34% no-repeat, linear-gradient(to bottom, var(--light)) 0 100% / 100% 33.34% no-repeat, var(--accent-wash); }
+.ledger dl > div { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 28px; padding: 17px 0; }
+.ledger dl > div::before, .ledger dl > div:last-child::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1.5px; background: var(--ink); transform-origin: left; transition: scale .9s var(--ease) calc(var(--n) * .09s); }
+.ledger dl > div:last-child::after { top: auto; bottom: 0; transition-delay: .54s; }
+.ledger dl > :nth-child(1) { --n: 0; } .ledger dl > :nth-child(2) { --n: 1; } .ledger dl > :nth-child(3) { --n: 2; } .ledger dl > :nth-child(4) { --n: 3; } .ledger dl > :nth-child(5) { --n: 4; } .ledger dl > :nth-child(6) { --n: 5; }
+.ledger dd { transition: opacity .6s calc(var(--n) * .09s + .35s), translate .7s var(--ease) calc(var(--n) * .09s + .35s); }
+.is-blank:not(.is-ruled) > div::before, .is-blank:not(.is-ruled) > div:last-child::after { scale: 0 1; }
+.is-blank:not(.is-ruled) dd { opacity: 0; translate: 14px 0; }
 .ledger dt { word-break: keep-all; font-size: clamp(1.1rem, 1.35vw, 1.5rem); }
 .ledger dd { min-width: min-content; font: 600 clamp(1.35rem, 2vw, 2.3rem)/1.35 var(--serif); text-align: right; }
 .ledger dd.small { font-size: clamp(1.1rem, 1.45vw, 1.65rem); text-wrap: balance; }
-.ledger dl + p { margin-top: 20px; font-size: .94rem; color: var(--ink-2); }
+.ledger header p { max-width: 24em; font-size: .94rem; color: var(--ink-2); }
 
 /* Questions */
 .faq { padding-block: clamp(90px, 11vw, 170px); }
@@ -332,14 +348,9 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
   body { font-size: 16px; }
   .pc-head, .ledger-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); }
   .pc-notes { grid-template-columns: minmax(0, 1fr); }
-  .ledger-grid { position: relative; padding-bottom: 158px; }
-  .stamp { position: absolute; right: 26px; bottom: 26px; width: 112px; outline-offset: -11px; }
-  .stamp b { font-size: 1.45rem; }
-  :lang(en) .stamp b, :lang(es) .stamp b { font-size: 1.05rem; }
-  .stamp span { font-size: .72rem; }
   .beat h2, :lang(en) .beat h2, :lang(es) .beat h2 { font-size: clamp(2.2rem, 10.6vw, 3.4rem); }
-  .beat h3 { margin-top: 14px; font-size: 1.1rem; }
-  .beat p { margin-top: 4px; }
+  .beat h3 { margin-top: 14px; font-size: 1.2rem; }
+  .beat p { margin-top: 6px; }
   .beat--hero p { margin: 14px 0 20px; }
   .beat--hero .fine { margin-top: 14px; }
   .pc-table { margin-top: 0; height: 162vw; max-height: 780px; }

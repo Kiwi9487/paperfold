@@ -75,7 +75,7 @@ await Promise.all(sizes.map(async ([w, h]) => {
   const found = {};
   for (const [url, ready, frames] of [["", "window.__desk && __desk.ready() && window.__transfer && window.__takeoff", home], ["download/", "window.__flight && __flight.ready()", flight]]) {
   if (!frames.length) continue;
-  await page.goto("http://localhost:8123/" + url); await page.waitForFunction(ready, null, { polling: 100 });
+  await page.goto("http://localhost:8123/" + url); await page.waitForFunction(ready, null, { polling: 100, timeout: 90000 });
   for (let i = 0; i < frames.length; i += 40) {
     const part = frames.slice(i, i + 40), lists = await page.evaluate(`[${part.map(f => f[2]).join(",")}].map(${strip})`);
     lists.forEach((list, n) => {
