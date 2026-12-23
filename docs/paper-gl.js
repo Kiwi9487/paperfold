@@ -27,6 +27,29 @@
     return out;
   };
 
+  // Laptop: base, keyboard and an open lid. Returns the list and the lid's place, for pages that settle on its screen.
+  const LEAN = 1.24;
+  const keyboard = () => {
+    const c = document.createElement("canvas"), g = c.getContext("2d"), box = (x, y, w, h, r) => { g.beginPath(); g.roundRect ? g.roundRect(x, y, w, h, r) : g.rect(x, y, w, h); };
+    c.width = 1160; c.height = 780; g.fillStyle = "#d3cdc1"; g.fillRect(0, 0, 1160, 780);
+    g.fillStyle = "#b9b2a5"; box(72, 52, 1016, 402, 20); g.fill(); g.fillStyle = "#2a2c27";
+    [[14, 1], [14, 1], [13, 1.12], [12, 1.2], [11, 1.3]].forEach(([n], r) => { const w = 1000 / n; for (let i = 0; i < n; i++) { box(80 + i * w + 3, 60 + r * 64, w - 6, 57, 8); g.fill(); } });
+    [[1, 1.1], [2.2, 1], [3.3, 1], [4.4, 5], [9.5, 1], [10.6, 1], [11.7, 1], [12.8, 1.2]].forEach(([x, w]) => { box(80 + (x - 1) * 77 + 3, 380, w * 77 - 6, 64, 8); g.fill(); });
+    g.fillStyle = "#c9c2b5"; box(385, 492, 390, 248, 18); g.fill(); g.strokeStyle = "#aea698"; g.lineWidth = 2.5; g.stroke();
+    return c;
+  };
+  const laptop = (at, keys, screen, next, mix, veil, white) => {
+    const list = [], id = "laptop", plain = (m, size, r, color, more) => list.push({ id, m, size, bend: [0, 0, 0, 0], a: white, kind: 0, color, gloss: 0, alpha: 1, r, ...more });
+    const slab = (m, size, r, thick, n, col) => { for (let i = 0; i < n; i++) { const e = i === 0 || i === n - 1 ? .86 : 1; plain(mul(m, model(0, 0, -thick + thick * i / (n - 1), 0, 0, 0, 1)), size, r, col.map(c => c * e)); } };
+    const base = mul(model(at.x, at.y, 0, 0, 0, at.rz, 1), model(0, 0, .1, 0, 0, 0, 1)), lid = mul(base, mul(model(0, .99, .02, LEAN, 0, 0, 1), model(0, .97, 0, 0, 0, 0, 1)));
+    slab(base, [2.96, 1.98], .1, .08, 5, [.80, .775, .73]);
+    plain(mul(base, model(0, 0, .004, 0, 0, 0, 1)), [2.93, 1.95], .09, undefined, { a: keys, kind: 1, gloss: .2 });
+    slab(lid, [2.96, 1.92], .1, .05, 4, [.15, .155, .14]);
+    plain(mul(lid, model(0, .015, .006, 0, 0, 0, 1)), [2.82, 1.7625], .035, undefined, { a: screen || white, b: next || white, mix, kind: 2, fit: [1, 1], gloss: .15 });
+    if (veil > .01) plain(mul(lid, model(0, .015, .01, 0, 0, 0, 1)), [2.82, 1.7625], .035, [.11, .17, .13], { glow: 1, alpha: veil });
+    return { list, lid };
+  };
+
   // Paper cannot pass through paper. `items` are ordered from the table up; each one is lifted just enough to clear
   // everything below it. The clearance fades out beside a sheet instead of stopping at its edge, so lifts stay smooth.
   // An item is a pose { x, y, z, rx, ry, rz, s, k, ka, c } with a `size`; only z changes.
@@ -76,8 +99,9 @@
   const gl = canvas.getContext("webgl2", { antialias: true, alpha: false, powerPreference: "high-performance" });
   if (!gl) return null;
   const DEFORM = `
-    uniform mat4 uM, uVP; uniform vec2 uSize; uniform vec4 uBend; // bend, direction, curl, wrap
-    vec3 bent(vec2 q){
+    uniform mat4 uM, uVP; uniform vec2 uSize; uniform vec4 uBend; uniform float uMesh; // bend, direction, curl, wrap
+    in vec3 aP, aN; // only for folded sheets, which bring their own corners
+    vec3 bent(vec2 q){ if(uMesh>.5) return aP;
       vec2 p=(q-.5)*uSize; vec3 r=vec3(p,0.);
       if(uBend.w>0.){ float e=abs(p.x)-uBend.w; if(e>0.) r=vec3(sign(p.x)*uBend.w,p.y,-e); return r; }
       float k=uBend.x;
@@ -95,7 +119,7 @@
       if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
       gl.attachShader(p, sh);
     }
-    gl.bindAttribLocation(p, 0, "aQ"); gl.linkProgram(p);
+    gl.bindAttribLocation(p, 0, "aQ"); gl.bindAttribLocation(p, 1, "aP"); gl.bindAttribLocation(p, 2, "aN"); gl.linkProgram(p);
     const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
     return { p, u };
   };
@@ -104,16 +128,17 @@
     `in vec2 vQ; uniform vec2 uSize; uniform float uR; ${RECT} void main(){ if(uR>0.&&rect(vQ,uSize,uR)>0.) discard; }`);
   const mainProg = program(`in vec2 aQ; out vec2 vQ; out vec3 vN,vW; ${DEFORM}
     void main(){ vQ=aQ; vec3 a=bent(aQ); vec4 w=uM*vec4(a,1.); vW=w.xyz;
-      vec3 dx=bent(aQ+vec2(.01,0.))-a, dy=bent(aQ+vec2(0.,.01))-a; vN=mat3(uM)*cross(dx,dy); gl_Position=uVP*w; }`,
+      vec3 dx=bent(aQ+vec2(.01,0.))-a, dy=bent(aQ+vec2(0.,.01))-a; vN=mat3(uM)*(uMesh>.5?aN:cross(dx,dy)); gl_Position=uVP*w; }`,
     `in vec2 vQ; in vec3 vN,vW; out vec4 o;
     uniform sampler2D uA,uB,uShadow; uniform mat4 uLVP; uniform vec3 uL,uEye,uColor; uniform vec2 uSize,uFit; uniform float uMix,uKind,uR,uGloss,uAlpha,uGlow; ${RECT}
     const vec2 D[16]=vec2[16](vec2(-.94,-.4),vec2(.95,-.77),vec2(-.09,-.93),vec2(.34,.29),vec2(-.92,.46),vec2(-.82,-.88),vec2(-.38,.28),vec2(.97,.76),vec2(.44,-.98),vec2(.54,-.47),vec2(-.26,-.42),vec2(.79,.19),vec2(-.24,1.),vec2(-.81,.91),vec2(.2,.79),vec2(.14,-.14));
     float light(vec3 n){
       vec3 s=(uLVP*vec4(vW+n*.006,1.)).xyz*.5+.5; if(s.x<0.||s.x>1.||s.y<0.||s.y>1.) return 1.;
       float a=6.283*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))); mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));
-      float b=0.,c=0.; for(int i=0;i<16;i+=2){ float d=texture(uShadow,s.xy+R*D[i]*.022).r; if(d<s.z-.0012){b+=d;c+=1.;} }
+      vec3 q=mat3(uLVP)*n; vec2 G=clamp(-.5951*q.xy/q.z,-3.,3.); // how the depth of a leaning sheet changes across the samples
+      float e=.0012+.001*(1.-abs(dot(n,uL))), b=0.,c=0.; for(int i=0;i<16;i+=2){ vec2 k=R*D[i]*.022; float d=texture(uShadow,s.xy+k).r; if(d<s.z+dot(G,k)-e){b+=d;c+=1.;} }
       if(c<.5) return 1.;
-      float r=clamp((s.z-b/c)*.34,.0011,.02), v=0.; for(int i=0;i<16;i++) v+=step(s.z-.0012,texture(uShadow,s.xy+R*D[i]*r).r);
+      float r=clamp((s.z-b/c)*.34,.0011,.02), v=0.; for(int i=0;i<16;i++){ vec2 k=R*D[i]*r; v+=step(s.z+dot(G,k)-e,texture(uShadow,s.xy+k).r); }
       return v/16.;
     }
     void main(){
@@ -137,9 +162,18 @@
   const GX = 22, GY = 28, grid = [], idx = [];
   for (let y = 0; y <= GY; y++) for (let x = 0; x <= GX; x++) grid.push(x / GX, y / GY);
   for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) { const a = y * (GX + 1) + x; idx.push(a, a + 1, a + GX + 1, a + 1, a + GX + 2, a + GX + 1); }
+  const flat = gl.createVertexArray(), folded = gl.createVertexArray(), corners = gl.createBuffer(); gl.bindVertexArray(flat);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(grid), gl.STATIC_DRAW);
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
   gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.bindVertexArray(folded); gl.bindBuffer(gl.ARRAY_BUFFER, corners);
+  [[0, 2, 0], [1, 3, 8], [2, 3, 20]].forEach(([i, n, at]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, at); });
+  // One object: a bent sheet from the shared grid, or a folded one from its own triangles (8 numbers a corner: place on the sheet, position, normal).
+  const shape = (o, u) => {
+    gl.uniform1f(u.uMesh, o.mesh ? 1 : 0); gl.bindVertexArray(o.mesh ? folded : flat);
+    if (o.mesh) { gl.bindBuffer(gl.ARRAY_BUFFER, corners); gl.bufferData(gl.ARRAY_BUFFER, o.mesh, gl.STREAM_DRAW); gl.drawArrays(gl.TRIANGLES, 0, o.mesh.length / 8); }
+    else gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+  };
 
   const SM = innerWidth < 700 ? 1024 : 2048, shadowTex = gl.createTexture(), shadowFb = gl.createFramebuffer();
   gl.bindTexture(gl.TEXTURE_2D, shadowTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SM, SM);
@@ -163,17 +197,17 @@
   const camera = (cam, mx = 0, my = 0) => {
     const near = 1, far = 24, asp = W / H, f = 1 / Math.tan(FOV / 2) * cam.zoom;
     const proj = new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, -cam.ox, -cam.oy, -(far + near) / (far - near), -1, 0, 0, -2 * far * near / (far - near), 0]);
-    const view = mul(model(0, 0, -DIST, -(cam.tilt + my * .05), 0, 0, 1), model(0, 0, 0, 0, 0, cam.turn + mx * .06, 1));
-    return { vp: mul(proj, view), eye: [0, 1, 2].map(j => view[j * 4 + 2] * DIST) };
+    const view = mul(model(0, 0, -DIST, -(cam.tilt + my * .05), 0, 0, 1), mul(model(0, 0, 0, 0, 0, cam.turn + mx * .06, 1), model(-(cam.x || 0), -(cam.y || 0), 0, 0, 0, 0, 1)));
+    return { vp: mul(proj, view), eye: [0, 1, 2].map(j => view[j * 4 + 2] * DIST + [cam.x || 0, cam.y || 0, 0][j]) };
   };
-  const render = (list, { vp, eye }, sun) => {
+  const render = (list, { vp, eye }, sun, ground = BG) => {
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
     gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(depthProg.p);
     gl.uniformMatrix4fv(depthProg.u.uVP, false, sun.vp);
-    for (const o of list) if (o.alpha > .6) { gl.uniformMatrix4fv(depthProg.u.uM, false, o.m); gl.uniform2fv(depthProg.u.uSize, o.size); gl.uniform4fv(depthProg.u.uBend, o.bend); gl.uniform1f(depthProg.u.uR, o.r); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0); }
+    for (const o of list) if (o.alpha > .6) { gl.uniformMatrix4fv(depthProg.u.uM, false, o.m); gl.uniform2fv(depthProg.u.uSize, o.size); gl.uniform4fv(depthProg.u.uBend, o.bend); gl.uniform1f(depthProg.u.uR, o.r); shape(o, depthProg.u); }
 
     const u = mainProg.u;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(...BG, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(...ground, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(mainProg.p);
     gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniformMatrix4fv(u.uLVP, false, sun.vp); gl.uniform3fv(u.uL, sun.dir); gl.uniform3fv(u.uEye, eye);
     gl.uniform1i(u.uA, 0); gl.uniform1i(u.uB, 1); gl.uniform1i(u.uShadow, 2); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
@@ -181,14 +215,14 @@
       gl.uniformMatrix4fv(u.uM, false, o.m); gl.uniform2fv(u.uSize, o.size); gl.uniform4fv(u.uBend, o.bend); gl.uniform2fv(u.uFit, o.fit || [1, 1]);
       gl.uniform1f(u.uMix, o.mix || 0); gl.uniform1f(u.uKind, o.kind); gl.uniform1f(u.uR, o.r); gl.uniform1f(u.uGloss, o.gloss); gl.uniform1f(u.uGlow, o.glow || 0); gl.uniform1f(u.uAlpha, o.alpha); gl.uniform3fv(u.uColor, o.color || [1, 1, 1]);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.b || o.a);
-      gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+      shape(o, u);
     };
-    put({ m: model(0, 0, 0, 0, 0, 0, 1), size: [40, 40], bend: [0, 0, 0, 0], a: white, kind: 0, color: BG, gloss: 0, alpha: 1, r: 0 });
+    put({ m: model(0, 0, 0, 0, 0, 0, 1), size: [40, 40], bend: [0, 0, 0, 0], a: white, kind: 0, color: ground, gloss: 0, alpha: 1, r: 0 });
     list.forEach(put);
 
   };
   const resize = dpr => { const r = canvas.getBoundingClientRect(); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } return r.width / r.height; };
   return { texture, white, camera, render, resize };
   };
-  window.PaperGL = { create, stack, light, load, phone, mul, model, clamp, lerp, ease, out, VIEW };
+  window.PaperGL = { create, BG, LEAN, stack, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, out, VIEW };
 })();

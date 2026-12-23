@@ -11,7 +11,7 @@
     const on = () => {
       const y = scrollY, d = y - y0; if (Math.abs(d) < 6 && y > 10) return;
       bar.classList.toggle("is-away", d > 0 && y > innerHeight * .5 && !menu.open);
-      if (desk) bar.classList.toggle("is-solid", y > desk.offsetTop + desk.offsetHeight - innerHeight || menu.open); y0 = y;
+      if (desk) bar.classList.toggle("is-solid", y > desk.offsetTop + desk.offsetHeight - innerHeight * 1.7 || menu.open); y0 = y;
     };
     addEventListener("scroll", on, { passive: true });
     if (desk) menu.addEventListener("toggle", () => bar.classList.toggle("is-solid", menu.open || scrollY > desk.offsetHeight));
@@ -30,14 +30,15 @@
 
   guard(() => { // day and night
     const box = $("[data-daynight]"), dusk = $("#dusk"); if (!box) return; let held = false, touched = false;
-    const set = v => { v = clamp(v, 0, 100); dusk.value = v; box.style.setProperty("--x", v.toFixed(2) + "%"); };
-    const at = e => { const r = box.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
+    // the leaning line has to go a little past both edges
+    const set = v => { v = clamp(v, 0, 100); dusk.value = v; box.style.setProperty("--x", (v * 1.14 - 7).toFixed(2) + "%"); };
+    const at = e => { const r = box.getBoundingClientRect(); set(((e.clientX - r.left) / r.width * 100 + 7) / 1.14); };
     dusk.addEventListener("input", () => { touched = true; set(+dusk.value); });
     box.addEventListener("pointerdown", e => { if (e.target === dusk) return; held = touched = true; box.setPointerCapture(e.pointerId); at(e); });
     box.addEventListener("pointermove", e => { if (held) at(e); });
     for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => { held = false; });
-    // until someone takes the edge, dusk falls with the scroll
-    const fall = () => { if (touched) return; const r = box.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); set(calm.matches ? 50 : 100 - clamp((p - .22) / .56, 0, 1) * 100); };
+    // until someone takes the edge, the day breaks with the scroll: from the green table to the light one below
+    const fall = () => { if (touched) return; const r = box.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); set(calm.matches ? 50 : clamp((p - .3) / .42, 0, 1) * 100); };
     addEventListener("scroll", fall, { passive: true }); addEventListener("resize", fall); fall();
   });
 

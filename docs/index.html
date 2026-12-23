@@ -17,7 +17,7 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="home.css?v=2">
+  <link rel="stylesheet" href="home.css?v=3">
   <script>
     // The pinned desk needs WebGL2; without it the page reads as plain sections.
     try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
@@ -90,24 +90,24 @@
         <h3>作品</h3>
         <p>做好的文件按时间收在一起，随时搜索、分享。误删的 30 天内可以找回，原始文件始终不动。</p>
       </article>
+      <article class="beat beat--cloth" data-beat="7.9">
+        <h2 id="ebooks-title">一本书，<br>两种装帧。</h2>
+        <p>电子书可以装订成带页码的 PDF，PDF 也可以重排成能放大字号的电子书。两个方向都在手机里完成。</p>
+        <h3>EPUB 装订成 PDF</h3>
+        <ul><li>目录变成书签，页眉和页码落在每一页</li><li>公式按教科书的规矩排，太宽就在等号处折行</li><li>脚注留在本页页脚，编号点一下就能跳过去</li></ul>
+      </article>
     </div>
   </div>
+  <span id="ebooks" class="desk-anchor desk-anchor--books"></span>
 </section>
 
-<section id="ebooks" class="books" aria-labelledby="ebooks-title">
-  <div class="wrap">
-    <header class="books-head"><h2 id="ebooks-title">一本书，<br>两种装帧。</h2><p>电子书可以装订成带页码的 PDF，PDF 也可以重排成能放大字号的电子书。两个方向都在手机里完成。</p></header>
-    <div class="books-row">
-      <figure class="bound">
-        <div class="spread"><img src="assets/sheets/zh/chapter.webp" alt="装订好的一页：页眉、页码、章节标题与首字下沉" width="1022" height="1446" loading="lazy" decoding="async"><img src="assets/sheets/zh/math.webp" alt="装订好的一页：带编号的数学公式与脚注" width="1022" height="1446" loading="lazy" decoding="async"></div>
-        <figcaption><h3>EPUB 装订成 PDF</h3><ul><li>目录变成书签，页眉和页码落在每一页</li><li>公式按教科书的规矩排，太宽就在等号处折行</li><li>脚注留在本页页脚，编号点一下就能跳过去</li></ul></figcaption>
-      </figure>
-      <figure class="flow" data-reader>
+<section class="books" aria-labelledby="reflow-title">
+  <div class="wrap books-row">
+    <header><h2 id="reflow-title">PDF 重排成 EPUB</h2><p>拖一下字号，整页会重新排好。扫描件和复杂版式也可以照原样保留。</p></header>
+    <div class="flow" data-reader>
         <div class="slate"><div class="slate-page" lang="zh-CN"><h4>折痕是一条安静的线</h4><p><mark>纸</mark>页折过的地方，会留下一条安静的线。折痕不是伤，是它愿意被带走的证据。一封信要折三折才装得进信封，一张地图要折八折才放得进口袋。</p><p>我们把一本书摊开，让句子在<mark>纸</mark>面上重新排队。页眉和页码守在每一页的边上，脚注在页脚落座。<mark>纸</mark>页摊平的时候，一本书的骨架就安静地立了起来。</p><p>后来<mark>纸</mark>越来越少，页却越来越多。它们散在相册里、邮件里、聊天记录里，没有书脊，也没有顺序。</p></div>
           <div class="slate-tools"><label for="type-size"><span class="a-small" aria-hidden="true">字</span><span class="sr">字号</span></label><input id="type-size" type="range" min="13" max="30" step="1" value="17"><span class="a-big" aria-hidden="true">字</span><button type="button" id="find" aria-pressed="false">搜「纸」</button></div></div>
-        <figcaption><h3>PDF 重排成 EPUB</h3><p>拖一下字号，整页会重新排好。扫描件和复杂版式也可以照原样保留。</p></figcaption>
-      </figure>
-    </div>
+      </div>
   </div>
 </section>
 
@@ -147,10 +147,12 @@
   <div class="wrap faq-grid"><h2 id="faq-title">你可能<br>想先知道。</h2><div class="faq-list"><details class="faq-item"><summary><span>纸间是什么？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>纸间 Paperfold 是一款本地优先的 PDF、图片与电子书工具：纸间 Android 应用与 Paperfold PC（Windows 桌面程序），支持 PDF 转 JPG、JPG 转 PDF（可设打开密码）、EPUB ↔ PDF 电子书互转（含 TeX / MathML 数学公式排版、自动折行与行内换行）、压缩文件、带密码的 PDF、作品与可选的 Paperfold PC 互传。</p></div></details><details class="faq-item"><summary><span>会上传我的 PDF、照片或电子书吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会。转换、压缩、预览和导出都在手机上完成；纸间只在你主动检查更新时访问更新源。与 Paperfold PC 的互传是可选的同一 <span class="nowrap">Wi-Fi</span> 局域网连接，需要你主动配对。</p></div></details><details class="faq-item"><summary><span>删除作品会删掉我的原始文件吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会。删除只会把纸间生成的 PDF、EPUB 或图片从下载目录/相册移到纸间回收站；你选择的原始 PDF、EPUB 或照片不会被动。30 天内可以恢复，恢复会放回原文件夹并保留文件名；永久删除或清空回收站会把生成的文件从手机移除。</p></div></details><details class="faq-item"><summary><span>有 iPhone 版吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>目前没有。纸间目前只面向 Android 10 及以上版本，暂无 iOS 或网页版计划。</p></div></details><details class="faq-item"><summary><span>EPUB 和 PDF 互转，排版会乱吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF 会保留封面、目录、章节与脚注；目录变成书签，页眉与页码落在每一页上，可选 A5 / A4 / Letter 与三种页边距。PDF → EPUB 优先把文字重排成可调字号、可搜索的章节；扫描件或复杂版式可选择「保留原页」（约 150 DPI）。固定版式与中文排版都按原样照顾。</p></div></details><details class="faq-item"><summary><span>EPUB 里的数学公式会怎么排？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>EPUB → PDF 会离线排版 TeX 与 MathML 公式：矩阵、分段函数、对齐推导、积分、求和、公式编号与 \eqref 引用都按 TeX 规则排成矢量公式，整条公式不会被拆到两页。引用别的章里的公式时，会显示那条公式的编号，点一下跳到那一章；这样的书按章编号，第三章的公式就是 (3.1)、(3.2)。明显超过版心的单行公式会自动在等号、加减号等运算符处折成多行（括号与矩阵保持完整），只略微超宽的公式仍等比缩小；作者写好的多行公式保持原样。超过半行的行内公式也会在顶层运算符处拆分并自然换行，短公式、带引用或编号的公式与含环境的公式保持整体。正文与公式一起参与分页，引导公式的短句会和公式一起换页；正文仍可搜索复制，公式另带一层不可见的 TeX 源码。括号、矩阵与 \text 内部不拆行；固定版式书籍保持原样。</p></div></details><details class="faq-item"><summary><span>能给我的 PDF 加密码吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>可以，在 JPG → PDF 里：装订照片时打开「排版设置」，在底部开启「打开密码（可选）」，输入并确认 4–32 位密码即可。它只限制打开；输入密码后，打印、复制与编辑不受限制。原图不会被改动，结果保存在 Download/纸间，文件名会带上「（已加密）」；密码只在本机使用，不上传、不保存，忘记后无法找回。</p></div></details><details class="faq-item"><summary><span>带 DRM 的 EPUB 或带密码的 PDF 能转换吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>带 DRM 的 EPUB 会说明原因，不会硬转。带密码的 PDF 在 PDF → JPG、压缩或 PDF → EPUB 里选中后会弹出密码框，输入后在本机解锁；密码不上传、不保存，也不写进队列草稿。想给新 PDF 加打开密码，可以用 JPG → PDF 的「打开密码（可选）」。</p></div></details><details class="faq-item"><summary><span>怎么和 Paperfold PC 互传？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>在 Windows 10 / 11 x64 上安装并运行 Paperfold PC（安装完成后会自动打开状态页；之后双击任务栏右下角的 Paperfold PC 图标——可能收在 ^ 里，或右键它选择「打开 Paperfold PC 状态页」），让手机和它连接同一个 <span class="nowrap">Wi-Fi</span>。在手机上打开纸间 →「电脑」页，输入 Paperfold PC 状态页上的 6 位配对码。配对一次后会自动重连；不安装 Paperfold PC 时，本地 PDF 与图片功能仍然完整可用。</p></div></details><details class="faq-item"><summary><span>现在可以下载吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>可以。下载页提供纸间 Android 版与 Paperfold PC 的安装包。之后在应用里就能更新，设置和作品都会保留。</p></div></details><details class="faq-item"><summary><span>支持哪些语言？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>中文、English (UK) 和 Español。应用内可以切换，官网也提供三种语言页面。</p></div></details><details class="faq-item"><summary><span>会收集使用数据吗？</span><span class="faq-plus" aria-hidden="true"></span></summary><div class="faq-answer"><p>不会自动收集，也没有接入任何统计或崩溃上报工具。设置里的「导出诊断」只在本机生成报告，由你决定是否分享；默认不包含文件名或路径，除非你主动打开附带文件信息。</p></div></details></div></div>
 </section>
 
-<section class="close" aria-labelledby="cta-title">
-  <svg class="close-folds" viewBox="300 0 600 1018" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" fill="none" stroke="#1c1f19"><path d="M330 1018V560L900 246" stroke-width="7.00" opacity="0.90"/><path d="M364 1018V584L900 308" stroke-width="6.38" opacity="0.83"/><path d="M398 1018V608L900 373" stroke-width="5.76" opacity="0.76"/><path d="M432 1018V632L900 439" stroke-width="5.14" opacity="0.69"/><path d="M466 1018V656L900 507" stroke-width="4.52" opacity="0.62"/><path d="M500 1018V680L900 580" stroke-width="3.90" opacity="0.55"/><path d="M534 1018V704L900 659" stroke-width="3.28" opacity="0.48"/><path d="M568 1018V728L900 748" stroke-width="2.66" opacity="0.41"/><path d="M602 1018V752L900 856" stroke-width="2.04" opacity="0.34"/></svg>
+<section class="close" data-takeoff data-sheets="assets/sheets/zh" aria-labelledby="cta-title">
+  <div class="close-pin">
+  <canvas aria-hidden="true"></canvas>
   <div class="wrap"><h2 id="cta-title">现在可以<br>带它回去了。</h2>
     <div class="close-get"><a href="download/#android" target="_blank" rel="noopener"><b>Android 版</b><span>Android 10 及以上</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a><a href="download/#windows" target="_blank" rel="noopener"><b>Paperfold PC</b><span>Windows 10 / 11</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6"/></svg></a></div></div>
+  </div>
 </section>
 </main>
 <footer class="foot">
@@ -158,9 +160,11 @@
     <nav aria-label="页脚"><a href="#tools">功能</a><a href="#ebooks">电子书</a><a href="#pc">电脑互传</a><a href="#privacy">隐私</a><a href="#faq">常见问题</a><a href="download/" target="_blank" rel="noopener">下载</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">问题反馈</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">许可证</a></nav>
     <p class="foot-legal"><span>© 2026 Wenzhe Qiu。保留所有权利。尚未开源。</span><a href="#top">回到顶部</a></p></div>
 </footer>
-<script src="paper-gl.js?v=2" defer></script>
-<script src="paper-scene.js?v=2" defer></script>
-<script src="pc-scene.js?v=2" defer></script>
-<script src="home.js?v=2" defer></script>
+<script src="paper-gl.js?v=3" defer></script>
+<script src="paper-plane.js?v=3" defer></script>
+<script src="paper-scene.js?v=3" defer></script>
+<script src="pc-scene.js?v=3" defer></script>
+<script src="takeoff-scene.js?v=3" defer></script>
+<script src="home.js?v=3" defer></script>
 </body>
 </html>
