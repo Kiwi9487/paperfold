@@ -22,10 +22,63 @@
     $$('a[href="#tools"]').forEach(a => a.addEventListener("click", e => { if (!document.documentElement.classList.contains("gl")) return; e.preventDefault(); scrollTo({ top: desk.offsetTop + innerHeight * 2 }); }));
   });
 
-  guard(() => { // the reflowing page
-    const box = $("[data-reader]"); if (!box) return; const size = $("#type-size"), find = $("#find"), page = $(".slate-page", box);
-    size.addEventListener("input", () => page.style.setProperty("--type", size.value + "px"));
+  // The page that reflows. When the size of the type changes, every letter travels to its new place, like movable type.
+  guard(() => {
+    const box = $("[data-reader]"); if (!box) return;
+    const size = $("#type-size"), find = $("#find"), page = $(".slate-page", box), flow = $(".slate-flow", box), canvas = $("canvas", page), g = canvas.getContext("2d"), mark = $("[data-page]", box), turns = $$("[data-turn]", box);
+    const letters = []; // every letter of the text, with its node
+    const walk = document.createTreeWalker(flow, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode());) for (let i = 0; i < n.length; i++) if (n.data[i].trim()) letters.push({ node: n, i, ch: n.data[i], head: !!n.parentNode.closest("h4"), x: 0, y: 0, s: 1 });
+    let width = 0, step = 1, pages = 1, at = 0, first = 0, run = 0, touched = false;
+
+    const spot = document.createRange();
+    const measure = () => { // where every letter is now, relative to the page, and the column it is in
+      const r = page.getBoundingClientRect(), pad = parseFloat(getComputedStyle(page).paddingLeft), f = flow.getBoundingClientRect(), type = +size.value;
+      return letters.map(l => { spot.setStart(l.node, l.i); spot.setEnd(l.node, l.i + 1); const q = spot.getClientRects()[0] || spot.getBoundingClientRect(); return { x: q.left - f.left + pad, y: q.top - r.top, col: Math.max(0, Math.round((q.left - f.left - width / 2 + q.width / 2) / step)), s: type * (l.head ? 1.42 : 1) }; });
+    };
+    const show = (n, still) => {
+      at = clamp(n, 0, pages - 1); if (still) flow.style.transition = "none"; flow.style.translate = `${-at * step}px 0`; if (still) { flow.offsetWidth; flow.style.transition = ""; }
+      mark.textContent = `${at + 1} / ${pages}`; turns[0].disabled = !at; turns[1].disabled = at === pages - 1;
+    };
+    const lay = () => { // set the columns, then open the page that holds the letter we were reading from
+      const cs = getComputedStyle(page), pad = parseFloat(cs.paddingLeft); width = page.clientWidth - 2 * pad; step = width + 2 * pad;
+      flow.style.columnWidth = width + "px"; flow.style.columnGap = 2 * pad + "px"; page.style.setProperty("--type", size.value + "px");
+      flow.style.translate = `${-at * step}px 0`; const spots = measure(); pages = Math.max(...spots.map(s => s.col)) + 1; show(spots[first].col, true); return spots;
+    };
+    const setType = () => {
+      const before = calm.matches || !width ? null : letters.map(l => ({ x: l.x, y: l.y, s: l.s })), spots = lay(), goal = spots.map(s => ({ x: s.x - at * step, y: s.y, s: s.s }));
+      const land = () => { letters.forEach((l, i) => Object.assign(l, goal[i])); page.classList.remove("is-setting"); };
+      cancelAnimationFrame(run); if (!before) return land();
+      const dpr = Math.min(2, devicePixelRatio || 1), W = page.clientWidth, H = page.clientHeight; if (canvas.width !== W * dpr || canvas.height !== H * dpr) { canvas.width = W * dpr; canvas.height = H * dpr; }
+      const text = getComputedStyle(page), face = [`400 40px ${text.fontFamily}`, `600 40px ${getComputedStyle($("h4", flow)).fontFamily}`], rise = face.map(f => { g.font = f; return g.measureText("Hx").fontBoundingBoxAscent / 40; });
+      const seen = letters.map((l, i) => i).filter(i => [before[i], goal[i]].some(p => p.x > -40 && p.x < W + 40 && p.y < H + 40)), t0 = performance.now(), SPAN = 420, LAG = 160;
+      const draw = now => {
+        const t = now - t0; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, canvas.width, canvas.height); g.fillStyle = text.color; let head = null;
+        for (const i of seen) {
+          const l = letters[i], a = before[i], b = goal[i], k = clamp((t - LAG * clamp(b.y / H, 0, 1)) / SPAN, 0, 1), e = 1 - (1 - k) ** 3;
+          l.x = a.x + (b.x - a.x) * e; l.y = a.y + (b.y - a.y) * e; l.s = a.s + (b.s - a.s) * e;
+          if (head !== l.head) { head = l.head; g.font = face[+head]; }
+          const z = l.s / 40 * dpr; g.setTransform(z, 0, 0, z, l.x * dpr, l.y * dpr); g.fillText(l.ch, 0, rise[+head] * 40);
+        }
+        if (t < SPAN + LAG) run = requestAnimationFrame(draw); else land();
+      };
+      letters.forEach((l, i) => { l.x = before[i].x; l.y = before[i].y; l.s = before[i].s; }); page.classList.add("is-setting"); draw(t0);
+    };
+    const turn = d => { cancelAnimationFrame(run); page.classList.remove("is-setting"); touched = true; show(at + d); const spots = measure(); first = Math.max(0, spots.findIndex(s => s.col === at)); letters.forEach((l, i) => { l.x = spots[i].x - at * step; l.y = spots[i].y; l.s = spots[i].s; }); };
+
+    box.classList.add("is-paged"); if (innerWidth < 700) size.value = 18;
+    const settle = () => { if (!page.clientWidth) return; cancelAnimationFrame(run); page.classList.remove("is-setting"); const spots = lay(); letters.forEach((l, i) => { l.x = spots[i].x - at * step; l.y = spots[i].y; l.s = spots[i].s; }); };
+    settle(); new ResizeObserver(settle).observe(page); if (document.fonts) document.fonts.ready.then(settle);
+    size.addEventListener("input", () => { touched = true; setType(); });
+    turns.forEach(b => b.addEventListener("click", () => turn(+b.dataset.turn)));
     find.addEventListener("click", () => find.setAttribute("aria-pressed", String(page.classList.toggle("is-finding"))));
+    // it shows what it can do once, when it comes into view
+    if (!calm.matches) new IntersectionObserver((e, eye) => { if (!e[0].isIntersecting) return; eye.disconnect(); setTimeout(() => { if (touched) return; size.value = +size.value + 7; setType(); }, 700); }, { threshold: .75 }).observe(page);
+  });
+
+  guard(() => { // the seal on the privacy sheet
+    const seal = $(".stamp"); if (!seal || calm.matches) return; seal.classList.add("is-up");
+    new IntersectionObserver((e, eye) => { if (!e[0].isIntersecting) return; eye.disconnect(); setTimeout(() => { seal.classList.remove("is-up"); seal.classList.add("is-down"); }, 250); }, { threshold: .8 }).observe(seal);
   });
 
   guard(() => { // day and night
@@ -37,8 +90,13 @@
     box.addEventListener("pointerdown", e => { if (e.target === dusk) return; held = touched = true; box.setPointerCapture(e.pointerId); at(e); });
     box.addEventListener("pointermove", e => { if (held) at(e); });
     for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => { held = false; });
-    // until someone takes the edge, the day breaks with the scroll: from the green table to the light one below
-    const fall = () => { if (touched) return; const r = box.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); set(calm.matches ? 50 : clamp((p - .3) / .42, 0, 1) * 100); };
+    // until someone takes the edge, the day breaks with the scroll; it is always light by the time the page moves on
+    const fall = () => {
+      const stage = box.parentNode.getBoundingClientRect(), hold = stage.height - box.offsetHeight, gone = -stage.top;
+      if (calm.matches) { if (!touched) set(50); return; }
+      const p = hold > 20 ? gone / hold : (innerHeight - stage.top) / (innerHeight + stage.height) * 2.95 - .85;
+      if (!touched) set(clamp((p - .08) / .74, 0, 1) * 100); else if (p > .86) set(Math.max(+dusk.value, clamp((p - .86) / .14, 0, 1) * 100));
+    };
     addEventListener("scroll", fall, { passive: true }); addEventListener("resize", fall); fall();
   });
 

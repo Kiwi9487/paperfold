@@ -16,8 +16,8 @@
   <link rel="manifest" href="../../site.webmanifest">
   <link rel="preload" href="../../assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../home.css?v=3">
-  <link rel="stylesheet" href="../../download.css?v=3">
+  <link rel="stylesheet" href="../../home.css?v=4">
+  <link rel="stylesheet" href="../../download.css?v=4">
   <script>
     // The pinned desk needs WebGL2; without it the page reads as plain sections.
     try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
@@ -83,7 +83,7 @@
 <section class="guide" aria-labelledby="guide-title">
   <div class="wrap">
     <h2 id="guide-title">Instala, conecta,<br>empieza.</h2>
-    <ol><li><h3>Instala las dos partes</h3><p>Instala el APK en el móvil y ejecuta el instalador de Paperfold PC en el ordenador. Si solo quieres la app del móvil, ya has terminado y puedes saltarte el resto.</p></li><li><h3>Permítelo en el firewall</h3><p>Si el firewall de Windows pregunta la primera vez, permite Paperfold PC en redes privadas (puede aparecer como Node.js JavaScript Runtime). Si elegiste Cancelar, aún puedes permitirlo en Seguridad de Windows → Firewall y protección de red → Permitir una aplicación a través del firewall.</p></li><li><h3>Busca el código</h3><p>Haz doble clic en el icono de Paperfold PC, abajo a la derecha en la barra de tareas (puede estar bajo ^). La página de estado muestra un código de 6 cifras, visible solo en ese ordenador.</p></li><li><h3>Escríbelo una vez en el móvil</h3><p>Abre la pestaña PC de Paperfold e introduce las 6 cifras. El móvil y el ordenador deben estar en la misma red <span class="nowrap">Wi-Fi</span>. Desde entonces los archivos van en ambos sentidos y la conexión vuelve sola.</p></li></ol>
+    <ol><li><h3>Instala las dos partes</h3><p>Instala el APK en el móvil y ejecuta el instalador de Paperfold PC en el ordenador. Si solo quieres la app del móvil, ya has terminado y puedes saltarte el resto.</p></li><li><h3>Permítelo en el firewall</h3><p>Si el firewall de Windows pregunta la primera vez, permite Paperfold PC en redes privadas (puede aparecer como Node.js JavaScript Runtime). Si elegiste Cancelar, aún puedes permitirlo en Seguridad de Windows → Firewall y protección de red → Permitir una aplicación a través del firewall.</p></li><li><h3>Busca el código</h3><p>Haz doble clic en el icono de Paperfold PC, abajo a la derecha en la barra de tareas (puede estar bajo ^). La página de estado muestra un código de 6 cifras, visible solo en ese ordenador.</p><img src="../../assets/screens/es/pair-code.webp" width="620" height="301" alt="El código de 6 cifras en la página de estado de Paperfold PC" loading="lazy" decoding="async"></li><li><h3>Escríbelo una vez en el móvil</h3><p>Abre la pestaña PC de Paperfold e introduce las 6 cifras. El móvil y el ordenador deben estar en la misma red <span class="nowrap">Wi-Fi</span>. Desde entonces los archivos van en ambos sentidos y la conexión vuelve sola.</p><img src="../../assets/screens/es/pair-phone.webp" width="850" height="396" alt="La pestaña PC de Paperfold, ya conectada al ordenador" loading="lazy" decoding="async"></li></ol>
     <div class="guide-more">
       <div><h3>Comprueba el instalador</h3><p>Después de descargarlo, calcula el <span class="nowrap">SHA-256</span> en PowerShell e instala solo si coincide con el que aparece arriba.</p><code>Get-FileHash -Algorithm SHA256 .\Paperfold*</code></div>
       <div><h3>Cómo llegan las novedades</h3><p>En el móvil, mira en Ajustes → Actualizar la app. Antes de cada actualización se comprueban el <span class="nowrap">SHA-256</span>, el nombre del paquete y la firma. Paperfold PC busca al arrancar y, si hay una versión nueva, «Descargar actualización» aparece en su menú del botón derecho.</p></div>
@@ -100,10 +100,10 @@
     <nav aria-label="Pie de página"><a href="../#tools">Herramientas</a><a href="../#ebooks">Libros</a><a href="../#pc">Móvil y PC</a><a href="../#privacy">Privacidad</a><a href="../#faq">Preguntas</a><a href="./" aria-current="page">Descargar</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">Informar de un problema</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">Licencia</a></nav>
     <p class="foot-legal"><span>© 2026 Wenzhe Qiu. Todos los derechos reservados. Aún no es de código abierto.</span><a href="#top">Volver arriba</a></p></div>
 </footer>
-<script src="../../paper-gl.js?v=3" defer></script>
-<script src="../../paper-plane.js?v=3" defer></script>
-<script src="../../flight-scene.js?v=3" defer></script>
-<script src="../../home.js?v=3" defer></script>
-<script src="../../download.js?v=3" defer></script>
+<script src="../../paper-gl.js?v=4" defer></script>
+<script src="../../paper-plane.js?v=4" defer></script>
+<script src="../../flight-scene.js?v=4" defer></script>
+<script src="../../home.js?v=4" defer></script>
+<script src="../../download.js?v=4" defer></script>
 </body>
 </html>

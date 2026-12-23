@@ -26,6 +26,7 @@ const mesh = o => {
   const m = o.m, p = [], tris = [], edges = [], at = (x, y) => y * (NX + 1) + x;
   for (let y = 0; y <= NY; y++) for (let x = 0; x <= NX; x++) {
     let u = x / NX, v = y / NY;
+    if (o.bend[3] > 0 && (x === 1 || x === NX - 1)) u = .5 + (x === 1 ? -1 : 1) * (o.bend[3] + 1e-6) / o.size[0]; // a fold runs exactly along its line, as it does in the grid of the renderer
     if (o.r) { // follow rounded corners
       const [w, h] = o.size, a = (u - .5) * w, b = (v - .5) * h, ex = Math.abs(a) - w / 2 + o.r, ey = Math.abs(b) - h / 2 + o.r, l = Math.hypot(ex, ey);
       if (ex > 0 && ey > 0 && l > o.r) { u = .5 + Math.sign(a) * (w / 2 - o.r + ex / l * o.r) / w; v = .5 + Math.sign(b) * (h / 2 - o.r + ey / l * o.r) / h; }

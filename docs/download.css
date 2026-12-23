@@ -33,8 +33,8 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 .pack-get:hover { background: var(--accent-deep); }
 .pack-get.is-started svg { translate: 0; }
 .pack :focus-visible { outline-color: currentColor; }
-.pack-foot { max-width: 36em; font-size: 15px; }
-.sum { margin-top: 12px; font-size: 15px; }
+.pack-foot { max-width: 36em; font-size: .94rem; }
+.sum { margin-top: 12px; font-size: .94rem; }
 .sum summary { padding: 8px 0; cursor: pointer; font-weight: 600; }
 .sum-row { display: grid; gap: 2px; margin-top: 12px; }
 .sum code { overflow-wrap: anywhere; font: 13.5px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace; }
@@ -56,9 +56,11 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 .dl .faq { background: linear-gradient(#e7ecdf, var(--paper) 340px); }
 .guide h2 { font-size: clamp(2.4rem, 4.6vw, 4.8rem); }
 .guide ol { margin: clamp(40px, 5vw, 76px) 0 0; padding: 0; list-style: none; counter-reset: step; }
-.guide li { display: grid; grid-template-columns: clamp(70px, 9vw, 150px) 1fr 1.7fr; gap: 0 4vw; align-items: baseline; padding: 30px 0; border-top: 1.5px solid var(--ink); counter-increment: step; }
+.guide li { display: grid; grid-template-columns: clamp(70px, 9vw, 170px) 1fr 1.7fr; gap: 0 4vw; align-items: baseline; padding: clamp(30px, 3vw, 54px) 0; border-top: 1.5px solid var(--ink); counter-increment: step; }
 .guide li::before { content: counter(step); font: 600 clamp(2.6rem, 4.4vw, 4.6rem)/1 var(--serif); color: var(--accent-deep); }
 .guide h3 { font: 600 clamp(1.35rem, 1.9vw, 1.8rem)/1.35 var(--serif); }
+.guide li img { grid-column: 3; width: min(100%, 520px); margin-top: 26px; border-radius: 22px; box-shadow: 0 2px 4px rgba(50, 52, 34, .1), 0 30px 44px -26px rgba(50, 52, 34, .5); }
+.guide li p { font-size: clamp(1.0625rem, 1.25vw, 1.3rem); }
 .guide li p, .guide-more p { max-width: 42em; color: var(--ink-2); }
 .guide-more { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 6vw; padding-top: 44px; border-top: 1.5px solid var(--ink); }
 .guide-more p { margin-top: 10px; }
@@ -69,7 +71,7 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 @media (max-height: 479px) {
   .leg { padding-block: 84px 40px; }
   .leg--hero { width: 37%; }
-  .leg--hero p { margin: 14px 0 18px; font-size: 15px; line-height: 1.6; }
+  .leg--hero p { margin: 14px 0 18px; font-size: .94rem; line-height: 1.6; }
   .leg--hero .get { gap: 10px 20px; }
 }
 /* Narrow or upright: the scene is a window at the top and the words slide away underneath it. */
@@ -89,6 +91,7 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
   .early .wrap, .guide-more { grid-template-columns: minmax(0, 1fr); }
   .guide li { grid-template-columns: 52px minmax(0, 1fr); }
   .guide li p { grid-column: 2; margin-top: 8px; }
+  .guide li img { grid-column: 1 / 3; margin-top: 22px; }
   .guide li::before { font-size: 2.4rem; }
   .leg--hero p { margin: 14px 0 20px; }
   .seal { width: 76px; height: 76px; }

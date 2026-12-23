@@ -31,7 +31,7 @@
  "要紧的，<br>上一把锁。": "Lo importante,<br>bajo llave.",
  "打开密码": "Contraseña de apertura",
  "装订 PDF 时可以设一个打开密码。别人发来的加密 PDF，输入密码也能处理。密码不上传，也不保存。": "Pon una contraseña al crear un PDF. Los PDF protegidos que te envíen también funcionan si escribes la suya. Las contraseñas no se suben ni se guardan.",
- "做过的，<br>都还在。": "Lo que hiciste<br>sigue aquí.",
+ "做过的，<br>都还在。": "Lo que hiciste <br>sigue aquí.",
  "<h3>作品</h3>": "<h3>Trabajos</h3>",
  "做好的文件按时间收在一起，随时搜索、分享。误删的 30 天内可以找回，原始文件始终不动。": "Todo lo que creas queda ordenado por fecha, listo para buscar y compartir. Si borras algo por error, tienes 30 días para recuperarlo. Los originales nunca se tocan.",
  "一本书，<br>两种装帧。": "Un libro,<br>dos formatos.",
@@ -68,7 +68,7 @@
  "<dt>使用统计</dt><dd>没有</dd>": "<dt>Seguimiento de uso</dt><dd>Ninguno</dd>",
  "<dt>上传文件</dt><dd>没有</dd>": "<dt>Archivos subidos</dt><dd>Ninguno</dd>",
  "<dt>保存密码</dt><dd>没有</dd>": "<dt>Contraseñas guardadas</dt><dd>Ninguna</dd>",
- "<dt>联网</dt><dd>只在检查更新，或连接你自己的电脑时</dd>": "<dt>Conexión</dt><dd>Solo para buscar actualizaciones o conectar con tu propio PC</dd>",
+ "<dt>联网</dt><dd class=\"small\">只在检查更新，或连接你自己的电脑时</dd>": "<dt>Conexión</dt><dd class=\"small\">Solo para buscar actualizaciones o conectar con tu propio PC</dd>",
  "Paperfold PC 会在启动时检查更新。诊断报告只在本机生成，由你决定要不要分享。": "Paperfold PC busca actualizaciones al arrancar. Los informes de diagnóstico se crean en el dispositivo y tú decides si compartirlos.",
  "你可能<br>想先知道。": "Antes de<br>empezar.",
  "现在可以<br>带它回去了。": "Ya puedes<br>llevártelo.",
@@ -78,5 +78,10 @@
  ">问题反馈</a>": ">Informar de un problema</a>",
  ">许可证</a>": ">Licencia</a>",
  "© 2026 Wenzhe Qiu。保留所有权利。尚未开源。": "© 2026 Wenzhe Qiu. Todos los derechos reservados. Aún no es de código abierto.",
- "回到顶部": "Volver arriba"
+ "回到顶部": "Volver arriba",
+ "于是有人想，应该有一张桌子，能把它们重新收拢：拍下的收据、转发的讲义、读到一半的小说，都按顺序放好，边角对齐。": "En esa mesa cabía todo: el tique de la tienda de la esquina, los apuntes que pasó un amigo, la novela a medio leer. Cada cosa volvió a su sitio, con los bordes rectos.",
+ "字可以大一点，也可以小一点。页会跟着变多或变少，句子却一个字都不会丢。读累了就合上，<mark>纸</mark>会记得折痕。": "La letra puede ser más grande o más pequeña. Habrá más <mark>página</mark>s o menos, pero no se pierde ni una palabra. Cuando se cansen los ojos, cierra el libro: el papel recuerda el pliegue.",
+ "上一页": "Página anterior",
+ "下一页": "Página siguiente",
+ "<b>纸间</b><span>只在本机</span>": "<b>Paperfold</b><span>En este móvil</span>"
 }
