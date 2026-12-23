@@ -11,7 +11,7 @@
 .gl .leg > * { pointer-events: auto; }
 .leg { display: flex; flex-direction: column; justify-content: center; width: min(41%, 640px); min-height: 100vh; min-height: 100svh; margin-left: var(--side); padding-block: 110px 70px; }
 .leg + .leg { margin-top: 34vh; }
-.leg:last-child { margin-bottom: 12vh; }
+.gl .deliver-words { padding-bottom: 12vh; }
 .leg--hero { width: 46%; }
 .leg--hero h1 { font-size: clamp(2.75rem, min(5.7vw, 11vh), 6.5rem); }
 .leg--hero p { max-width: 25em; margin: 26px 0 32px; font-size: clamp(1.05rem, 1.25vw, 1.2rem); color: var(--ink-2); }
@@ -74,7 +74,7 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
   .leg, .leg--hero { width: auto; min-height: 57vh; min-height: 57svh; margin-inline: var(--side); padding-block: 22px 40px; justify-content: flex-start; }
   .leg--hero { justify-content: center; }
   .leg + .leg { margin-top: 24vh; }
-  .leg:last-child { margin-bottom: 8vh; }
+  .gl .deliver-words { padding-bottom: 8vh; }
   .gl .pack { scroll-margin-top: 45svh; }
 }
 @media (max-width: 760px) {

@@ -135,9 +135,10 @@
     float light(vec3 n){
       vec3 s=(uLVP*vec4(vW+n*.006,1.)).xyz*.5+.5; if(s.x<0.||s.x>1.||s.y<0.||s.y>1.) return 1.;
       float a=6.283*fract(52.98*fract(dot(gl_FragCoord.xy,vec2(.0671,.00584)))); mat2 R=mat2(cos(a),sin(a),-sin(a),cos(a));
-      float e=.0012+.0022*(1.-abs(dot(n,uL))), b=0.,c=0.; for(int i=0;i<16;i+=2){ float d=texture(uShadow,s.xy+R*D[i]*.022).r; if(d<s.z-e){b+=d;c+=1.;} }
+      vec3 q=mat3(uLVP)*n; vec2 G=clamp(-.5951*q.xy/q.z,-3.,3.); // how the depth of a leaning sheet changes across the samples
+      float e=.0012+.001*(1.-abs(dot(n,uL))), b=0.,c=0.; for(int i=0;i<16;i+=2){ vec2 k=R*D[i]*.022; float d=texture(uShadow,s.xy+k).r; if(d<s.z+dot(G,k)-e){b+=d;c+=1.;} }
       if(c<.5) return 1.;
-      float r=clamp((s.z-b/c)*.34,.0011,.02), v=0.; for(int i=0;i<16;i++) v+=step(s.z-e,texture(uShadow,s.xy+R*D[i]*r).r);
+      float r=clamp((s.z-b/c)*.34,.0011,.02), v=0.; for(int i=0;i<16;i++){ vec2 k=R*D[i]*r; v+=step(s.z+dot(G,k)-e,texture(uShadow,s.xy+k).r); }
       return v/16.;
     }
     void main(){

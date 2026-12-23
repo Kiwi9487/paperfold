@@ -68,6 +68,7 @@
     if (u < 1) {
       const R = .58, ring = q => { const a = Math.PI * (.5 - 1.5 * q), w = clamp(q), r = lerp(.72, R, w); return [lerp(-.05, ph.x + R, w) + Math.cos(a) * r, ph.y + Math.sin(a) * r, lerp(1.62, .72, q)]; };
       let o = { ...along(ring, soft(span(u, 0, .74))), s: lerp(1.2, .84, ease(span(u, .1, .5))) };
+      const bank = soft(span(u, 0, .3)); o.ry = lerp(-.1, o.ry, bank); o.rx = lerp(-.05, o.rx, bank); // level while it waits
       const calmly = 1 - span(u, 0, .2), e = out(span(age, .1, 2.3)), a = sec * .9;
       if (!still) { o.x += Math.sin(a * .8) * .05 * calmly; o.y += Math.cos(a * .63) * .04 * calmly; o.z += Math.sin(a * 1.3) * .05 * calmly; o.ry += Math.sin(a) * .16 * calmly; o.rx += Math.cos(a * .9) * .07 * calmly; o.rz += Math.sin(a * .5) * .06 * calmly; }
       if (e < 1) { const q = 1 - e; o.x -= q * 4.4; o.y -= Math.sin(q * 2.6) * 1.1; o.z += q * .8; o.rz += Math.sin(q * 3) * .55; o.ry += Math.sin(q * 5) * .5; }
