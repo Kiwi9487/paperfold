@@ -84,7 +84,7 @@ The default shared folder is `Documents\Paperfold` and the inbox is `Documents\P
 
 - No accounts, no ads, no automatic analytics, and no analytics or crash-reporting SDK.
 - Conversion, preview and export happen on the phone.
-- The Android app contacts the update source only when you check for updates. Paperfold PC checks its update manifest at launch and from the right-click menu.
+- The Android app goes online only to check for and download updates. It looks for a new version at most once a day when you open it, and you can switch that off in Settings. Paperfold PC checks its update manifest at launch and from the right-click menu.
 - Phone and Paperfold PC communicate only over your local Wi-Fi network. Use it only at home or on a trusted Wi-Fi network; do not forward port 8787 to the internet.
 - Diagnostic reports are generated on-device and leave only when you export and share them yourself.
 
