@@ -58,7 +58,7 @@ await Promise.all(sizes.map(async ([w, h]) => {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   // no need to draw: keep the geometry, skip the pixels
   await page.route("**/paper-gl.js*", async r => { const s = await r.fetch(); await r.fulfill({ response: s, body: await s.text() + ";{const c=PaperGL.create;PaperGL.create=x=>{const d=c(x);if(d)d.render=()=>{};return d}}" }); });
-  await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => (/seen/.test(String(f)) ? 0 : raf(f)); });
+  await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => (/seen|step\(now\)/.test(String(f)) ? 0 : raf(f)); });
   
   const strip = "l => l.map(o => ({ id: o.id, m: [...o.m], size: o.size, bend: o.bend, r: o.r, alpha: o.alpha, mesh: o.mesh && [...o.mesh] }))";
   const home = [], flight = [];

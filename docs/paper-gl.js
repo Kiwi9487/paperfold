@@ -3,14 +3,8 @@
 (() => {
   "use strict";
   const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
-  const model = (x, y, z, rx, ry, rz, s) => {
-    const a = Math.cos(rx), b = Math.sin(rx), c = Math.cos(ry), d = Math.sin(ry), e = Math.cos(rz), f = Math.sin(rz);
-    return new Float32Array([e * c * s, f * c * s, -d * s, 0, (e * d * b - f * a) * s, (f * d * b + e * a) * s, c * b * s, 0, (e * d * a + f * b) * s, (f * d * a - e * b) * s, c * a * s, 0, x, y, z, 1]);
-  };
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, out = t => 1 - Math.pow(1 - t, 4);
-  // For everything that follows the scroll: half the rush of `ease`, so a slow scroll gives a slow, even movement.
-  const soft = t => t * t * (3 - 2 * t);
+  const { model, clamp, lerp, soft, out, stack } = PaperStack;
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   // Following the scroll without steps: a spring that never overshoots. A mouse wheel comes in notches and gets a longer, softer
   // answer than a finger, which is already smooth. `s` holds { at, speed }.
   const FINGER = matchMedia("(pointer: coarse)").matches;
@@ -38,10 +32,10 @@
   let line = Promise.resolve();
   const load = async url => { const im = await (await turns ? bitmap(url).catch(() => picture(url)) : picture(url)); await (line = line.then(pause)); return im; };
 
-  // Phone: a rounded slab in thin layers, then the screen.
+  // Phone: a rounded slab in thin layers, then the screen. `hollow`: only this wide a rim of a layer can be seen, the rest is under the next one.
   const phone = (g, a, b, mix, white) => {
     const out = [], n = 9;
-    for (let j = 0; j < n; j++) { const e = Math.abs(j / (n - 1) - .5) * 2, sh = 1 - e * e * .012, col = e > .9 ? .1 : .24 - e * .08; out.push({ id: "phone", m: model(g.x, g.y, g.z + j * .011 * g.s, 0, 0, g.rz, g.s * sh), size: [1, 2.105], bend: [0, 0, 0, 0], a: white, kind: 0, color: [col, col, col * .95], gloss: 0, alpha: 1, r: .135 }); }
+    for (let j = 0; j < n; j++) { const e = Math.abs(j / (n - 1) - .5) * 2, sh = 1 - e * e * .012, col = e > .9 ? .1 : .24 - e * .08; out.push({ id: "phone", m: model(g.x, g.y, g.z + j * .011 * g.s, 0, 0, g.rz, g.s * sh), size: [1, 2.105], bend: [0, 0, 0, 0], a: white, kind: 0, color: [col, col, col * .95], gloss: 0, alpha: 1, r: .135, hollow: .08 }); }
     out.push({ id: "phone", m: model(g.x, g.y, g.z + n * .011 * g.s, 0, 0, g.rz, g.s), size: [.94, 2.045], bend: [0, 0, 0, 0], a: a || white, b: b || white, mix, kind: 2, fit: [1, 1], gloss: .25, alpha: 1, r: .108 });
     return out;
   };
@@ -59,11 +53,11 @@
   };
   const laptop = (at, keys, screen, next, mix, white) => {
     const list = [], id = "laptop", plain = (m, size, r, color, more) => list.push({ id, m, size, bend: [0, 0, 0, 0], a: white, kind: 0, color, gloss: 0, alpha: 1, r, ...more });
-    const slab = (m, size, r, thick, n, col) => { for (let i = 0; i < n; i++) { const e = i === 0 || i === n - 1 ? .86 : 1; plain(mul(m, model(0, 0, -thick + thick * i / (n - 1), 0, 0, 0, 1)), size, r, col.map(c => c * e)); } };
+    const slab = (m, size, r, thick, n, col, hollow) => { for (let i = 0; i < n; i++) { const e = i === 0 || i === n - 1 ? .86 : 1; plain(mul(m, model(0, 0, -thick + thick * i / (n - 1), 0, 0, 0, 1)), size, r, col.map(c => c * e), { hollow }); } };
     const base = mul(model(at.x, at.y, 0, 0, 0, at.rz, 1), model(0, 0, .1, 0, 0, 0, 1)), lid = mul(base, mul(model(0, .99, .02, LEAN, 0, 0, 1), model(0, .97, 0, 0, 0, 0, 1)));
-    slab(base, [2.96, 1.98], .1, .08, 5, [.80, .775, .73]);
+    slab(base, [2.96, 1.98], .1, .08, 5, [.80, .775, .73], .08);
     plain(mul(base, model(0, 0, .004, 0, 0, 0, 1)), [2.93, 1.95], .09, undefined, { a: keys, kind: 1, gloss: .2 });
-    slab(lid, [2.96, 1.92], .1, .05, 4, [.15, .155, .14]);
+    slab(lid, [2.96, 1.92], .1, .05, 4, [.15, .155, .14], .16);
     plain(mul(lid, model(0, .015, .006, 0, 0, 0, 1)), [2.82, 1.7625], .035, undefined, { a: screen || white, b: next || white, mix, kind: 2, fit: [1, 1], gloss: .15 });
     return { list, lid };
   };
@@ -126,49 +120,14 @@
     g.fillStyle = "#e8c9a8"; for (let i = -23; i <= 23; i++) { g.globalAlpha = i % 4 ? .28 : .8; g.fillRect(360 + i * 15.2 - (i % 4 ? .7 : 1.1), 0, i % 4 ? 1.4 : 2.2, 1018); }
   });
 
-  // Paper cannot pass through paper. `items` are ordered from the table up; each one is lifted just enough to clear
-  // everything below it. The clearance fades out beside a sheet instead of stopping at its edge, so lifts stay smooth.
-  // An item is a pose { x, y, z, rx, ry, rz, s, k, ka, c } with a `size`; only z changes.
-  const GAP = .013, SLOPE = 1.6, SX = 9, SY = 12;
-  const surface = o => {
-    let lifted = 0;
-    const m = model(o.x, o.y, o.z, o.rx || 0, o.ry || 0, o.rz || 0, o.s), k = o.k || 0, c = o.c > .01 ? o.c : 0, dx = Math.cos(o.ka || 0), dy = Math.sin(o.ka || 0), hw = o.size[0] / 2, hh = o.size[1] / 2;
-    const det = m[0] * m[5] - m[4] * m[1], s0 = -hw + .1 * o.size[0], flat = Math.abs(k) < .001;
-    const at = (px, py) => { // a point of the sheet, in the world
-      let a = px, b = py, h = 0;
-      if (!flat) { const s = px * dx + py * dy, q = Math.sin(k * s) / k - s; a += dx * q; b += dy * q; h = (1 - Math.cos(k * s)) / k; }
-      if (c > 0) { const t = Math.max(px - s0, 0); a = Math.min(px, s0) + Math.sin(c * t) / c; b = py; h = (1 - Math.cos(c * t)) / c; }
-      return [m[0] * a + m[4] * b + m[8] * h + m[12], m[1] * a + m[5] * b + m[9] * h + m[13], m[2] * a + m[6] * b + m[10] * h + m[14]];
-    };
-    const height = (x, y, side) => { // of the sheet at x, y; beside the sheet it falls away (side -1) or climbs (side 1)
-      let h = 0, a = 0, b = 0;
-      for (let i = flat && !c ? 2 : 0; i < 3; i++) { // only a curved sheet needs a closer look
-        const u = x - m[12] - m[8] * h, v = y - m[13] - m[9] * h; a = (u * m[5] - v * m[4]) / det; b = (v * m[0] - u * m[1]) / det;
-        if (c > 0) { const t = clamp(c * (a - s0), 0, 1); h = (1 - Math.sqrt(1 - t * t)) / c; }
-        else if (!flat) { const t = clamp(k * (a * dx + b * dy), -1, 1); h = (1 - Math.sqrt(1 - t * t)) / k; }
-      }
-      let px = a, py = b;
-      if (c > 0) { const t = c * (a - s0); if (t > 0) px = s0 + (t < 1 ? Math.asin(t) / c : Math.PI / 2 / c + (t - 1) / c); }
-      else if (!flat) { const w = a * dx + b * dy, t = k * w, s = Math.asin(clamp(t, -1, 1)) / k + (Math.abs(t) > 1 ? (t - Math.sign(t)) / k : 0); px += dx * (s - w); py += dy * (s - w); }
-      const qx = clamp(px, -hw, hw), qy = clamp(py, -hh, hh);
-      return at(qx, qy)[2] + lifted + side * SLOPE * Math.hypot(px - qx, py - qy) * o.s;
-    };
-    const pts = []; for (let i = 0; i < SX; i++) for (let j = 0; j < SY; j++) pts.push(at((i / (SX - 1) * 2 - 1) * hw, (j / (SY - 1) * 2 - 1) * hh));
-    return { pts, k, tilt: Math.abs(o.rx || 0) + Math.abs(o.ry || 0), height, raise: d => { lifted += d; pts.forEach(p => { p[2] += d; }); }, x: o.x, y: o.y, rad: Math.hypot(hw, hh) * o.s + Math.abs(c) * .2, top: Math.max(...pts.map(p => p[2])), low: Math.min(...pts.map(p => p[2])) };
-  };
-  const stack = (items, spare = 0) => { // `spare`: how much more room than needed
-    const done = [];
-    for (const o of items) {
-      const me = surface(o); let lift = Math.max(0, .004 + spare - me.low);
-      for (const un of done) {
-        const gap = GAP + spare + Math.min(.02, (me.k + un.k) * .03 + Math.abs(me.tilt - un.tilt) * .05); // curved sheets are only sampled, so give them more air
-        const reach = un.top + gap - me.low; if (reach <= lift || Math.hypot(un.x - me.x, un.y - me.y) > un.rad + me.rad + (reach - lift) / SLOPE) continue;
-        for (const p of me.pts) if (un.top + gap - p[2] > lift) lift = Math.max(lift, un.height(p[0], p[1], -1) + gap - p[2]);
-        for (const p of un.pts) if (p[2] + gap - me.low > lift) lift = Math.max(lift, p[2] + gap - me.height(p[0], p[1], 1));
-      }
-      if (lift > 0) { o.z += lift; me.raise(lift); me.top += lift; }
-      done.push(me);
-    }
+  // Frames are only asked for while something moves: `step` says whether it wants another one, and calling the loop starts it again.
+  const loop = step => { let on = 0; const run = now => { on = 0; if (step(now)) go(); }, go = () => { on ||= requestAnimationFrame(run); }; return go; };
+  // A scene further down gets its canvas ready when the first one is done and the page is quiet, or at the latest when it comes near.
+  let settled = () => {}; const quiet = new Promise(ok => { settled = ok; }), able = !!window.WebGL2RenderingContext && document.documentElement.classList.contains("gl");
+  const later = (root, make) => {
+    let done = false; const go = () => { if (done) return; done = true; eye.disconnect(); if (!make()) root.classList.remove("is-live"); };
+    const eye = new IntersectionObserver(e => { if (e.some(q => q.isIntersecting)) go(); }, { rootMargin: "1600px" }); eye.observe(root);
+    quiet.then(() => (window.requestIdleCallback || setTimeout)(go));
   };
 
   const create = canvas => {
@@ -188,25 +147,33 @@
       }
       return r;
     }`;
-  const program = (vs, fs) => {
-    const p = gl.createProgram();
-    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
-      const sh = gl.createShader(t); gl.shaderSource(sh, "#version 300 es\nprecision highp float;" + s); gl.compileShader(sh);
-      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
-      gl.attachShader(p, sh);
-    }
+  // Programs are built by the browser beside the page; `ready` says when all of them can be used.
+  const beside = gl.getExtension("KHR_parallel_shader_compile"), programs = [];
+  const program = (vs, fs, solid) => {
+    const p = gl.createProgram(), parts = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => {
+      const sh = gl.createShader(t); gl.shaderSource(sh, "#version 300 es\nprecision highp float;\n" + (solid ? "#define SOLID\n" : "") + s); gl.compileShader(sh); gl.attachShader(p, sh); return sh;
+    });
     gl.bindAttribLocation(p, 0, "aQ"); gl.bindAttribLocation(p, 1, "aP"); gl.bindAttribLocation(p, 2, "aN"); gl.linkProgram(p);
-    const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
-    return { p, u };
+    const made = { p, parts, u: {}, was: {} }; programs.push(made); return made;
+  };
+  const finish = ({ p, parts, u }) => {
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(parts.map(q => gl.getShaderInfoLog(q)).join() + gl.getProgramInfoLog(p));
+    for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
   };
   const RECT = `float rect(vec2 q,vec2 size,float r){ vec2 d=abs((q-.5)*size)-size*.5+r; return length(max(d,0.))+min(max(d.x,d.y),0.)-r; }`;
-  const depthProg = program(`in vec2 aQ; out vec2 vQ; ${DEFORM} void main(){ vQ=aQ; gl_Position=uVP*uM*vec4(bent(aQ),1.); }`,
-    `in vec2 vQ; uniform vec2 uSize; uniform float uR; ${RECT} void main(){ if(uR>0.&&rect(vQ,uSize,uR)>0.) discard; }`);
-  const mainProg = program(`in vec2 aQ; out vec2 vQ; out vec3 vN,vW; ${DEFORM}
+  const DEPTH = [`in vec2 aQ; out vec2 vQ; ${DEFORM} void main(){ vQ=aQ; gl_Position=uVP*uM*vec4(bent(aQ),1.); }`,
+    `in vec2 vQ; uniform vec2 uSize; uniform float uR; ${RECT}
+    void main(){
+    #ifndef SOLID
+      if(uR>0.&&rect(vQ,uSize,uR)>0.) discard;
+    #endif
+    }`];
+  // SOLID: a sheet without round corners that hides everything behind it. It never discards, so hidden parts of it cost nothing.
+  const MAIN = [`in vec2 aQ; out vec2 vQ; out vec3 vN,vW; ${DEFORM}
     void main(){ vQ=aQ; vec3 a=bent(aQ); vec4 w=uM*vec4(a,1.); vW=w.xyz;
       vec3 dx=bent(aQ+vec2(.01,0.))-a, dy=bent(aQ+vec2(0.,.01))-a; vN=mat3(uM)*(uMesh>.5?aN:cross(dx,dy)); gl_Position=uVP*w; }`,
     `in vec2 vQ; in vec3 vN,vW; out vec4 o;
-    uniform sampler2D uA,uB,uShadow; uniform mat4 uLVP; uniform vec3 uL,uEye,uColor; uniform vec2 uSize,uFit; uniform float uMix,uKind,uR,uGloss,uAlpha,uGlow,uBack,uGrain,uWorn; ${RECT}
+    uniform sampler2D uA,uB,uShadow; uniform mat4 uLVP; uniform vec3 uL,uEye,uColor; uniform vec2 uSize,uFit; uniform float uMix,uKind,uR,uGloss,uAlpha,uGlow,uBack,uGrain,uWorn,uHollow; ${RECT}
     float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
     float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f*=f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y); }
     const float FOLDS[7]=float[7](.1309,.41888,.70686,.80285,.89884,1.18682,1.4748); // the creases of the dart, as angles at its nose
@@ -222,13 +189,18 @@
     }
     void main(){
       vec3 n=normalize(vN); if(!gl_FrontFacing) n=-n; float al=uAlpha;
-      if(uR>0.){ float d=rect(vQ,uSize,uR), w=fwidth(d); al*=1.-smoothstep(-w,0.,d); if(al<.01) discard; }
+    #ifndef SOLID
+      if(uR>0.){ float d=rect(vQ,uSize,uR), w=fwidth(d); if(uHollow>0.&&d<-uHollow) discard; al*=1.-smoothstep(-w,0.,d); if(al<.01) discard; }
+    #endif
       vec3 c=uColor;
       if(uKind>.5){ vec2 q=(vQ-.5)*uFit+vec2(.5); if(uKind>1.5) q.y=1.-(1.-vQ.y)*uFit.y;
         vec3 t;
+    #ifndef SOLID
         if(uKind>1.5&&uMix>0.){ float x=q.x-1.+uMix; // screens push each other aside, as in the app
           vec3 l=textureGrad(uA,vec2(q.x+uMix*.3,q.y),dFdx(q),dFdy(q)).rgb*(1.-.35*uMix), r=textureGrad(uB,vec2(x,q.y),dFdx(q),dFdy(q)).rgb; t=mix(l*(1.-.25*exp(min(x,0.)*30.)),r,smoothstep(-.002,.002,x)); }
-        else t=mix(texture(uA,q).rgb,texture(uB,q).rgb,uMix);
+        else
+    #endif
+        t=mix(texture(uA,q).rgb,texture(uB,q).rgb,uMix);
         c=gl_FrontFacing?t:uBack>.5?texture(uB,vec2(1.-q.x,q.y)).rgb:mix(vec3(.975,.95,.91),texture(uA,q,3.).rgb,.05); }
       if(uWorn>0.){ // where the sheet is creased, the print cracks and the paper shows
         vec2 p=vec2(abs(vQ.x-.5)*uSize.x,(1.-vQ.y)*uSize.y); float a=atan(p.x,p.y), l=length(p), d=9.; for(int i=0;i<7;i++) d=min(d,abs(sin(a-FOLDS[i]))*l);
@@ -241,7 +213,12 @@
       if(gl_FrontFacing) c+=uGloss*vec3(1.,.96,.9)*pow(max(dot(n,h),0.),46.)*.13;
       c*=mix(mix(vec3(.70,.655,.615),vec3(.86),uKind>1.5?1.:uGlow),vec3(1.),v);
       o=vec4(c*al,al);
-    }`);
+    }`];
+  const depthAll = program(...DEPTH), depthSolid = program(...DEPTH, true), mainAll = program(...MAIN), mainSolid = program(...MAIN, true);
+  const ready = new Promise((ok, no) => {
+    const look = () => { if (beside && !gl.isContextLost() && !programs.every(q => gl.getProgramParameter(q.p, beside.COMPLETION_STATUS_KHR))) return setTimeout(look, 24); try { programs.forEach(finish); ok(); } catch (e) { no(e); } };
+    setTimeout(look);
+  });
 
   const GX = 22, GY = 28, grid = [], idx = [];
   for (let y = 0; y <= GY; y++) for (let x = 0; x <= GX; x++) grid.push(x / GX, y / GY);
@@ -253,10 +230,19 @@
   gl.bindVertexArray(folded); gl.bindBuffer(gl.ARRAY_BUFFER, corners);
   [[0, 2, 0], [1, 3, 8], [2, 3, 20]].forEach(([i, n, at]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 32, at); });
   // One object: a bent sheet from the shared grid, or a folded one from its own triangles (8 numbers a corner: place on the sheet, position, normal).
-  const shape = (o, u) => {
-    gl.uniform1f(u.uMesh, o.mesh ? 1 : 0); gl.bindVertexArray(o.mesh ? folded : flat);
-    if (o.mesh) { gl.bindBuffer(gl.ARRAY_BUFFER, corners); gl.bufferData(gl.ARRAY_BUFFER, o.mesh, gl.STREAM_DRAW); gl.drawArrays(gl.TRIANGLES, 0, o.mesh.length / 8); }
-    else gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+  // The triangles of a frame are handed over once, for the shadows and for the picture. Values that have not changed are not sent again.
+  let room = 0, laid = null;
+  const deliver = list => {
+    let n = 0; for (const o of list) if (o.mesh) { o.first = n / 8; n += o.mesh.length; } if (!n) return;
+    gl.bindBuffer(gl.ARRAY_BUFFER, corners); if (n > room) room = Math.ceil(n * 1.25); gl.bufferData(gl.ARRAY_BUFFER, room * 4, gl.STREAM_DRAW);
+    for (const o of list) if (o.mesh) gl.bufferSubData(gl.ARRAY_BUFFER, o.first * 32, o.mesh);
+  };
+  const one = ({ u, was }, name, v) => { if (was[name] !== v) { was[name] = v; gl.uniform1f(u[name], v); } };
+  const some = ({ u, was }, name, v) => { const w = was[name]; if (w && w.every((q, i) => q === v[i])) return; was[name] = Array.from(v); gl["uniform" + v.length + "fv"](u[name], v); };
+  const shape = (o, p) => {
+    gl.uniformMatrix4fv(p.u.uM, false, o.m); some(p, "uSize", o.size); some(p, "uBend", o.bend); one(p, "uMesh", o.mesh ? 1 : 0);
+    const vao = o.mesh ? folded : flat; if (laid !== vao) gl.bindVertexArray(laid = vao);
+    if (o.mesh) gl.drawArrays(gl.TRIANGLES, o.first, o.mesh.length / 8); else gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
   };
 
   const SM = innerWidth < 700 ? 1024 : 2048, shadowTex = gl.createTexture(), shadowFb = gl.createFramebuffer();
@@ -287,29 +273,36 @@
     const view = mul(model(0, 0, -DIST, -(cam.tilt + my * .05), 0, 0, 1), mul(model(0, 0, 0, 0, 0, cam.turn + mx * .06, 1), model(-(cam.x || 0), -(cam.y || 0), 0, 0, 0, 0, 1)));
     return { vp: mul(proj, view), eye: [0, 1, 2].map(j => view[j * 4 + 2] * DIST + [cam.x || 0, cam.y || 0, 0][j]) };
   };
+  const held = [];
+  const hold = (unit, t) => { if (held[unit] !== t) { held[unit] = t; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); } };
+  const TABLE = { m: model(0, 0, 0, 0, 0, 0, 1), size: [40, 40], bend: [0, 0, 0, 0], a: white, kind: 0, gloss: 0, alpha: 1, r: 0 }, FIT = [1, 1], PLAIN = [1, 1, 1];
   const render = (list, { vp, eye }, sun, ground = BG) => {
+    laid = null; held.length = 0; deliver(list);
+    // What hides everything behind it goes first, the nearest at the front, so nothing is painted that will be covered.
+    // Round corners and fading things have soft edges: they follow in their own order, once all that shines through is there.
+    const solid = [], soft = [], away = o => vp[3] * o.m[12] + vp[7] * o.m[13] + vp[11] * o.m[14];
+    for (const o of list) (o.r || o.alpha < 1 || (o.kind > 1 && o.mix) ? soft : solid).push(o); solid.sort((a, b) => away(a) - away(b));
+
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT); gl.useProgram(depthProg.p);
-    gl.uniformMatrix4fv(depthProg.u.uVP, false, sun.vp);
-    for (const o of list) if (o.alpha > .6) { gl.uniformMatrix4fv(depthProg.u.uM, false, o.m); gl.uniform2fv(depthProg.u.uSize, o.size); gl.uniform4fv(depthProg.u.uBend, o.bend); gl.uniform1f(depthProg.u.uR, o.r); shape(o, depthProg.u); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb); gl.viewport(0, 0, SM, SM); gl.clear(gl.DEPTH_BUFFER_BIT);
+    for (const [p, some] of [[depthSolid, solid], [depthAll, soft]]) {
+      gl.useProgram(p.p); gl.uniformMatrix4fv(p.u.uVP, false, sun.vp);
+      for (const o of some) if (o.alpha > .6) { if (o.r) one(p, "uR", o.r); else if (p === depthAll) one(p, "uR", 0); shape(o, p); }
+    }
 
-    const u = mainProg.u;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(...ground, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(mainProg.p);
-    gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniformMatrix4fv(u.uLVP, false, sun.vp); gl.uniform3fv(u.uL, sun.dir); gl.uniform3fv(u.uEye, eye);
-    gl.uniform1i(u.uA, 0); gl.uniform1i(u.uB, 1); gl.uniform1i(u.uShadow, 2); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, shadowTex);
-    const put = o => {
-      gl.uniformMatrix4fv(u.uM, false, o.m); gl.uniform2fv(u.uSize, o.size); gl.uniform4fv(u.uBend, o.bend); gl.uniform2fv(u.uFit, o.fit || [1, 1]);
-      gl.uniform1f(u.uMix, o.mix || 0); gl.uniform1f(u.uKind, o.kind); gl.uniform1f(u.uR, o.r); gl.uniform1f(u.uGloss, o.gloss); gl.uniform1f(u.uGlow, o.glow || 0); gl.uniform1f(u.uBack, o.back ? 1 : 0); gl.uniform1f(u.uGrain, o.r || o.kind > 1 || o.size[0] > 9 ? 0 : 1); gl.uniform1f(u.uWorn, o.worn || 0); gl.uniform1f(u.uAlpha, o.alpha); gl.uniform3fv(u.uColor, o.color || [1, 1, 1]);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, o.a); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, o.back || o.b || o.a);
-      shape(o, u);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); gl.clearColor(...ground, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); hold(2, shadowTex);
+    const put = (o, p) => {
+      some(p, "uFit", o.fit || FIT); some(p, "uColor", o.color || PLAIN); one(p, "uMix", o.mix || 0); one(p, "uKind", o.kind); one(p, "uGloss", o.gloss); one(p, "uGlow", o.glow || 0); one(p, "uBack", o.back ? 1 : 0);
+      one(p, "uGrain", o.r || o.kind > 1 || o.size[0] > 9 ? 0 : 1); one(p, "uWorn", o.worn || 0); one(p, "uAlpha", o.alpha);
+      if (p === mainAll) { one(p, "uR", o.r); one(p, "uHollow", o.hollow || 0); }
+      hold(0, o.a); hold(1, o.back || o.b || o.a); shape(o, p);
     };
-    put({ m: model(0, 0, 0, 0, 0, 0, 1), size: [40, 40], bend: [0, 0, 0, 0], a: white, kind: 0, color: ground, gloss: 0, alpha: 1, r: 0 });
-    list.forEach(put);
-
+    const start = p => { const { u } = p; gl.useProgram(p.p); gl.uniformMatrix4fv(u.uVP, false, vp); gl.uniformMatrix4fv(u.uLVP, false, sun.vp); gl.uniform3fv(u.uL, sun.dir); gl.uniform3fv(u.uEye, eye); gl.uniform1i(u.uA, 0); gl.uniform1i(u.uB, 1); gl.uniform1i(u.uShadow, 2); };
+    start(mainSolid); for (const o of solid) put(o, mainSolid); put({ ...TABLE, color: ground }, mainSolid);
+    if (soft.length) { gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); start(mainAll); for (const o of soft) put(o, mainAll); }
   };
   const resize = dpr => { const r = canvas.getBoundingClientRect(); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } return r.width / r.height; };
-  return { texture, white, camera, render, resize };
+  return { texture, white, camera, render, resize, ready };
   };
-  window.PaperGL = { create, BG, LEAN, stack, book, cut, lining, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, soft, out, glide, VIEW };
+  window.PaperGL = { create, BG, LEAN, stack, book, cut, lining, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, soft, out, glide, loop, later, settled, able, VIEW };
 })();

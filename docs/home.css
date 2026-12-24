@@ -256,10 +256,19 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 .ledger h2 { font-size: clamp(2.4rem, 4.9vw, 5.6rem); }
 .ledger header { display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; }
 /* a watermark in the paper, the rings of the tree it came from: hardly there, until a light passes behind the sheet */
-.ledger-grid { position: relative; isolation: isolate; background: radial-gradient(circle var(--lamp) at var(--lx, 50%) var(--ly, 50%), rgba(255, 253, 248, calc(var(--lit, 0) * .62)), transparent) var(--accent-wash); --lamp: clamp(260px, 30vw, 560px); --wide: clamp(1500px, 138vw, 3200px); --ring: calc(42% - .08 * var(--wide)) calc(94% + .44 * var(--wide)); }
+.ledger-grid { position: relative; isolation: isolate; --lamp: clamp(260px, 30vw, 560px); --wide: clamp(1500px, 138vw, 3200px); --ring: calc(42% - .08 * var(--wide)) calc(94% + .44 * var(--wide)); }
 @media (max-width: 1080px) { .ledger-grid { --ring: calc(78% + .28 * var(--wide)) calc(15% - .35 * var(--wide)); --wide: max(1500px, 170vw); } }
-.ledger-grid::before, .ledger-grid::after { --mark: url("assets/watermark.svg") var(--ring) / var(--wide) auto no-repeat; content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: #fffaf3; -webkit-mask: var(--mark); mask: var(--mark); opacity: .13; }
-.ledger-grid::after { -webkit-mask: var(--mark), radial-gradient(circle var(--lamp) at var(--lx, 50%) var(--ly, 50%), #000 20%, transparent); -webkit-mask-composite: source-in; mask: var(--mark), radial-gradient(circle var(--lamp) at var(--lx, 50%) var(--ly, 50%), #000 20%, transparent); mask-composite: intersect; opacity: calc(var(--lit, 0) * .8); }
+.ledger-grid::before, .rings { --mark: url("assets/watermark.svg") var(--ring) / var(--wide) auto no-repeat; content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: #fffaf3; -webkit-mask: var(--mark); mask: var(--mark); }
+.ledger-grid::before { opacity: .13; }
+/* The light is two still pictures that only slide: its glow, and a round window onto the brighter rings, which slide back by as much and so stay put. */
+.light { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; container-type: size; }
+.light--glow { z-index: -2; }
+.light > i { position: absolute; inset: 0; opacity: 0; }
+.light > i > i { position: absolute; left: calc(-1 * var(--lamp)); top: calc(-1 * var(--lamp)); width: calc(2 * var(--lamp)); height: calc(2 * var(--lamp)); }
+.light--glow > i > i { background: radial-gradient(circle var(--lamp) at 50% 50%, rgba(255, 253, 248, .62), transparent); }
+.light--rings > i > i { overflow: hidden; -webkit-mask: radial-gradient(circle var(--lamp) at 50% 50%, #000 20%, transparent); mask: radial-gradient(circle var(--lamp) at 50% 50%, #000 20%, transparent); }
+.light .rings { inset: auto; left: var(--lamp); top: var(--lamp); width: 100cqw; height: 100cqh; }
+.is-lit .light > i, .is-lit .rings { will-change: transform, opacity; }
 .ledger dl > div { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 28px; padding: 17px 0; }
 .ledger dl > div::before, .ledger dl > div:last-child::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--ink); transform-origin: left; transition: scale .9s var(--ease) calc(var(--n) * .09s); }
 @media (min-resolution: 1.5dppx) { .ledger dl > div::before, .ledger dl > div:last-child::after { height: 1.5px; } }

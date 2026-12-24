@@ -17,7 +17,7 @@ im.save(sys.argv[2], **({"quality": 88} if sys.argv[2].endswith("jpg") else {"qu
 
 async function shoot(lang, name, w, h, scale, css, still, route = "") {
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: scale });
-  await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => (/seen/.test(String(f)) ? 0 : raf(f)); });
+  await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => (/seen|step\(now\)/.test(String(f)) ? 0 : raf(f)); });
   await page.goto("http://localhost:8123/" + (lang === "zh" ? "" : lang + "/") + route);
   await page.addStyleTag({ content: "html{scroll-behavior:auto!important}" + css });
   await page.waitForFunction(() => (window.__desk || window.__flight)?.ready(), null, { polling: 100 });
