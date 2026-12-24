@@ -8,7 +8,7 @@ const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--ena
 const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: .2 });
 page.on("pageerror", e => console.log("error", e.message));
 await page.route("**/paper-gl.js*", async r => { const s = await r.fetch(); await r.fulfill({ response: s, body: await s.text() + ";{const c=PaperGL.create;PaperGL.create=x=>{const d=c(x);if(d)d.render=()=>{};return d}}" }); }); // geometry only
-await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => (/seen/.test(String(f)) ? 0 : raf(f)); });
+await page.addInitScript(() => { const raf = requestAnimationFrame.bind(window); window.requestAnimationFrame = f => (/seen|step\(now\)/.test(String(f)) ? 0 : raf(f)); });
 await page.goto(`http://localhost:8123/${path}`);
 await page.waitForFunction(() => window.__desk?.ready(), null, { polling: 100, timeout: 60000 });
 const rows = await page.evaluate(() => {

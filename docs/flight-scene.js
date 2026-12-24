@@ -8,7 +8,7 @@
   const canvas = root.querySelector("canvas"), legs = [...root.querySelectorAll("[data-leg]")], calm = matchMedia("(prefers-reduced-motion: reduce)");
   const desk = PaperGL.create(canvas);
   if (!desk) { document.documentElement.classList.remove("gl"); return; }
-  const { LEAN, light, load, phone, laptop, keyboard, plane, mul, model, clamp, lerp, ease, out } = PaperGL, { texture, white } = desk, keys = texture(keyboard());
+  const { LEAN, light, load, loop, phone, laptop, keyboard, plane, mul, model, clamp, lerp, ease, out } = PaperGL, { texture, white } = desk, keys = texture(keyboard());
   const SUN = light([-.5, .1, 1.15]), A4 = [1, 1.414], span = (v, a, b) => clamp((v - a) / (b - a)), soft = v => v * v * (3 - 2 * v);
   const GROUND = [[243, 195, 170], [247, 241, 231], [231, 236, 223]].map(c => c.map(v => v / 255)); // blush, paper, sage
 
@@ -108,32 +108,33 @@
     asp = desk.resize(dpr);
     const view = innerHeight, side = canvas.clientHeight < view * .8 ? canvas.clientHeight : 0; // on a phone the scene is a window at the top
     marks = legs.map((l, i) => { const r = l.getBoundingClientRect(); return i ? r.top + scrollY + Math.min(r.height, view - side) / 2 - side - (view - side) / 2 : 0; });
-    scrolled(); dirty = true;
+    scrolled(); wake();
   };
   const scrolled = () => {
     const y = scrollY, i = y < marks[1] ? 0 : 1; want = clamp(i + (y - marks[i]) / Math.max(1, marks[i + 1] - marks[i]), 0, 2);
     const r = root.getBoundingClientRect(); seen = r.bottom > 0;
   };
   function tick(now) {
-    requestAnimationFrame(tick);
-    if (!seen || document.hidden) { last = 0; return; }
+    if (!seen || document.hidden) { last = 0; return false; }
     const gap = last ? now - last : 16, dt = Math.min(.05, gap / 1000); last = now;
     if (gap > 30 && gap < 200) { if (slow < 2 && ++bad > 30) { slow++; bad = 0; measure(); } } else bad = Math.max(0, bad - 1);
     const f = 1 - Math.exp(-dt * 9), g = 1 - Math.exp(-dt * 4), moving = Math.abs(want - cur) > .0004 || Math.abs(tx - mx) + Math.abs(ty - my) > .002 || sent.length || (cur < .3 && !calm.matches);
     cur = calm.matches || Math.abs(want - cur) < .0004 ? want : cur + (want - cur) * f; mx += (tx - mx) * g; my += (ty - my) * g;
     if (moving || dirty) { dirty = false; draw(now); }
+    if (!moving) last = 0; return moving;
   }
-  addEventListener("scroll", scrolled, { passive: true }); addEventListener("resize", measure);
+  const go = loop(tick), wake = () => { dirty = true; if (root.classList.contains("is-ready")) go(); };
+  addEventListener("scroll", () => { scrolled(); if (seen) wake(); }, { passive: true }); document.addEventListener("visibilitychange", wake); addEventListener("resize", measure);
   new ResizeObserver(measure).observe(canvas); new ResizeObserver(measure).observe(root);
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !calm.matches) root.addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; });
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches && !calm.matches) root.addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = 1 - e.clientY / innerHeight * 2; wake(); });
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); document.documentElement.classList.remove("gl"); });
-  addEventListener("paperfold:download", e => { if (!calm.matches) sent.push({ pc: e.detail === "windows", at: performance.now() / 1000 }); });
+  addEventListener("paperfold:download", e => { if (!calm.matches) sent.push({ pc: e.detail === "windows", at: performance.now() / 1000 }); wake(); });
 
   measure(); cur = want;
   const { sheets, screens } = root.dataset;
-  Promise.all([["cover", sheets], ["map", sheets]].map(([k, d]) => load(`${d}/${k}.webp`).then(im => { tex[k] = texture(im); }))).then(() => {
-    born = performance.now(); root.classList.add("is-ready"); dirty = true; requestAnimationFrame(tick);
-    return Promise.all([["phone", "home-light"], ["pc", "pc-window"]].map(([k, f]) => load(`${screens}/${f}.webp`).then(im => { tex[k] = texture(im); dirty = true; })));
+  Promise.all([desk.ready, ...[["cover", sheets], ["map", sheets]].map(([k, d]) => load(`${d}/${k}.webp`).then(im => { tex[k] = texture(im); }))]).then(() => {
+    born = performance.now(); root.classList.add("is-ready"); wake();
+    return Promise.all([["phone", "home-light"], ["pc", "pc-window"]].map(([k, f]) => load(`${screens}/${f}.webp`).then(im => { tex[k] = texture(im); wake(); })));
   }).then(() => { tex.all = true; }).catch(() => document.documentElement.classList.remove("gl"));
   window.__flight = { still(at, sec = 9, since = 99, launch) { cur = want = at; born = (sec - since) * 1000; sent = launch ? [{ pc: launch.pc, at: sec - launch.t }] : []; return draw(sec * 1000); }, ready: () => !!tex.all, marks: () => marks };
 })();

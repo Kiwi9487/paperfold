@@ -157,13 +157,16 @@
 
   guard(() => { // a light behind the privacy sheet brings out its watermark: it passes with the scroll, and follows the mouse where there is one
     const sheet = $(".ledger-grid"); if (!sheet || calm.matches) return;
+    sheet.insertAdjacentHTML("beforeend", '<span class="light light--glow" aria-hidden="true"><i><i></i></i></span><span class="light light--rings" aria-hidden="true"><i><i><i class="rings"></i></i></i></span>');
+    const [glow, view] = $$(".light > i", sheet), rings = $(".rings", sheet);
     const x = { at: 0, speed: 0 }, y = { at: 50, speed: 0 }, lit = { at: 0, speed: 0 }; let to = [0, 50, 0], run = 0, last = 0, held = false;
     const step = now => {
       const dt = Math.min(.05, (now - last) / 1000 || .016), on = [x, y, lit].map((s, i) => PaperGL.glide(s, to[i], dt)); last = now;
-      sheet.style.setProperty("--lx", x.at.toFixed(2) + "%"); sheet.style.setProperty("--ly", y.at.toFixed(2) + "%"); sheet.style.setProperty("--lit", lit.at.toFixed(3)); run = on.some(Boolean) ? requestAnimationFrame(step) : 0;
+      glow.style.transform = view.style.transform = `translate(${x.at.toFixed(2)}%, ${y.at.toFixed(2)}%)`; rings.style.transform = `translate(${(-x.at).toFixed(2)}%, ${(-y.at).toFixed(2)}%)`;
+      glow.style.opacity = clamp(lit.at, 0, 1).toFixed(3); view.style.opacity = (clamp(lit.at, 0, 1) * .8).toFixed(3); run = on.some(Boolean) ? requestAnimationFrame(step) : 0;
     };
     const aim = (...p) => { to = p; if (!run) { last = performance.now(); run = requestAnimationFrame(step); } };
-    const pass = () => { if (held) return; const r = sheet.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); if (p > 0 && p < 1) aim(p * 130 - 8, 96 - p * 62, clamp(Math.sin(Math.PI * p) * 1.5 - .35, 0, 1)); };
+    const pass = () => { if (held) return; const r = sheet.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1); sheet.classList.toggle("is-lit", p > 0 && p < 1); if (p > 0 && p < 1) aim(p * 130 - 8, 96 - p * 62, clamp(Math.sin(Math.PI * p) * 1.5 - .35, 0, 1)); };
     addEventListener("scroll", pass, { passive: true }); pass();
     if (matchMedia("(hover: hover)").matches) {
       sheet.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = sheet.getBoundingClientRect(); held = true; aim((e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100, 1); });
