@@ -7,6 +7,22 @@
 .gl .deliver-stage img { display: none; }
 .gl .deliver-stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; }
 .gl .is-ready .deliver-stage canvas { opacity: 1; }
+/* Coming in: the last picture of the home page stands until the scene has drawn its first, and the words follow the dart. */
+.handed .deliver-stage { background: var(--relay) 0 0 / 100% 100%; }
+/* the very first picture may come before the page has found its place: the wall and the plane are there already */
+.arrives { background: #f3c3aa; } .arrives body { background: none; }
+.handed body::before { content: ""; position: fixed; z-index: -1; inset: 0 0 auto; height: 100vh; height: 100svh; background: var(--relay) 0 0 / 100% 100%; }
+.handed .deliver-stage canvas { transition: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .arrives .leg--hero { animation: later .01s 3.2s both; }
+  .arrives .bar { animation: later .6s .5s both; }
+  .arrives .pack > * { animation: later .4s 6s both; } /* the words wait for the dart to have moved on, but not for ever */
+  .arrives.comes .pack > * { animation: lands .8s cubic-bezier(.2, .75, .25, 1) both; animation-delay: calc(1.05s + var(--n, 0) * .07s); }
+  .arrives.comes .pack--pc > * { animation-delay: calc(1.15s + var(--n, 0) * .07s); }
+  .arrives .pack > :nth-child(2) { --n: 1; } .arrives .pack > :nth-child(3) { --n: 2; } .arrives .pack > :nth-child(4) { --n: 3; } .arrives .pack > :nth-child(n + 5) { --n: 5; }
+}
+@keyframes later { from { opacity: 0; } }
+@keyframes lands { from { opacity: 0; transform: translateY(34px) rotate(1.2deg); } }
 .gl .deliver-words { position: relative; margin-top: -100vh; margin-top: -100svh; pointer-events: none; }
 .gl .leg > * { pointer-events: auto; }
 .leg { display: flex; flex-direction: column; justify-content: center; width: min(41%, 640px); min-height: 100vh; min-height: 100svh; margin-left: var(--side); padding-block: 110px 70px; }
@@ -30,7 +46,7 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 .pack-get:hover { background: var(--ink); }
 .pack-get:hover svg { translate: 0 5px; }
 .pack-get.is-started svg { translate: 0; }
-.pack-facts { display: grid; grid-template-columns: auto auto auto auto; justify-content: space-between; gap: 14px 22px; padding: clamp(16px, 2.2vh, 22px) clamp(22px, 2vw, 34px) clamp(18px, 2.4vh, 24px); border-radius: 0 0 16px 16px; background: linear-gradient(rgba(120, 58, 28, .1), transparent 22px), var(--surface); box-shadow: 0 1px 2px rgba(90, 58, 30, .14), 0 26px 40px -24px rgba(90, 58, 30, .42); }
+.pack-facts { display: grid; grid-template-columns: auto auto auto auto; justify-content: space-between; gap: 14px 16px; padding: clamp(16px, 2.2vh, 22px) clamp(22px, 2vw, 34px) clamp(18px, 2.4vh, 24px); border-radius: 0 0 16px 16px; background: linear-gradient(rgba(120, 58, 28, .1), transparent 22px), var(--surface); box-shadow: 0 1px 2px rgba(90, 58, 30, .14), 0 26px 40px -24px rgba(90, 58, 30, .42); }
 .pack-facts dt { font-size: .88rem; line-height: 1.4; color: var(--muted); }
 .pack-facts dd { font: 600 1.12rem/1.4 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
 .pack-facts + .pack-foot { margin-top: clamp(20px, 3vh, 30px); }
@@ -116,7 +132,9 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 
 :lang(en) .leg--hero h1, :lang(es) .leg--hero h1 { font-size: clamp(2.6rem, min(5.1vw, 10vh), 5.9rem); }
 
+@media (min-width: 1001px) and (max-width: 1280px) { .pack-facts { grid-template-columns: auto auto; justify-content: start; gap: 10px clamp(40px, 6vw, 80px); } }
 @media (max-height: 479px) {
+  .pack-facts { grid-template-columns: auto auto; gap: 8px 22px; }
   .leg { padding-block: 84px 40px; }
   .leg--hero { width: 37%; }
   .leg--hero p { margin: 14px 0 18px; font-size: .94rem; line-height: 1.6; }
@@ -125,6 +143,7 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 /* Narrow or upright: the scene is a window at the top and the words slide away underneath it. */
 @media (max-width: 1000px) and (min-height: 480px), (max-aspect-ratio: 1) {
   .gl .deliver-stage { height: 43vh; height: 43svh; z-index: 2; background: var(--ground); }
+  .handed .deliver-stage { background: var(--ground) var(--relay) 0 0 / 100% 100%; } .handed body::before { height: 43vh; height: 43svh; }
   .gl .deliver-stage::after { content: ""; position: absolute; inset: 100% 0 auto; height: 28px; background: linear-gradient(var(--ground), transparent); }
   .gl .deliver-words { margin-top: 0; }
   .leg, .leg--hero { width: auto; min-height: 57vh; min-height: 57svh; margin-inline: var(--side); padding-block: 22px 40px; justify-content: flex-start; }
@@ -136,7 +155,7 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
 @media (max-width: 760px) {
   .pick h1, :lang(en) .leg--hero h1, :lang(es) .leg--hero h1 { font-size: clamp(2.6rem, min(5.1vw, 10vh), 5.9rem); }
   .guide-head, .guide-more { grid-template-columns: minmax(0, 1fr); }
-  .pack-facts { grid-template-columns: 1fr 11.2rem; }
+  .pack-facts { grid-template-columns: 1fr 12.1rem; }
   .leg--hero p { margin: 14px 0 20px; }
   .seal { width: 76px; height: 76px; }
   .seal svg { width: 34px; }
@@ -160,3 +179,4 @@ html:not(.gl) .leg { min-height: 0; padding-block: 60px; margin-top: 0; }
   .pack-facts dd { font-size: 1rem; }
   .pack-get { gap: 12px; font-size: 1.06rem; }
 }
+@media (max-width: 800px) and (max-height: 479px) { .pack-facts { grid-template-columns: 1fr; gap: 6px; } .pack-facts > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 12px; } }

@@ -32,26 +32,57 @@
     out.push(rest); return out;
   };
 
-  // fold: 0 is a flat sheet, 1 a dart that flies along +y with its keel towards -z.
-  const plane = ([w, h], fold) => {
+  // A flap that is being turned over is not a board either: whoever folds it pulls at its tip, so the tip leads and the flap arches.
+  // The arch keeps every length along the paper. It is gone when the flap lies down, at either end of the turn.
+  const curled = (angle, turn, reach, most) => {
+    const c = Math.cos(angle), s = Math.sin(angle), arch = most * Math.sin(turn), k = arch / reach, t0 = turn - arch / 2, spin = (d, z, t) => [d * Math.cos(t) - z * Math.sin(t), d * Math.sin(t) + z * Math.cos(t)];
+    const put = (u, d, z) => [s * u + c * d, -c * u + s * d, z];
+    return (p, n) => {
+      const u = p[0] * s - p[1] * c, d = p[0] * c + p[1] * s, on = clamp(d / reach) * reach, t = t0 + k * on, [dz, zz] = spin(d - on, p[2], t);
+      const far = k > 1e-4 ? (Math.sin(t) - Math.sin(t0)) / k : on * Math.cos(t0), high = k > 1e-4 ? (Math.cos(t0) - Math.cos(t)) / k : on * Math.sin(t0), m = spin(n[0] * c + n[1] * s, n[2], t);
+      return [put(u, far + dz, high + zz), put(n[0] * s - n[1] * c, m[0], m[1])];
+    };
+  };
+  const stiff = f => (p, n) => [f(p), f(n)];
+  const slices = (polys, value, step, count) => { // cut along evenly spaced lines
+    for (let i = 1; i < count; i++) polys = polys.flatMap(poly => {
+      const lo = [], hi = [], at = i * step; poly.forEach((p, k) => { const q = poly[(k + 1) % poly.length], a = value(p) - at, b = value(q) - at; if (a <= 0) lo.push(p); if (a >= 0) hi.push(p); if (a * b < -1e-12) { const m = p.map((v, j) => v + (q[j] - v) * a / (a - b)); lo.push(m); hi.push(m); } });
+      return [lo, hi].filter(p => p.length > 2);
+    });
+    return polys;
+  };
+  const beyond = angle => ([x, d]) => x * Math.cos(angle) - d * Math.sin(angle), FIRST = .52, NEXT = .46; // how far a flap reaches from its crease
+
+  // fold: 0 is a flat sheet, 1 a dart that flies along +y with its keel towards -z. flex: how much the wings give, in degrees.
+  const plane = ([w, h], fold, flex = 0) => {
     const part = (a, b) => ease(clamp((fold - a) / (b - a)));
-    const first = about(CORNER, 179.3 * RAD * part(0, .36)), q = part(.3, .64), second = about(SECOND, 178.8 * RAD * q), back = about(2 * CORNER - SECOND, -178.8 * RAD * q);
-    const k = part(.6, 1), keel = about(0, 70 * RAD * k), wing = about(KEEL, -62 * RAD * k), out = [];
+    const t1 = 179.3 * RAD * part(0, .36), q = part(.3, .64), t2 = 178.8 * RAD * q, k = part(.6, 1);
+    const first = curled(CORNER, t1, FIRST, .95), second = curled(SECOND, t2, NEXT, .7), over = stiff(about(SECOND, t2)), back = stiff(about(2 * CORNER - SECOND, -t2));
+    const keel = stiff(about(0, 70 * RAD * k)), wing = stiff(about(KEEL, (flex - 62) * RAD * k)), out = [], round1 = Math.sin(t1) > .002, round2 = Math.sin(t2) > .002;
     for (const [a, b, layer, inner] of facets) {
-      const flat = wedge(w / 2, h, a, b), up = flat.map(([x, d]) => {
-        let p = [x, -d, 0]; if (layer === 3) p = back(p); if (layer > 1) p = first(p); if (layer) p = second(p);
-        if (!inner) p = wing(p); return keel(p);
-      });
-      const [A, B, C] = [up[0], up[1], up[up.length - 1]], e = [0, 1, 2].map(i => B[i] - A[i]), f = [0, 1, 2].map(i => C[i] - A[i]);
-      const n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1;
-      // a corner: place on the sheet, position
-      const whole = up.map((p, i) => [flat[i][0] / w, 1 - flat[i][1] / h, p[0], p[1] + h / 2, p[2]]);
-      for (const piece of k > .001 && !inner ? strips(whole) : [whole]) {
-        const c = piece.map(p => { const a = Math.max(0, p[2]), slope = inner ? 0 : k * (bow(a + .01) - bow(a - .01)) / .02, m = [n[0] / l - n[2] / l * slope, n[1] / l, n[2] / l], r = Math.hypot(...m); return [p[0], p[1], p[2], p[3], p[4] + (inner ? 0 : k * bow(a)), m[0] / r, m[1] / r, m[2] / r]; });
-        for (const side of [1, -1]) for (let i = 1; i < c.length - 1; i++) for (const p of side > 0 ? [c[0], c[i], c[i + 1]] : [c[0], c[i + 1], c[i]]) out.push(.5 + side * p[0], p[1], side * p[2], p[3], p[4], side * p[5], p[6], p[7]);
+      let flats = [wedge(w / 2, h, a, b)];
+      if (layer > 1 && round1) flats = slices(flats, beyond(CORNER), FIRST / 9, 9);
+      if (layer && layer < 3 && round2) flats = slices(flats, layer === 1 ? beyond(SECOND) : p => -beyond(2 * CORNER - SECOND)(p), NEXT / 8, 8);
+      for (const flat of flats) {
+        const up = flat.map(([x, d]) => {
+          let v = [[x, -d, 0], [0, 0, 1]]; if (layer === 3) v = back(...v); if (layer > 1) v = first(...v); if (layer) v = (layer === 3 ? over : second)(...v);
+          if (!inner) v = wing(...v); return keel(...v);
+        });
+        // a corner: place on the sheet, position, normal
+        const whole = up.map(([p, n], i) => [flat[i][0] / w, 1 - flat[i][1] / h, p[0], p[1] + h / 2, p[2], ...n]);
+        for (const piece of k > .001 && !inner ? strips(whole) : [whole]) {
+          const c = piece.map(p => { const a = Math.max(0, p[2]), slope = inner ? 0 : k * (bow(a + .01) - bow(a - .01)) / .02, m = [p[5] - p[7] * slope, p[6], p[7]], r = Math.hypot(...m) || 1; return [p[0], p[1], p[2], p[3], p[4] + (inner ? 0 : k * bow(a)), m[0] / r, m[1] / r, m[2] / r]; });
+          for (const side of [1, -1]) for (let i = 1; i < c.length - 1; i++) for (const p of side > 0 ? [c[0], c[i], c[i + 1]] : [c[0], c[i + 1], c[i]]) out.push(.5 + side * p[0], p[1], side * p[2], p[3], p[4], side * p[5], p[6], p[7]);
+        }
       }
     }
     return new Float32Array(out);
   };
   PaperGL.plane = plane;
+
+  // From one page to the next. The home page ends on this picture and the download page begins on it: the dart in the middle of the
+  // stage, the table empty. On a narrow screen the stage of the download page is only a window at the top (as in download.css).
+  const NARROW = matchMedia("(max-width: 1000px) and (min-height: 480px), (max-aspect-ratio: 1)");
+  PaperGL.relay = { key: "paperfold:relay", sun: [-.5, .1, 1.15], part: () => NARROW.matches ? .43 : 1, // `asp` is the shape of that stage
+    at: asp => ({ cam: { tilt: .5, zoom: clamp(asp / 1.5, .88, 1), turn: 0, ox: 0, oy: 0, x: 0, y: 0 }, dart: { x: -.05, y: 0, z: 1.15, rx: .06, ry: -.12, rz: -1.12, s: 1.2 } }) };
 })();
