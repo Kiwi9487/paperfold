@@ -10,7 +10,7 @@
   const calm = matchMedia("(prefers-reduced-motion: reduce)"), roomy = matchMedia("(min-width: 1001px) and (min-height: 560px) and (min-aspect-ratio: 1/1)"); // the same line as in home.css
   const desk = window.PaperGL && PaperGL.create(canvas);
   if (!desk) { document.documentElement.classList.remove("gl"); return; }
-  const { LAID, LOCKED, OPENED } = PaperParcel, { light, load, loop, phone, book, stack, model, clamp, lerp, soft, glide, VIEW } = PaperGL, { curve, along } = PaperStack, { texture, white } = desk;
+  const { LOCKED } = PaperLock, { light, load, loop, phone, book, stack, model, clamp, lerp, soft, glide, VIEW } = PaperGL, { curve, along } = PaperStack, { texture, white } = desk;
   const SUN = light([-.42, .62, 1.15]);
 
   /* ---------- sheets ---------- */
@@ -82,24 +82,24 @@
         pose: each(i => P(.68, -.45, .05 + pile(i) * .118, quarter(i), { s: 1.12, k: .06 })) },
       { at: 4.75, cam: cam(.92, .98, -.34), phone: ph(-1.12, -.06, .1, 1.0, .06), screen: 3, press: 1,
         pose: each(i => P(.68, -.02, .02 + pile(i) * .013, quarter(i), { s: 1.18 })) },
-      // the pile comes to lie on the open wrapping, is wrapped and locked, and unlocked again (parcel.js)
-      ...[[LAID, .5, 1.0, .14, -1.3, -.1], [LOCKED, .42, 1.08, .06, -1.18, -.05], [OPENED, .5, 1.0, .02, -1.28, -.03]].map(([at, tilt, zoom, turn, x, rz]) => ({ at, cam: cam(tilt, zoom, turn), phone: ph(x, 0, -.05, 1.05, .08), screen: 4, block: 1, hop: at === LAID ? .2 : 0,
-        pose: each(i => P(.62, 0, .022 + pile(i) * .0148, rz + quarter(i), { s: 1.3 })) })),
-      { at: 8.45, cam: cam(.34, .96, 0), phone: ph(-1.3, 0, .05, 1.1, .06), screen: 5,
+      // the rings of the cover turn (paper-lock.js), and are whole again before the pages leave
+      { at: LOCKED, cam: cam(.46, 1.08, .1), phone: ph(-1.18, 0, -.05, 1.05, .08), screen: 4, held: .34,
+        pose: each(i => P(.62, 0, .022 + pile(i) * .0148, -.06 + quarter(i), { s: 1.36 })) },
+      { at: 7.1, cam: cam(.34, .96, 0), phone: ph(-1.3, 0, .05, 1.1, .06), screen: 5,
         pose: each(i => { // spread like a hand of cards
           const n = pile(i), t = (5.5 - n) * .138, q = quarter(i), R = 1.5 + (i === SEA ? .34 : 0);
           return P(.58 - Math.sin(t) * R, -1.45 + Math.cos(t) * R, .03 + n * .022, t + q, { s: (i === RECEIPT ? 1 : .84), k: .1, ka: t });
         }) },
       // the table turns to green cloth. The hand closes to one pile, the pile is bound, and the book opens
-      { at: 9.25, cam: { ...cam(.36, 1.04, .07), ox: 0, oy: tall ? .12 : 0 }, phone: ph(-.2, -4.4, .3, 1.1, .06), screen: 5, ground: CLOTH, bind: [0, 0, 1.3], pose: [] },
-      { at: 10.2, cam: cam(.3, 1.0, 0), phone: ph(-.2, -4.4, .3, 1.1, .06), screen: 5, ground: CLOTH, bind: [0, 0, 1.3], pose: [] },
+      { at: 7.9, cam: { ...cam(.36, 1.04, .07), ox: 0, oy: tall ? .12 : 0 }, phone: ph(-.2, -4.4, .3, 1.1, .06), screen: 5, ground: CLOTH, bind: [0, 0, 1.3], pose: [] },
+      { at: 8.85, cam: cam(.3, 1.0, 0), phone: ph(-.2, -4.4, .3, 1.1, .06), screen: 5, ground: CLOTH, bind: [0, 0, 1.3], pose: [] },
     ];
     // On a phone the same scenes are packed closer together, seen from a little further away.
     if (tall) list.slice(2).forEach(b => {
       b.cam.zoom *= .86 * clamp(asp / .48, 1, 1.5); b.cam.oy = .25; b.phone.x = b.phone.x * .8; b.phone.s *= .86;
       b.pose = b.pose.map(p => ({ ...p, x: .04 + p.x * .75, y: p.y * .84, s: p.s * .78 }));
-      if (b.bind) { b.bind = [.02, 0, 1.06]; if (b.at > 10) { b.cam.oy = .5; b.cam.zoom *= .94; } } // more words below the open book
-      if (b.at === 8.45) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
+      if (b.bind) { b.bind = [.02, 0, 1.06]; if (b.at > 8.5) { b.cam.oy = .5; b.cam.zoom *= .94; } } // more words below the open book
+      if (b.at === 7.2) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
     });
     // On a computer every scene gets a composition of its own that fills the window; the words change sides with it.
     if (roomy.matches) {
@@ -123,23 +123,23 @@
       const thin = { cam: view(.92, 1.16, -.34, .35), phone: ph(-.82, -.02, .1, .86, .06) };
       set(4, { ...thin, pose: each(i => P(.74, -.62, .05 + pile(i) * .128, quarter(i), { s: 1.2, k: .06 })) });
       set(4.75, { ...thin, pose: each(i => P(.74, -.05, .02 + pile(i) * .013, quarter(i), { s: 1.26 })) });
-      for (const [at, tilt, zoom, turn, x, rz] of [[LAID, .56, .96, -.16, -1.98, -.02], [LOCKED, .42, 1.1, -.1, -1.7, .06], [OPENED, .5, .98, -.04, -1.9, .03]]) set(at, { cam: view(tilt, zoom, turn, -.2), phone: ph(x, -.04, .06, 1.12, .08), pose: each(i => P(.14, 0, .022 + pile(i) * .0148, rz + quarter(i), { s: 1.5 })) });
+      set(LOCKED, { cam: view(.42, 1.1, -.1, -.2), phone: ph(-1.72, -.04, .06, 1.12, .08), pose: each(i => P(.14, 0, .022 + pile(i) * .0148, .06 + quarter(i), { s: 1.6 })) });
       // everything made so far, held like a hand of cards along the bottom edge
-      set(8.45, { cam: view(.26, 1, 0, 0), phone: ph(0, -1.52, 0, 1.36, .06), pose: each(i => {
+      set(7.1, { cam: view(.26, 1, 0, 0), phone: ph(0, -1.52, 0, 1.36, .06), pose: each(i => {
         const t = (5.5 - pile(i)) * .142, R = 3.5 + (i === SEA ? .2 : 0);
         return P(-Math.sin(t) * R, -4.1 + Math.cos(t) * R, .03 + pile(i) * .022, t + quarter(i), { s: i === RECEIPT ? 1.12 : .98, k: .1, ka: t });
       }) });
-      set(9.25, { cam: view(.4, 1.12, .1, 0, 0), bind: [0, 0, 1.52] });
-      set(10.2, { cam: view(.34, 1.06, .05, .37, .02), bind: [0, 0, 1.52] });
+      set(7.9, { cam: view(.4, 1.12, .1, 0, 0), bind: [0, 0, 1.52] });
+      set(8.85, { cam: view(.34, 1.06, .05, .37, .02), bind: [0, 0, 1.52] });
     }
     // Held upright, a screen is filled from edge to edge above the words; the hand of cards comes up from below them.
     if (tall) {
       const wide = clamp(asp / .46, .92, 1.6), all = canvas.clientHeight || 1, view = (tilt, zoom, turn, oy = 0) => ({ tilt, zoom: zoom * .5 * wide, turn, ox: 0, oy }), set = (at, o) => {
         // the words take the room they need, the scene is centred in what is left
-        const read = at === LAID || at === OPENED ? LOCKED : at, words = beats.find(el => read >= +el.dataset.beat && read <= +(el.dataset.until || el.dataset.beat)), free = words && words.offsetTop / all;
+        const words = beats.find(el => at >= +el.dataset.beat && at <= +(el.dataset.until || el.dataset.beat)), free = words && words.offsetTop / all;
         // (the shut book lies alone, between two texts)
         if (words && words.dataset.place === "middle") o.cam.oy -= 2 * Math.max(0, free + words.offsetHeight / all - .44);
-        else if (words) { o.cam.oy = 1 - free; o.cam.zoom = Math.min(o.cam.zoom * clamp(free / (at > 9 ? .55 : .69), .55, at > 9 ? 1 : 1.08), free); }
+        else if (words) { o.cam.oy = 1 - free; o.cam.zoom = Math.min(o.cam.zoom * clamp(free / (at > 7.5 ? .55 : .69), .55, at > 7.5 ? 1 : 1.08), free); }
         Object.assign(list.find(b => b.at === at), o);
       };
       set(1, { cam: view(.16, 1.14, 0) });
@@ -157,13 +157,13 @@
       const thin = () => ({ cam: view(.92, 1.04, -.34), phone: ph(-1.0, .5, .1, .88, .06) });
       set(4, { ...thin(), pose: each(i => P(.42, -.85, .05 + pile(i) * .135, quarter(i), { s: 1.36, k: .06 })) });
       set(4.75, { ...thin(), pose: each(i => P(.42, -.1, .02 + pile(i) * .013, quarter(i), { s: 1.44 })) });
-      for (const [at, tilt, zoom, turn, x, rz] of [[LAID, .5, .94, -.16, -1.62, -.03], [LOCKED, .36, 1.14, -.08, -1.24, .05], [OPENED, .44, .98, -.03, -1.74, .03]]) set(at, { cam: view(tilt, zoom, turn), phone: ph(x, .5, .06, 1.1, .08), pose: each(i => P(at === LAID ? .42 : .3, -.05, .022 + pile(i) * .0148, rz + quarter(i), { s: 1.46 })) });
-      set(8.45, { cam: view(.24, 1, 0, 0), phone: ph(0, -2.25, 0, 1.5, .06), pose: each(i => {
+      set(LOCKED, { cam: view(.36, 1.06, -.08), phone: ph(-1.24, .5, .06, 1.1, .08), pose: each(i => P(.36, -.05, .022 + pile(i) * .0148, .06 + quarter(i), { s: 1.52 })) });
+      set(7.1, { cam: view(.24, 1, 0, 0), phone: ph(0, -2.25, 0, 1.5, .06), pose: each(i => {
         const t = (5.5 - pile(i)) * .115, R = 3.1 + (i === SEA ? .2 : 0);
         return P(-Math.sin(t) * R, -3.75 + Math.cos(t) * R, .03 + pile(i) * .022, t + quarter(i), { s: i === RECEIPT ? 1.1 : .98, k: .1, ka: t });
       }) });
-      set(9.25, { cam: view(.36, 1.22, .08, 0), bind: [0, 0, 1.44] });
-      set(10.2, { cam: view(.26, 1, .03), bind: [0, 0, 1.44] });
+      set(7.9, { cam: view(.36, 1.22, .08, 0), bind: [0, 0, 1.44] });
+      set(8.85, { cam: view(.26, 1, .03), bind: [0, 0, 1.44] });
     }
     // Shut, the book lies with its middle where the pile lay; open, with its spine there. It is exactly as thick as the pile.
     list.filter(b => b.bind).forEach((b, n) => {
@@ -173,8 +173,7 @@
     return list;
   }
 
-  const NAMES = { zh: ["纸页之间", "已加密 PDF"], en: ["Between Pages", "Locked PDF"], es: ["Entre páginas", "PDF protegido"] }; // what the label on the parcel says, as the app names the file
-  const parcel = PaperParcel.create(desk, NAMES[document.documentElement.lang.slice(0, 2)] || NAMES.en);
+  const lock = PaperLock.create(desk);
   const tex = {}, edge = texture(PaperGL.cut()), lining = texture(PaperGL.lining()); // the cut side of the pages, the back of the cover
 
   /* ---------- frame ---------- */
@@ -221,11 +220,10 @@
       if (bk.alpha >= 1) list.splice(0, n); // now the sheets are pages
     }
     if (g.y > -VIEW) {
-      const a = tex[screens[A.screen]], b = tex[screens[B.screen]]; list.push(...phone(g, a, b, A.screen === B.screen ? 0 : soft(clamp((T - .2) / .6)), white));
+      const a = tex[screens[A.screen]], b = tex[screens[B.screen]]; list.push(...phone(g, a, b, A.screen === B.screen ? 0 : soft(B.held ? clamp((T - .06) / .5) : clamp((T - .2) / .6)), white));
     }
-    if (n && A.at > 4 && B.at < 9) { // wrapped and locked; the wrapping waits where the pile will lie, and stays where it lay
-      const to = still ? (T < 1 ? A : B) : B, o = pose[COVER], at = A.block ? (B.block ? o : A.pose[COVER]) : to.block ? to.pose[COVER] : null;
-      if (at) list.push(...parcel.draw(still ? to.at : cur, at, at === o ? o.z : at.z, g));
+    if (n && (A.held || B.held)) { // the lock is part of the cover
+      const o = A.held ? A.pose[COVER] : pose[COVER]; if (!still || (A.held ? T < 1 : T > 0)) list.push(...lock.draw(still ? LOCKED : cur, o, sheets[COVER].tex || white, g));
     }
     const dusk = soft(clamp((T - .3) / .65)), from = A.ground || PaperGL.BG, to = B.ground || PaperGL.BG;
     desk.render(list, eyeAt, SUN, from.map((c, k) => lerp(c, to[k], dusk)));
@@ -264,6 +262,6 @@
     born = performance.now(); root.classList.add("is-ready"); wake();
     for (const side of ["left", "right"]) load(`${dir}/${side}.webp`).then(im => { tex[side] = texture(im); wake(); });
     return Promise.all(screens.map(s => load(`${shots}/${s}.webp`).then(im => { tex[s] = texture(im); wake(); })));
-  }).then(() => { idle(() => parcel.prepare(idle)); PaperGL.settled(); }, () => document.documentElement.classList.remove("gl"));
+  }).then(() => { PaperGL.settled(); }, () => document.documentElement.classList.remove("gl"));
   window.__desk = { get eye() { return eye; }, still(at, sec = 9, since = 99) { want = cur = pace.at = at; pace.speed = 0; born = (sec - since) * 1000; return draw(sec * 1000); }, ready: () => root.classList.contains("is-ready") && Object.keys(tex).length === screens.length + 2 };
 })();

@@ -36,7 +36,7 @@ def build(lang: str) -> None:
     page = (top + "<body>" + body).replace('<html lang="zh-CN">', f'<html lang="{code}">', 1)
     page = page.replace('<div class="slate-page" lang="zh-CN">', f'<div class="slate-page" lang="{code}">')
     page = page.replace("assets/sheets/zh", f"assets/sheets/{lang}").replace("assets/screens/zh", f"assets/screens/{lang}")
-    page = re.sub(r'((?:href|src|data-sheets|data-screens)=")(assets/|site\.webmanifest|home\.|paper-|parcel|pc-scene|takeoff-)', r"\1../\2", page)
+    page = re.sub(r'((?:href|src|data-sheets|data-screens)=")(assets/|site\.webmanifest|home\.|paper-|pc-scene|takeoff-)', r"\1../\2", page)
     links = {"zh-Hans": ("../", "zh-CN", "中文"), "en-GB": ("../en/", "en-GB", "English"), "es": ("../es/", "es", "Español")}
     here = {"en": "en-GB", "es": "es"}[lang]
     row = "".join(f'<a href="{"./" if k == here else u}" hreflang="{k}" lang="{l}"{" aria-current=\"true\"" if k == here else ""}>{n}</a>' for k, (u, l, n) in links.items())
