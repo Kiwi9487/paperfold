@@ -87,15 +87,15 @@
       let i = 0; while (i < K.length - 2 && cur >= K[i + 1].at) i++;
       const A = K[i], B = K[i + 1], raw = clamp((cur - A.at) / (B.at - A.at)), snap = raw < .5 ? 0 : 1, t = still ? snap : raw;
       const T = soft(t), live = still || now === undefined ? 0 : (A.live || 0) * (1 - T), pose = [], bound = A.bind;
-      // the paper band comes on after the pile has settled, and leaves before it moves; the pile lies still before it is bound
-      const own = B.band ? clamp(t / .76) : A.band ? clamp((t - .24) / .76) : B.bind ? clamp(t / .78) : t;
+      // the pile lies still before it is bound
+      const own = B.bind ? clamp(t / .78) : t;
       for (let j = 0; !bound && j < n; j++) {
         const a = A.pose[j], b = B.pose[j], d = (j * 5 % n) / n * .22, q = still ? T : B.block ? T : B.press || B.bind ? soft(clamp(own * 1.24 - nth[j] / n * .24)) : soft(clamp(own * 1.2 - d));
         const o = { size: sizes[j], x: lerp(a.x, b.x, q), y: lerp(a.y, b.y, q), z: lerp(a.z, b.z, q), rz: lerp(a.rz, b.rz, q), rx: lerp(a.rx, b.rx, q), ry: lerp(a.ry, b.ry, q), s: lerp(a.s, b.s, q), k: lerp(a.k, b.k, q), ka: lerp(a.ka, b.ka, q), c: lerp(a.c, b.c, q), a: lerp(a.a, b.a, q) };
         const mid = B.block || B.press ? 0 : Math.sin(Math.PI * q) ** 2, far = Math.hypot(a.x - b.x, a.y - b.y);
         const flight = mid * Math.min(1, far * .7);
         // in the air they bend and lean the same way, like a flock
-        o.z += mid * .1; o.k += flight * .4; o.ka = lerp(o.ka, .7, flight); o.ry += flight * .08; o.rx += flight * .06;
+        o.z += mid * .1 + (B.hop || 0) * Math.sin(Math.PI * t) ** 2; o.k += flight * .4; o.ka = lerp(o.ka, .7, flight); o.ry += flight * .08; o.rx += flight * .06;
         if (b.a < 1) o.a = 1 - soft(clamp((q - .55) / .45)); else if (a.a < 1) o.a = soft(clamp(q / .35));
         if (live > 0) {
           const w = now / 1000, p = j * 1.7;
@@ -109,7 +109,7 @@
       const g = { size: [1, 2.105], ...along(A, B, "phone", t) }; g.z += Math.sin(Math.PI * T) ** 2 * .12;
       // The pile gets its boards, then the book opens in the middle and two leaves turn over.
       let bk = null;
-      if (B.bind) { bk = {}; const o = bound ? soft(clamp(t / .7)) : 0; for (const k in B.book) bk[k] = bound ? lerp(A.book[k], B.book[k], T) : B.book[k]; bk.open = o; bk.alpha = bound || still ? 1 : soft(clamp((t - .8) / .08)); bk.rim = bound || still ? 1 : soft(clamp((t - .86) / .14)); bk.turns = bound ? [.2, .36].map(s => still ? T : clamp((t - s) / .64)) : [0, 0]; }
+      if (B.bind) { bk = {}; const o = bound ? soft(clamp(t / .7)) : 0; for (const k in B.book) bk[k] = bound ? lerp(A.book[k], B.book[k], T) : B.book[k]; bk.open = o; bk.alpha = bound ? 1 : still ? T : soft(clamp((t - .8) / .08)); bk.rim = bound || still ? 1 : soft(clamp((t - .86) / .14)); bk.turns = bound ? [.2, .36].map(s => still ? T : clamp((t - s) / .64)) : [0, 0]; }
       const order = bound ? [] : (cur < 2 ? hero : pile).map(j => pose[j]); order.push(g);
       return { A, B, t, T, pose, g, bk, air: B.press || B.bind ? 1 - soft(clamp((own - .7) / .3)) : B.block ? 0 : A.block ? soft(clamp(own / .22)) : 1, busy: bound ? 0 : Math.min(1, 6 * own * (1 - own)), order };
     };

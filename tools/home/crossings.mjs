@@ -62,7 +62,7 @@ await Promise.all(sizes.map(async ([w, h]) => {
   
   const strip = "l => l.map(o => ({ id: o.id, m: [...o.m], size: o.size, bend: o.bend, r: o.r, alpha: o.alpha, mesh: o.mesh && [...o.mesh] }))";
   const home = [], flight = [];
-  if (!only || only === "desk") for (let i = 0; i <= steps * 8.5; i++) home.push(["desk", i / steps, `__desk.still(${i / steps}, ${9 + i * .37})`]);
+  if (!only || only === "desk") for (let i = 0; i <= steps * 10.2; i++) home.push(["desk", i / steps, `__desk.still(${i / steps}, ${9 + i * .37})`]);
   if (!only || only === "desk") for (let i = 0; i <= steps; i++) home.push(["intro", i / steps * 2.4, `__desk.still(0, ${20 + i / steps * 2.4}, ${i / steps * 2.4})`]);
   if (!only || only === "pc") for (let i = 0; i <= steps * 4; i++) home.push(["pc", i / steps * 3, `__transfer.still(${i / steps * 3})`]);
   if (!only || only === "takeoff") for (let i = 0; i <= steps * 2; i++) home.push(["takeoff", i / steps / 2, `__takeoff.still(${i / steps / 2}, ${9 + i * .37})`]);
