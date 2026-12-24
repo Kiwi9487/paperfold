@@ -98,7 +98,7 @@ html:not(.gl) .desk { background: var(--still) right top / auto min(860px, 50vw)
 .beat--hero p { max-width: 31em; margin: 28px 0 30px; font-size: clamp(1.06rem, 1.35vw, 1.3rem); }
 .beat--hero .fine { margin: 22px 0 0; font-size: .94rem; color: var(--muted); }
 .desk canvas { display: none; }
-.gl .desk { height: 970vh; height: 970svh; }
+.gl .desk { height: 1140vh; height: 1140svh; }
 .gl .desk-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .gl .desk canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 .gl .beat { position: absolute; left: 0; top: 50%; width: 41%; padding-block: 0; padding-right: 0; max-width: none; transform: translateY(-50%); }
@@ -123,7 +123,7 @@ html:not(.gl) .desk { background: var(--still) right top / auto min(860px, 50vw)
   .gl .beat--cloth li { font-size: clamp(1.02rem, 1.2vw, 1.4rem); }
 }
 .desk-anchor { position: absolute; top: 0; }
-.desk-anchor--books { top: 850vh; top: 850svh; }
+.desk-anchor--books { top: 1020vh; top: 1020svh; }
 html:not(.gl) .desk-anchor--books { top: auto; bottom: 60vh; }
 .beat ul { margin-top: 10px; max-width: 27em; }
 .beat li { padding: 10px 0; border-top: 1px solid rgba(247, 241, 231, .25); }
@@ -413,6 +413,14 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
   .beat--hero .fine { margin-top: 14px; }
   .pc-table { margin-top: 0; height: 162vw; max-height: 780px; }
   .pc-ways button { padding: 0 20px; }
+}
+/* a small window that is wider than high: the words stay beside the scene, as they do on a phone on its side */
+@media (max-width: 1000px) and (min-height: 480px) and (min-aspect-ratio: 1001/1000) {
+  :root { --h1: 6.6vw; }
+  .gl .beat, .gl .beat--hero, .gl [data-place=middle] { top: 50%; bottom: auto; width: 34%; padding-right: 0; transform: translateY(-50%); }
+  .gl .beat--hero { width: 60%; } .gl .beat--cloth { width: 41%; }
+  .gl .beat h2, .gl :lang(en) .beat h2, .gl :lang(es) .beat h2 { font-size: 4vw; }
+  .gl .beat p, .gl .beat li { font-size: clamp(.86rem, 1.55vw, 1rem); line-height: 1.5; }
 }
 /* on a phone the longer English and Spanish labels still take one line each */
 @media (min-width: 350px) and (max-width: 440px) {

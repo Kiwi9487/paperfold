@@ -304,5 +304,5 @@
   const resize = dpr => { const r = canvas.getBoundingClientRect(); W = Math.round(r.width * dpr); H = Math.round(r.height * dpr); if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; } return r.width / r.height; };
   return { texture, white, camera, render, resize, ready };
   };
-  window.PaperGL = { create, BG, LEAN, stack, book, cut, lining, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, soft, out, glide, loop, later, settled, able, VIEW };
+  window.PaperGL = { create, net, BG, LEAN, stack, book, cut, lining, light, load, phone, laptop, keyboard, mul, model, clamp, lerp, ease, soft, out, glide, loop, later, settled, able, VIEW };
 })();
