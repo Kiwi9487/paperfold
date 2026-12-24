@@ -135,12 +135,11 @@
         }
         if (t < SPAN + LAG + 200) return run = requestAnimationFrame(draw);
         over.remove(); box.classList.remove("is-pouring", "is-waiting");
-        setTimeout(() => { if (!touched) { size.value = +size.value + (innerWidth < 700 ? 3 : 4); setType(); } }, 900);
       };
       run = requestAnimationFrame(draw);
     };
 
-    box.classList.add("is-paged"); size.value = innerWidth < 700 ? 16 : 18;
+    box.classList.add("is-paged"); size.value = innerWidth < 700 ? 19 : 22; // from here on only the reader moves it
     const settle = () => { if (!page.clientWidth) return; cancelAnimationFrame(run); page.classList.remove("is-setting"); if (box.classList.contains("is-pouring")) { $(".pour", stage)?.remove(); box.classList.remove("is-pouring", "is-waiting"); } keep(lay()); fit(); };
     settle(); new ResizeObserver(settle).observe(page); if (document.fonts) document.fonts.ready.then(settle); $$("img", flow).forEach(i => { if (!i.complete) i.addEventListener("load", settle); });
     const go = () => { touched = true; if (box.classList.contains("is-pouring") || box.classList.contains("is-waiting")) settle(), box.classList.remove("is-waiting"); };
