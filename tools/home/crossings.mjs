@@ -66,11 +66,12 @@ await Promise.all(sizes.map(async ([w, h]) => {
   if (!only || only === "desk") for (let i = 0; i <= steps; i++) home.push(["intro", i / steps * 2.4, `__desk.still(0, ${20 + i / steps * 2.4}, ${i / steps * 2.4})`]);
   if (!only || only === "pc") for (let i = 0; i <= steps * 4; i++) home.push(["pc", i / steps * 3, `__transfer.still(${i / steps * 3})`]);
   if (!only || only === "takeoff") for (let i = 0; i <= steps * 2; i++) home.push(["takeoff", i / steps / 2, `__takeoff.still(${i / steps / 2}, ${9 + i * .37})`]);
-  if (!only || only === "takeoff") for (let i = 0; i <= steps; i++) home.push(["sent off", i / steps * 6, `__takeoff.still(1, 9, ${i / steps * 6})`]);
+  if (!only || only === "takeoff") for (let i = 0; i <= steps; i++) home.push(["thrown", i / steps * 1.7, `__takeoff.still(1, 9, ${i / steps * 1.7})`]);
   if (!only || only === "flight") {
     for (let i = 0; i <= steps * 4; i++) flight.push(["flight", i / steps / 2, `__flight.still(${i / steps / 2}, ${9 + i * .37})`]);
     for (let i = 0; i <= steps; i++) flight.push(["arrival", i / steps * 2.4, `__flight.still(0, ${20 + i / steps * 2.4}, ${i / steps * 2.4})`]);
     for (const pc of [false, true]) for (let i = 0; i <= steps; i++) flight.push([pc ? "sent from PC" : "sent from phone", i / steps * 2.6, `__flight.still(${pc ? 2 : 1}, 9, 99, { pc: ${pc}, t: ${i / steps * 2.6} })`]);
+    for (const leg of [1, 2]) for (let i = 0; i <= steps * 3; i++) flight.push([leg === 1 ? "lands on the phone" : "lands on the PC", i / steps, `__flight.still(${leg}, 9, 99, null, { leg: ${leg}, t: ${i / steps} })`]);
   }
   const found = {};
   for (const [url, ready, frames] of [["", "window.__desk && __desk.ready() && window.__transfer && window.__takeoff", home], ["download/", "window.__flight && __flight.ready()", flight]]) {

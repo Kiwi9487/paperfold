@@ -16,11 +16,20 @@
   <link rel="manifest" href="../../site.webmanifest">
   <link rel="preload" href="../../assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../home.css?v=14">
-  <link rel="stylesheet" href="../../download.css?v=14">
+  <link rel="stylesheet" href="../../home.css?v=15">
+  <link rel="stylesheet" href="../../download.css?v=15">
   <script>
     // The pinned desk needs WebGL2; without it the page reads as plain sections.
-    try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
+    // Whoever comes for one of the two downloads sees the dart bring it; from the home page it is still in the air (takeoff-scene.js).
+    try {
+      if (document.createElement("canvas").getContext("webgl2")) {
+        const html = document.documentElement, way = performance.getEntriesByType("navigation")[0]; html.classList.add("gl");
+        if (/^#(android|windows)$/.test(location.hash) && !matchMedia("(prefers-reduced-motion: reduce)").matches && (!way || way.type === "navigate")) {
+          html.classList.add("arrives"); const last = sessionStorage.getItem("paperfold:relay"); sessionStorage.removeItem("paperfold:relay");
+          if (last && Date.now() - last.slice(0, 13) < 12000) { html.classList.add("handed"); html.style.setProperty("--relay", `url("${last.slice(13)}")`); }
+        }
+      }
+    } catch (e) {}
   </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Paperfold">
@@ -105,11 +114,11 @@
     <nav aria-label="Pie de página"><a href="../#tools">Herramientas</a><a href="../#ebooks">Libros</a><a href="../#pc">Móvil y PC</a><a href="../#privacy">Privacidad</a><a href="../#faq">Preguntas</a><a href="./" aria-current="page">Descargar</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">Informar de un problema</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">Licencia</a></nav>
     <p class="foot-legal"><span>© 2026 Wenzhe Qiu. Todos los derechos reservados. Aún no es de código abierto.</span><a href="#top">Volver arriba</a></p></div>
 </footer>
-<script src="../../paper-stack.js?v=14" defer></script>
-<script src="../../paper-gl.js?v=14" defer></script>
-<script src="../../paper-plane.js?v=14" defer></script>
-<script src="../../flight-scene.js?v=14" defer></script>
-<script src="../../home.js?v=14" defer></script>
-<script src="../../download.js?v=14" defer></script>
+<script src="../../paper-stack.js?v=15" defer></script>
+<script src="../../paper-gl.js?v=15" defer></script>
+<script src="../../paper-plane.js?v=15" defer></script>
+<script src="../../flight-scene.js?v=15" defer></script>
+<script src="../../home.js?v=15" defer></script>
+<script src="../../download.js?v=15" defer></script>
 </body>
 </html>
