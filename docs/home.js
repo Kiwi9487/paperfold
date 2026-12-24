@@ -174,39 +174,35 @@
   });
 
   guard(() => { // day and night
-    const box = $("[data-daynight]"), dusk = $("#dusk"); if (!box) return; let held = false, touched = false;
-    const film = matchMedia("(hover: none), (pointer: coarse), (max-width: 760px)").matches && !calm.matches; // on a phone nobody drags it: the day breaks by itself
+    const box = $("[data-daynight]"), dusk = $("#dusk"); if (!box) return; let held = false, pinned = false;
     // the leaning line has to go a little past both edges
-    const set = v => { v = clamp(v, 0, 100); dusk.value = v; box.style.setProperty("--x", (v * 1.14 - 7).toFixed(2) + "%"); };
-    if (film) {
-      box.classList.add("is-film"); dusk.remove(); set(0);
-      let run = 0, t = 0, last = 0, day = false;
-      const step = now => { // night to day in two seconds, and it stays day until the sheet has left the screen
-        t += last ? Math.min(.05, (now - last) / 1000) : 0; last = now; const p = clamp((t - .35) / 2.1, 0, 1); set((p < .5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2) * 100);
-        run = p < 1 ? requestAnimationFrame(step) : 0;
-      };
-      const look = () => {
-        const r = box.parentNode.getBoundingClientRect();
-        if (r.top > innerHeight * .98 || r.bottom < 0) { if (day) { cancelAnimationFrame(run); run = t = last = 0; day = false; set(r.bottom < 0 ? 100 : 0); } }
-        else if (!day && (r.top < innerHeight * .12 && r.bottom > innerHeight * .9)) { day = true; if (+box.style.getPropertyValue("--x").slice(0, -1) < 100) run = requestAnimationFrame(step); }
-      };
-      addEventListener("scroll", look, { passive: true }); look(); return;
-    }
-    const at = e => { const r = box.getBoundingClientRect(); set(((e.clientX - r.left) / r.width * 100 + 7) / 1.14); };
-    dusk.addEventListener("input", () => { touched = true; set(+dusk.value); });
-    box.addEventListener("pointerdown", e => { if (e.target === dusk) return; cancelAnimationFrame(run); run = 0; held = touched = true; box.setPointerCapture(e.pointerId); at(e); });
-    box.addEventListener("pointermove", e => { if (held) at(e); });
-    for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => { held = false; });
-    // until someone takes the edge, the day breaks with the scroll; it is always light by the time the page moves on
-    const pace = { at: 0, speed: 0 }; let run = 0, before = 0, goal = 0;
-    const follow = now => { const on = PaperGL.glide(pace, goal, Math.min(.05, (now - before) / 1000 || .016)); before = now; set(pace.at * 100); run = on && !held ? requestAnimationFrame(follow) : 0; };
-    const lead = (to, from) => { goal = to; if (run) return; if (from !== undefined) pace.at = from; if (Math.abs(pace.at - goal) > 1e-4) { before = performance.now(); run = requestAnimationFrame(follow); } };
-    const fall = () => {
-      const stage = box.parentNode.getBoundingClientRect(), hold = stage.height - box.offsetHeight, gone = -stage.top;
-      if (calm.matches) { if (!touched) set(50); return; }
-      const p = hold > 20 ? gone / hold : (innerHeight - stage.top) / (innerHeight + stage.height) * 2.95 - .85;
-      if (!touched) lead(clamp((p - .04) / .8, 0, 1)); else if (p > .86 && !held) lead(Math.max(+dusk.value / 100, clamp((p - .86) / .14, 0, 1)), +dusk.value / 100);
+    const set = v => { v = clamp(v, 0, 100); dusk.value = v; box.style.setProperty("--x", (v * 1.14 - 7).toFixed(2) + "%"); box.style.setProperty("--day", (v / 100).toFixed(4)); box.style.setProperty("--hair", pinned && v ? "0px" : "1px"); box.classList.toggle("is-day", v > 99.9); };
+    if (calm.matches) set(50); else set(0); // it comes in as full night, so that it grows out of the green above
+    const FROM = .03, TO = .8, LATE = .12, pace = { at: 0, speed: 0 }, bend = { p: .5, v: .5 }; let run = 0, before = 0, goal = 0, now01 = 0;
+    // The day breaks with the scroll, both ways, on every screen. Whoever drags the edge bends that path: from there the scroll goes on,
+    // and it still ends as full day.
+    const path = p => p < bend.p ? bend.v * p / bend.p : bend.v + (1 - bend.v) * (p - bend.p) / (1 - bend.p);
+    const follow = now => {
+      const on = PaperGL.glide(pace, goal, Math.min(.05, (now - before) / 1000 || .016)); before = now;
+      const near = clamp(pace.at, goal - LATE, goal + LATE); if (near !== pace.at) pace.at = near; // smooth, but never far behind the finger
+      set(pace.at * 100); run = on && !held ? requestAnimationFrame(follow) : 0;
     };
+    const fall = () => {
+      if (calm.matches) return;
+      const stage = box.parentNode.getBoundingClientRect(), hold = stage.height - box.offsetHeight; pinned = hold > 20;
+      const p = pinned ? -stage.top / hold : (innerHeight - stage.top) / (innerHeight + stage.height) * 2.95 - .85;
+      now01 = clamp((p - FROM) / (TO - FROM), 0, 1); if (held) return; goal = path(now01);
+      if (!run && Math.abs(pace.at - goal) > 1e-4) { before = performance.now(); run = requestAnimationFrame(follow); }
+    };
+    if (matchMedia("(hover: none), (pointer: coarse)").matches && !calm.matches) { box.classList.add("is-touch"); dusk.remove(); } // a finger scrolls, there is nothing to drag
+    else {
+      const take = v => { set(v); pace.at = goal = +dusk.value / 100; pace.speed = 0; bend.p = clamp(now01, .001, .999); bend.v = pace.at; };
+      const at = e => { const r = box.getBoundingClientRect(); take(((e.clientX - r.left) / r.width * 100 + 7) / 1.14); };
+      dusk.addEventListener("input", () => take(+dusk.value));
+      box.addEventListener("pointerdown", e => { if (e.target === dusk || e.pointerType === "touch" && !calm.matches) return; cancelAnimationFrame(run); run = 0; held = true; box.setPointerCapture(e.pointerId); at(e); });
+      box.addEventListener("pointermove", e => { if (held) at(e); });
+      for (const n of ["pointerup", "pointercancel"]) box.addEventListener(n, () => { held = false; });
+    }
     addEventListener("scroll", fall, { passive: true }); addEventListener("resize", fall); fall();
   });
 

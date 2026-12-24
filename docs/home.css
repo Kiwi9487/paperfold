@@ -210,17 +210,18 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 .pc-head p { max-width: 27em; padding-bottom: .5em; font-size: clamp(1.05rem, 1.25vw, 1.2rem); }
 
 /* Day and night share one sheet; the edge can be dragged. */
-.daynight { position: relative; height: 190vh; height: 190svh; }
-.dn-pin { --x: 50%; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; background: var(--cloth); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
+.daynight { --bar: 0px; position: relative; height: 200vh; height: 200svh; }
+.dn-pin { --x: 50%; position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 300px; overflow: hidden; background: var(--cloth); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
 .face { position: absolute; inset: 0; background: var(--paper); }
-.face--day { clip-path: inset(1px 0 0); } /* or a hair of light shows along the green */
+.dn-pin.is-day { background: var(--paper); } /* no hair of green along the bottom either */
+.face--day { clip-path: inset(var(--hair, 1px) 0 0); } /* or a hair of light shows along the green */
 .face--night { background: linear-gradient(var(--cloth), #151814 46%); color: #f5ecdc; clip-path: polygon(calc(var(--x) + 5vw) 0, 100% 0, 100% 100%, calc(var(--x) - 5vw) 100%); }
-.dn-title { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: center; padding: 0 var(--side); font: 600 clamp(2.5rem, 6.2vw, 6.6rem)/1 var(--serif); letter-spacing: -.03em; }
-.handset { position: absolute; left: 50%; top: 50%; height: min(80%, 860px); aspect-ratio: 990 / 2030; translate: -50% -50%; padding: clamp(6px, .7vw, 10px); border-radius: clamp(34px, 3.6vw, 52px); background: #20231e; box-shadow: 0 44px 60px -34px rgba(40, 30, 20, .55), inset 0 0 0 1.5px #4a4d45; }
+.dn-title { position: absolute; inset: 0 0 var(--bar); display: flex; justify-content: space-between; align-items: center; padding: 0 var(--side); font: 600 clamp(2.5rem, 6.2vw, 6.6rem)/1 var(--serif); letter-spacing: -.03em; }
+.handset { position: absolute; left: 50%; top: calc(50% - var(--bar) / 2); height: min(80%, 860px); aspect-ratio: 990 / 2030; translate: -50% -50%; padding: clamp(6px, .7vw, 10px); border-radius: clamp(34px, 3.6vw, 52px); background: #20231e; box-shadow: 0 44px 60px -34px rgba(40, 30, 20, .55), inset 0 0 0 1.5px #4a4d45; }
 .handset img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: clamp(28px, 3vw, 43px); pointer-events: none; }
 /* Day is a heading and night a paragraph: both must set exactly alike, or the words jump at the edge. */
 .daynight .face .dn-title { line-height: 1.1; letter-spacing: -.03em; word-spacing: normal; text-wrap: nowrap; hanging-punctuation: none; }
-.dn-note { position: absolute; left: var(--side); bottom: clamp(28px, 6vh, 64px); font-size: 1rem; color: var(--muted); }
+.dn-note { position: absolute; left: var(--side); bottom: calc(clamp(28px, 6vh, 64px) + var(--bar)); font-size: 1rem; color: var(--muted); }
 .face--night .dn-note { color: #c6bdac; }
 .dn-edge { position: absolute; left: var(--x); top: 0; bottom: 0; width: 0; pointer-events: none; }
 .dn-edge i { position: absolute; top: 86%; left: -3.6vw; width: 58px; height: 58px; translate: -50% -50%; border-radius: 50%; background: var(--accent); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .5); }
@@ -228,11 +229,11 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
 #dusk { position: absolute; inset: auto auto 4px 50%; width: 200px; opacity: 0; pointer-events: none; }
 .dn-pin:has(#dusk:focus-visible) .dn-edge i { outline: 3px solid var(--ink); outline-offset: 4px; }
 
-/* on a phone it plays by itself: no handle, nothing to drag, a short stop */
-.daynight:has(.is-film) { height: 124vh; height: 124svh; }
-.is-film { cursor: default; touch-action: auto; }
-.is-film .dn-edge i { display: none; }
-.is-film .face--day::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(94deg, transparent calc(var(--x) - 42vw), rgba(240, 140, 90, .2) calc(var(--x) - 4vw), rgba(240, 140, 90, .32) var(--x)); }
+/* on a phone the scroll alone moves it: no handle, nothing to drag. The sheet also reaches behind the browser's bar, which comes and goes. */
+@supports (height: 1lvh) { .daynight:has(.is-touch) { --bar: calc(100lvh - 100svh); height: calc(200svh + var(--bar)); } .is-touch { height: 100lvh; } }
+.is-touch { cursor: default; touch-action: auto; }
+.is-touch .dn-edge i { display: none; }
+.is-touch .face--day::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: calc((1 - var(--day, 0)) * 3.4); background: linear-gradient(94deg, transparent calc(var(--x) - 42vw), rgba(240, 140, 90, .2) calc(var(--x) - 4vw), rgba(240, 140, 90, .32) var(--x)); }
 
 /* Phone and PC */
 .pc { padding-block: clamp(90px, 12vw, 190px) clamp(80px, 9vw, 140px); overflow: hidden; }
@@ -361,7 +362,7 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
   .gl .beat li { font-size: 1.2rem; padding: 9px 0; }
 }
 @media (max-aspect-ratio: 1) and (max-height: 700px) { .gl .beat--cloth > p { display: none; } }
-@media (prefers-reduced-motion: reduce), (max-height: 559px) { .daynight { height: auto; } .dn-pin { position: relative; } }
+@media (prefers-reduced-motion: reduce) { .daynight { height: auto; } .dn-pin { position: relative; min-height: 560px; } }
 /* a phone on its side */
 @media (max-height: 479px) {
   .gl .beat { top: 54%; }
@@ -391,13 +392,18 @@ html:not(.gl) .beat--cloth { max-width: none; background: var(--cloth); }
   .beat--cloth h2 { margin-bottom: 10px; }
   .gl [data-place=middle] { top: clamp(64px, 9svh, 120px); bottom: auto; }
 }
-@media (max-width: 760px), (max-aspect-ratio: 1) {
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) { /* a phone on its side: the note keeps clear of the handset */
+  .dn-note { bottom: calc(18px + var(--bar)); max-width: calc(50vw - var(--side) - 23svh); font-size: .82rem; line-height: 1.5; }
+  .dn-note br { display: none; }
+  .dn-title { font-size: clamp(1.7rem, 5.4vw, 2.9rem); }
+}
+@media (max-aspect-ratio: 1), (max-width: 760px) and (max-aspect-ratio: 5/4) {
   .dn-title { flex-direction: column; align-items: flex-start; justify-content: space-between; padding-block: 8svh 0; font-size: min(14vw, 10svh); }
-  :lang(en) .dn-title, :lang(es) .dn-title { font-size: 12vw; }
+  :lang(en) .dn-title, :lang(es) .dn-title { font-size: min(12vw, 9.6svh); }
   .dn-title br { display: none; }
   .dn-title span:last-child { align-self: flex-end; margin-bottom: 14svh; }
-  .handset { height: 53%; top: 46.5%; }
-  .dn-note { right: var(--side); bottom: 22px; }
+  .handset { height: calc((100% - var(--bar)) * .53); top: calc((100% - var(--bar)) * .465); }
+  .dn-note { right: var(--side); bottom: calc(22px + var(--bar)); }
   .dn-note br { display: none; }
   .dn-edge i { top: 66%; left: -1.6vw; }
 }
