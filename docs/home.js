@@ -33,11 +33,11 @@
         const parts = [], out = document.createDocumentFragment();
         for (const { segment: p } of words.segment(n.data)) { // brackets hold on to what they enclose, and a single character stays with a short word before it
           const last = parts[parts.length - 1];
-          if (last && (/[「『（《“‘【([]$/.test(last) || /^[，。、；：？！」』）》”’】)\]%…]/.test(p) || p.length < 2 && last.length < 4 && !/[，。、；：？！\s]$/.test(last))) parts[parts.length - 1] += p; else parts.push(p);
+          if (last && (/[「『（《“‘【([]$/.test(last) || /^[，。、；：？！」』）》”’】)\]%…]/.test(p) || (p.length < 2 && last.length < 4 || /^[\u4e00-\u9fff]$/.test(p) && last.length < 5) && !/[，。、；：？！\s]$/.test(last))) parts[parts.length - 1] += p; else parts.push(p);
         }
         const han = /[\u2e80-\u9fff\uff00-\uffef]/;
         parts.forEach((p, i) => { if (i && (han.test(parts[i - 1].slice(-1)) || han.test(p[0]))) out.append(document.createElement("wbr")); out.append(p); });
-        n.replaceWith(out);
+        if (/flex|grid/.test(getComputedStyle(el).display)) { const all = document.createElement("span"); all.append(out); n.replaceWith(all); } else n.replaceWith(out); // Firefox would make every word an item of its own
       });
       el.classList.add("by-word");
     });
@@ -157,7 +157,7 @@
 
   guard(() => { // a light behind the privacy sheet brings out its watermark: it passes with the scroll, and follows the mouse where there is one
     const sheet = $(".ledger-grid"); if (!sheet || calm.matches) return;
-    sheet.insertAdjacentHTML("beforeend", '<span class="light light--glow" aria-hidden="true"><i><i></i></i></span><span class="light light--rings" aria-hidden="true"><i><i><i class="rings"></i></i></i></span>');
+    sheet.insertAdjacentHTML("beforeend", '<span class="light light--glow" aria-hidden="true"><i><i></i></i></span><span class="light light--rings" aria-hidden="true"><i><i><b><i class="rings"></i></b></i></i></span>');
     const [glow, view] = $$(".light > i", sheet), rings = $(".rings", sheet);
     const x = { at: 0, speed: 0 }, y = { at: 50, speed: 0 }, lit = { at: 0, speed: 0 }; let to = [0, 50, 0], run = 0, last = 0, held = false;
     const step = now => {

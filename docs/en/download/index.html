@@ -16,8 +16,8 @@
   <link rel="manifest" href="../../site.webmanifest">
   <link rel="preload" href="../../assets/fonts/paper-serif-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/paper-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../home.css?v=8">
-  <link rel="stylesheet" href="../../download.css?v=8">
+  <link rel="stylesheet" href="../../home.css?v=9">
+  <link rel="stylesheet" href="../../download.css?v=9">
   <script>
     // The pinned desk needs WebGL2; without it the page reads as plain sections.
     try { if (document.createElement("canvas").getContext("webgl2")) document.documentElement.classList.add("gl"); } catch (e) {}
@@ -90,7 +90,7 @@
     </ol>
     <div class="guide-more">
       <div><h3>Still a beta, so back up first</h3><p>Keep a copy of anything important. If something goes wrong, Settings → Export diagnostics makes a report that stays on your phone, and you decide whether to send it to the developer.</p></div>
-      <div><h3>Check the installer</h3><p>After downloading, work out the <span class="nowrap">SHA-256</span> in PowerShell and install only if it matches the one shown above.</p><code>Get-FileHash -Algorithm SHA256 .\Paperfold*</code></div>
+      <div><h3>Check the installer</h3><p>After downloading, work out the <span class="nowrap">SHA-256</span> in PowerShell and install only if it matches the one shown above.</p><code>Get-FileHash -Algorithm SHA256 <span class="whole">.\Paperfold*</span></code></div>
       <div><h3>How updates arrive</h3><p>On the phone, look in Settings → Update Paperfold. Each update has its <span class="nowrap">SHA-256</span>, package name and signature checked first. Paperfold PC checks when it starts, and “Download update” appears in its right-click menu when there is a new version.</p></div>
     </div>
   </div>
@@ -105,11 +105,11 @@
     <nav aria-label="Footer"><a href="../#tools">Tools</a><a href="../#ebooks">E-books</a><a href="../#pc">Phone and PC</a><a href="../#privacy">Privacy</a><a href="../#faq">Questions</a><a href="./" aria-current="page">Download</a><a href="https://github.com/Kiwi9487/paperfold">GitHub</a><a href="https://github.com/Kiwi9487/paperfold/issues">Report a problem</a><a href="https://github.com/Kiwi9487/paperfold/blob/main/LICENSE">Licence</a></nav>
     <p class="foot-legal"><span>© 2026 Wenzhe Qiu. All rights reserved. Not open source yet.</span><a href="#top">Back to top</a></p></div>
 </footer>
-<script src="../../paper-stack.js?v=8" defer></script>
-<script src="../../paper-gl.js?v=8" defer></script>
-<script src="../../paper-plane.js?v=8" defer></script>
-<script src="../../flight-scene.js?v=8" defer></script>
-<script src="../../home.js?v=8" defer></script>
-<script src="../../download.js?v=8" defer></script>
+<script src="../../paper-stack.js?v=9" defer></script>
+<script src="../../paper-gl.js?v=9" defer></script>
+<script src="../../paper-plane.js?v=9" defer></script>
+<script src="../../flight-scene.js?v=9" defer></script>
+<script src="../../home.js?v=9" defer></script>
+<script src="../../download.js?v=9" defer></script>
 </body>
 </html>
