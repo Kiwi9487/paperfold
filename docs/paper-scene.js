@@ -99,7 +99,6 @@
       b.cam.zoom *= .86 * clamp(asp / .48, 1, 1.5); b.cam.oy = .25; b.phone.x = b.phone.x * .8; b.phone.s *= .86;
       b.pose = b.pose.map(p => ({ ...p, x: .04 + p.x * .75, y: p.y * .84, s: p.s * .78 }));
       if (b.bind) { b.bind = [.02, 0, 1.06]; if (b.at > 8.5) { b.cam.oy = .5; b.cam.zoom *= .94; } } // more words below the open book
-      if (b.at === 7.2) b.pose = b.pose.map(p => ({ ...p, x: p.x * .86, s: p.s * .9 }));
     });
     // On a computer every scene gets a composition of its own that fills the window; the words change sides with it.
     if (roomy.matches) {
@@ -185,9 +184,11 @@
     asp = desk.resize(dpr); const next = keys(asp), same = JSON.stringify(next); curve(next, "cam"); curve(next, "phone");
     if (same !== shape) { shape = same; K = next; scrolled(); solve(); } else scrolled(); wake();
   };
+  // The hand of works stays a little longer: around 7.1 the scene takes STAY more screens of scrolling, slowing down and picking up again softly.
+  const STAY = .35, linger = p => p - STAY * soft(clamp((p - 6.95) / .65));
   const scrolled = () => {
     const r = root.getBoundingClientRect(), vh = canvas.clientHeight || innerHeight;
-    want = clamp(-r.top / vh, 0, K.length ? K[K.length - 1].at : 0);
+    want = clamp(linger(-r.top / vh), 0, K.length ? K[K.length - 1].at : 0);
     seen = r.bottom > 0 && r.top < innerHeight;
   };
 
