@@ -109,4 +109,6 @@ The default shared folder is `Documents\Paperfold` and the inbox is `Documents\P
 
 **Early access · try it, then tell us what to fix.**
 
-© 2026 Wenzhe Qiu. All rights reserved. Paperfold is not open source yet; see [LICENSE](LICENSE).
+[![Licence: All rights reserved](.github/badges/license-en.svg)](LICENSE)
+
+© 2026 Wenzhe Qiu. **All rights reserved**; the full notice is in [LICENSE](LICENSE). Third-party components keep their own licences; see [NOTICE.md](NOTICE.md).

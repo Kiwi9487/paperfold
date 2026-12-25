@@ -70,7 +70,7 @@
   "aria-label=\"页脚\"": "aria-label=\"Footer\"",
   ">问题反馈</a>": ">Report a problem</a>",
   ">许可证</a>": ">Licence</a>",
-  "© 2026 Wenzhe Qiu。保留所有权利。尚未开源。": "© 2026 Wenzhe Qiu. All rights reserved. Not open source yet.",
+  "© 2026 Wenzhe Qiu。保留所有权利，<span style=\"white-space:nowrap\">全文见 <a href=\"https://github.com/Kiwi9487/paperfold/blob/main/LICENSE\" rel=\"license\">LICENSE</a>。</span>": "© 2026 Wenzhe Qiu. All rights reserved; full notice in <a href=\"https://github.com/Kiwi9487/paperfold/blob/main/LICENSE\" rel=\"license\">LICENSE</a>.",
   "回到顶部": "Back to top",
   "字可以大一点，也可以小一点。页会跟着变多或变少，句子却一个字都不会丢。读累了就合上，<mark>纸</mark>会记得折痕。": "The letters may be larger or smaller. There will be more <mark>page</mark>s or fewer, but not one word goes missing. When your eyes are tired, close the book. The paper remembers the crease.",
   "上一页": "Previous page",
