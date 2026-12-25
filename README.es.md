@@ -109,4 +109,6 @@ La carpeta compartida predeterminada es `Documentos\Paperfold` y la bandeja de e
 
 **Early access · pruébalo y cuéntanos qué hay que mejorar.**
 
-© 2026 Wenzhe Qiu. Todos los derechos reservados. Paperfold aún no es código abierto; consulta [LICENSE](LICENSE).
+[![Licencia: Todos los derechos reservados](.github/badges/license-es.svg)](LICENSE)
+
+© 2026 Wenzhe Qiu. **Todos los derechos reservados**; el texto completo está en [LICENSE](LICENSE). Los componentes de terceros mantienen sus propias licencias; consulta [NOTICE.md](NOTICE.md).

@@ -109,4 +109,6 @@
 
 **Early access · 欢迎试用并反馈。**
 
-© 2026 Wenzhe Qiu. All rights reserved. Paperfold 尚未开源；详见 [LICENSE](LICENSE).
+[![版权: 保留所有权利](.github/badges/license-zh.svg)](LICENSE)
+
+© 2026 Wenzhe Qiu。**保留所有权利**，全文见 [LICENSE](LICENSE)。第三方组件遵循各自许可，见 [NOTICE.md](NOTICE.md)。
